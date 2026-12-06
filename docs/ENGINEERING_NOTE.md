@@ -151,7 +151,7 @@ The loop is **observe → diagnose → decide → validate → act → trace**. 
 - **Recall drops on B2** (0.53 vs 0.87), deliberately: the improved agent stops once it has 5 strongly qualified people instead of reading everyone. For a recruiter that is the right trade, but it is a trade.
 - **Under MockLLM, the baseline's "LLM" judgement is a keyword judge**, so its quality numbers are a floor. With a real model the baseline's quality will rise, and its cost stays 2.4× higher. Rerun `make eval` with a key to get both.
 
-**Labels.** About 30 profiles per brief (150 pairs, 630 verdicts) under `labels/RUBRIC.md`, written **before any scorer code existed**. Sampling: top keyword matches + relevant traps + random fill. A third (10 per brief) is held out, chosen by seeded shuffle before labelling.
+**Labels.** About 30 profiles per brief (150 pairs, 630 verdicts) under `labels/RUBRIC.md`, written **before any scorer code existed**. Sampling: top keyword matches + relevant traps + random fill. A third (10 per brief) is held out, chosen by seeded shuffle before labelling. **The verdicts were AI-drafted against the rubric, then human-reviewed:** a stratified sample of 30 pairs (6 per brief, covering qualified, provisional and excluded cases and both splits; `labels/REVIEW.md`, `labels/review.csv`) was checked by hand against the full profiles, and **30/30 were confirmed with no corrections.** The remaining 120 pairs are AI-drafted and unreviewed.
 
 ## 7. Failure analysis: one real error
 
@@ -197,7 +197,7 @@ The what-if does not change the session. Adopting it is a must-have change and n
 - Two template oddities ("Migrated a monolith to Kafka microservices backed by Java") read unnaturally.
 - Only 17 `unknown` training examples, so calibration for that class is weak.
 - Only 4 client-side examples, which is why that constraint is a rule, not a learned weight.
-- Labels were written by one labeller (AI-assisted, see §13). No inter-annotator agreement was measured.
+- Labels were AI-drafted by one labeller; a 30-pair human review agreed 30/30, which is encouraging but small, and is not a full inter-annotator agreement study.
 - The held-out set was *read* during labelling, as all labels are, though no fixes were chosen from held-out errors.
 - Company "kind" (product vs services) is inferred from names, which is unreliable on real data.
 - Skills outside the ontology are matched literally: no synonyms or adjacency ("SFDC" won't match "Salesforce"). Offline, lowercase tool names in a brief ("elixir") are not detected; the LLM parse catches them.
@@ -226,4 +226,4 @@ The what-if does not change the session. Adopting it is a must-have change and n
   - *Why Haiku:* the model makes short JSON decisions only; at $0.10 / $0.50 per million tokens the five briefs cost under a cent.
   - *Client changes:* Claude rejects `temperature` below 1 and `json_object` mode, so the client omits them for Claude and drops optional parameters on a 400 elsewhere (tested).
   - Keys are never committed or logged; reviewers supply their own through the env variables.
-- **AI tools.** Claude (Anthropic) was used for planning, code scaffolding, the data generator and drafting this note. The 630 label verdicts were produced by Claude reading every profile against the rubric before any scorer existed, then spot-checked by me. All decisions are logged in `NOTES.md`. I can explain and change any part live.
+- **AI tools.** Claude (Anthropic) was used for planning, code scaffolding, the data generator and drafting this note. The 630 label verdicts were drafted by Claude reading every profile against the rubric before any scorer existed. I reviewed a stratified sample of 30 pairs by hand and confirmed all 30. All decisions are logged in `NOTES.md`. I can explain and change any part live.

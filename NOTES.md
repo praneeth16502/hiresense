@@ -75,7 +75,7 @@ Every assumption here also appears in `docs/ENGINEERING_NOTE.md` §13.
 ### D16 · Labels
 - **Decision:** 150 (brief, profile) pairs, 630 verdicts, written before any scorer code existed. Split 20 tune / 10 held-out per brief by seeded shuffle, fixed before labelling.
 - **Who labelled:** Claude, reading every profile against `labels/RUBRIC.md` at Praneeth's request (EOD deadline). The generator's planted information was not consulted. **Praneeth to spot-check before submitting**; the note discloses this.
-- *Status:* CONFIRMED, pending spot-check
+- *Status:* CONFIRMED. Human review of a stratified 30-pair sample on 2026-12-06: 30/30 agreed, no corrections.
 
 ### D17 · Baseline vs improved
 - **Baseline:** a fixed chain (2 pages of one synonym search, assess everyone) in which the LLM reads every full profile and judges every must-have.
@@ -151,7 +151,7 @@ Every assumption here also appears in `docs/ENGINEERING_NOTE.md` §13.
 ---
 
 ## Open items before submission (only Praneeth can do these)
-1. **Label review (~20 min):** read `labels/REVIEW.md` (30 pairs with full profile text), fill `agree`/`correction` in `labels/review.csv`, run `make review`, and put the result in the engineering note §6 *Labels* line (e.g. "AI-drafted; 30 pairs human-reviewed, 29 agreed, 1 corrected").
+1. ~~Label review~~: done, 30/30 confirmed.
 2. **Live run (~10 min):** export a free Groq key in your shell (never in a file you commit), then `make check-llm && make live`. Commit the regenerated `outputs/`, `traces/`, `reports/` and `ui/index.html`.
 3. **Push:** create an empty GitHub repo, then `git remote add origin <url> && git push -u origin main`. If the author email isn't yours: `git commit --amend --reset-author --no-edit` after setting `git config user.email`.
 4. Optional: re-record the demo locally (fonts load there): `python scripts/record_demo.py`.

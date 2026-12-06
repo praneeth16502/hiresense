@@ -91,4 +91,4 @@ ui/          template.html → index.html (demo UI, served at / by the API)
 
 ## AI-tool disclosure
 
-Claude (Anthropic) helped plan the work, scaffold the code, write the data generator and draft the documentation. It also produced the label verdicts by reading each profile against the rubric before the scorer existed; I spot-checked them. I can explain and change any part of this live.
+Claude (Anthropic) helped plan the work, scaffold the code, write the data generator and draft the documentation. It also drafted the label verdicts by reading each profile against the rubric before the scorer existed; I reviewed a stratified sample of 30 pairs by hand and confirmed all 30. I can explain and change any part of this live.

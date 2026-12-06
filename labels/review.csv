@@ -1,31 +1,31 @@
 n,brief_id,profile_id,labels,agree,correction,comment
-1,B1_clear,P164,java=met; kafka=met; distributed_systems=met; years>=5=met; location=met,,,
-2,B1_clear,P001,java=met; kafka=met; distributed_systems=met; years>=5=met; location=met,,,
-3,B1_clear,P054,java=met; kafka=unknown; distributed_systems=unknown; years>=5=unknown; location=met,,,
-4,B1_clear,P218,java=not_met; kafka=not_met; distributed_systems=not_met; years>=5=met; location=met,,,
-5,B1_clear,P182,java=not_met; kafka=not_met; distributed_systems=not_met; years>=5=not_met; location=not_met,,,
-6,B1_clear,P186,java=not_met; kafka=not_met; distributed_systems=met; years>=5=met; location=met,,,
-7,B2_vague,P061,data_pipelines=met; years>=3=met,,,
-8,B2_vague,P034,data_pipelines=met; years>=3=met,,,
-9,B2_vague,P144,data_pipelines=unknown; years>=3=unknown,,,
-10,B2_vague,P192,data_pipelines=not_met; years>=3=met,,,
-11,B2_vague,P031,data_pipelines=not_met; years>=3=met,,,
-12,B2_vague,P055,data_pipelines=not_met; years>=3=met,,,
-13,B3_complex,P075,years>=8=met; python=met; kubernetes=met; ml_platform=met; leadership=met; location=met,,,
-14,B3_complex,P030,years>=8=met; python=met; kubernetes=met; ml_platform=met; leadership=met; location=met,,,
-15,B3_complex,P144,years>=8=unknown; python=unknown; kubernetes=unknown; ml_platform=unknown; leadership=unknown; location=unknown,,,
-16,B3_complex,P034,years>=8=not_met; python=met; kubernetes=not_met; ml_platform=not_met; leadership=not_met; location=not_met,,,
-17,B3_complex,P180,years>=8=met; python=met; kubernetes=met; ml_platform=met; leadership=not_met; location=unknown,,,
-18,B3_complex,P022,years>=8=not_met; python=not_met; kubernetes=met; ml_platform=not_met; leadership=not_met; location=not_met,,,
-19,B4_hard,P226,years>=10=met; cpp_or_rust=met; low_latency_trading=met; location=met,,,
-20,B4_hard,P113,years>=10=met; cpp_or_rust=met; low_latency_trading=met; location=met,,,
-21,B4_hard,P126,years>=10=not_met; cpp_or_rust=unknown; low_latency_trading=not_met; location=not_met,,,
-22,B4_hard,P211,years>=10=not_met; cpp_or_rust=not_met; low_latency_trading=not_met; location=met,,,
-23,B4_hard,P242,years>=10=met; cpp_or_rust=not_met; low_latency_trading=not_met; location=met,,,
-24,B4_hard,P041,years>=10=met; cpp_or_rust=not_met; low_latency_trading=not_met; location=met,,,
-25,B5_transferable,P215,years>=4=met; payments=met; backend_lang=met; location=met,,,
-26,B5_transferable,P244,years>=4=met; payments=met; backend_lang=met; location=met,,,
-27,B5_transferable,P208,years>=4=met; payments=unknown; backend_lang=met; location=met,,,
-28,B5_transferable,P056,years>=4=met; payments=not_met; backend_lang=met; location=met,,,
-29,B5_transferable,P016,years>=4=met; payments=not_met; backend_lang=not_met; location=met,,,
-30,B5_transferable,P043,years>=4=met; payments=met; backend_lang=met; location=not_met,,,
+1,B1_clear,P164,java=met; kafka=met; distributed_systems=met; years>=5=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+2,B1_clear,P001,java=met; kafka=met; distributed_systems=met; years>=5=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+3,B1_clear,P054,java=met; kafka=unknown; distributed_systems=unknown; years>=5=unknown; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+4,B1_clear,P218,java=not_met; kafka=not_met; distributed_systems=not_met; years>=5=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+5,B1_clear,P182,java=not_met; kafka=not_met; distributed_systems=not_met; years>=5=not_met; location=not_met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+6,B1_clear,P186,java=not_met; kafka=not_met; distributed_systems=met; years>=5=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+7,B2_vague,P061,data_pipelines=met; years>=3=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+8,B2_vague,P034,data_pipelines=met; years>=3=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+9,B2_vague,P144,data_pipelines=unknown; years>=3=unknown,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+10,B2_vague,P192,data_pipelines=not_met; years>=3=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+11,B2_vague,P031,data_pipelines=not_met; years>=3=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+12,B2_vague,P055,data_pipelines=not_met; years>=3=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+13,B3_complex,P075,years>=8=met; python=met; kubernetes=met; ml_platform=met; leadership=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+14,B3_complex,P030,years>=8=met; python=met; kubernetes=met; ml_platform=met; leadership=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+15,B3_complex,P144,years>=8=unknown; python=unknown; kubernetes=unknown; ml_platform=unknown; leadership=unknown; location=unknown,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+16,B3_complex,P034,years>=8=not_met; python=met; kubernetes=not_met; ml_platform=not_met; leadership=not_met; location=not_met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+17,B3_complex,P180,years>=8=met; python=met; kubernetes=met; ml_platform=met; leadership=not_met; location=unknown,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+18,B3_complex,P022,years>=8=not_met; python=not_met; kubernetes=met; ml_platform=not_met; leadership=not_met; location=not_met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+19,B4_hard,P226,years>=10=met; cpp_or_rust=met; low_latency_trading=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+20,B4_hard,P113,years>=10=met; cpp_or_rust=met; low_latency_trading=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+21,B4_hard,P126,years>=10=not_met; cpp_or_rust=unknown; low_latency_trading=not_met; location=not_met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+22,B4_hard,P211,years>=10=not_met; cpp_or_rust=not_met; low_latency_trading=not_met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+23,B4_hard,P242,years>=10=met; cpp_or_rust=not_met; low_latency_trading=not_met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+24,B4_hard,P041,years>=10=met; cpp_or_rust=not_met; low_latency_trading=not_met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+25,B5_transferable,P215,years>=4=met; payments=met; backend_lang=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+26,B5_transferable,P244,years>=4=met; payments=met; backend_lang=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+27,B5_transferable,P208,years>=4=met; payments=unknown; backend_lang=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+28,B5_transferable,P056,years>=4=met; payments=not_met; backend_lang=met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+29,B5_transferable,P016,years>=4=met; payments=not_met; backend_lang=not_met; location=met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
+30,B5_transferable,P043,years>=4=met; payments=met; backend_lang=met; location=not_met,y,,"verified manually by Praneeth Villuri, 2026-12-06"
