@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireSense console</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/400-italic.css">
+<style>
+/* VOICE: a working console for a recruiting agent; calm, exact, evidence first.
+   IDEA: a reviewer's marked-up file. People's words (briefs, profile quotes) in a serif; the system's judgements in a grotesque.
+   PICTURE: the brief with must-haves under a highlighter, echoed on the matching words in each candidate's evidence.
+   COLOUR: cool index-card grey, ink, highlighter yellow; data in validated blue (improved) / orange (baseline); status green/red/amber with shapes.
+   TYPE + LAYOUT: Familjen Grotesk + Literata; app shell with sidebar of runs, page header, tabs, two-column content. */
+:root{color-scheme:light;
+  --bg:#E6EBEF;--panel:#FFFFFF;--sheet:#F7F9FA;--ink:#15202D;--muted:#566373;--faint:#8792A0;--rule:#D3DAE1;--rule2:#E6EAEE;
+  --mark:#FFE45C;--mark-soft:#FFF4B8;--met:#12735A;--miss:#B42318;--unk:#9A5B07;--focus:#2457C5;
+  --s-imp:#257de0;--s-base:#f47230;--s-a:#6a4ce2;--s-b:#00b894;
+  --q1:#84b9f3;--q2:#519ced;--q3:#257de0;--q4:#2370cd;--q5:#1757ac;
+  --sans:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Literata",Georgia,serif;
+  --r:8px;}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* shell */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr);min-height:100vh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem}
+.logo svg{flex:none}
+.env{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:3px 10px 3px 8px}
+.env i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.env.live i{background:var(--met);box-shadow:0 0 0 3px #12735A22}
+.topbar .meta{margin-left:auto;color:var(--muted);font-size:.85rem;display:flex;gap:18px}
+.side{background:var(--sheet);border-right:1px solid var(--rule);padding:18px 12px;overflow-y:auto}
+.side h4{font-size:.8rem;font-weight:500;color:var(--faint);margin:16px 10px 6px}
+.side h4:first-child{margin-top:0}
+.navi{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;cursor:pointer;text-decoration:none;color:inherit}
+.navi:hover{background:var(--rule2)}
+.navi[aria-current=page]{background:var(--panel);box-shadow:inset 3px 0 0 var(--ink)}
+.navi b{font-weight:500}
+.navi small{grid-column:1;color:var(--muted);font-size:.8rem}
+.navi .ct{grid-row:1/3;grid-column:2;font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}
+.navi[aria-disabled=true]{opacity:.55;cursor:default}
+.side .hint{font-size:.8rem;color:var(--muted);margin:4px 10px 0}
+main{padding:24px 32px 64px;overflow:hidden}
+main:focus{outline:none}
+
+/* page header */
+.ph{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-size:1.65rem;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.ph .sub{color:var(--muted);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ph .actions{margin-left:auto;display:flex;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;border-radius:999px;padding:2px 9px;background:var(--rule2)}
+.badge.ok{background:#12735A1A;color:var(--met)}
+.badge.wait{background:#9A5B071A;color:var(--unk)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:8px 14px;border-radius:var(--r);cursor:pointer;font-weight:500;min-height:38px}
+.btn.ghost{background:var(--panel);color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* stepper (a real sequence) */
+.stepper{display:flex;list-style:none;margin:0 0 20px;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);overflow-x:auto}
+.stepper li{flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;font-size:.88rem;color:var(--muted);white-space:nowrap;position:relative}
+.stepper li+li{border-left:1px solid var(--rule2)}
+.stepper .dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--rule);display:grid;place-items:center;font-size:.75rem;font-weight:700;flex:none}
+.stepper li.done{color:var(--ink)}
+.stepper li.done .dot{background:var(--ink);border-color:var(--ink);color:#fff}
+.stepper li.now{color:var(--ink);font-weight:500}
+.stepper li.now .dot{border-color:var(--ink)}
+
+/* tabs */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:20px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.tabs .n{color:var(--faint);margin-left:5px;font-variant-numeric:tabular-nums}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:22px 24px}
+.panel+.panel{margin-top:16px}
+.panel h2{font-size:1.05rem;margin:0 0 4px;font-weight:700}
+.panel .lead{color:var(--muted);margin:0 0 16px;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.stack>*+*{margin-top:16px}
+
+/* brief */
+.brieftext{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.45;margin:0;max-width:34em}
+mark.req{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,transparent 88%) no-repeat 0 0/100% 100%;color:inherit;padding:0 .08em;cursor:help}
+mark.req.hot{background:linear-gradient(transparent 12%,#FFD20A 12%,#FFD20A 88%,transparent 88%)}
+.pref{text-decoration:underline dotted var(--muted) 2px;text-underline-offset:.22em}
+.drawn mark.req{animation:draw .7s cubic-bezier(.3,.7,.2,1) both}
+@keyframes draw{from{background-size:0 100%}to{background-size:100% 100%}}
+.legend{margin:14px 0 0;color:var(--muted);font-size:.86rem;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.legend .sw{display:inline-block;width:20px;height:10px;background:var(--mark);margin-right:6px;vertical-align:-1px}
+.legend .ln{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:3px;border-radius:2px}
+.notes{margin:14px 0 0;padding:12px 14px;list-style:none;font-size:.9rem;color:var(--muted);background:var(--sheet);border-radius:6px}
+.notes li+li{margin-top:4px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule2);border:1px solid var(--rule2);border-radius:6px;overflow:hidden}
+.stats div{background:var(--panel);padding:12px 14px}
+.stats b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.stats span{color:var(--muted);font-size:.82rem}
+
+/* funnel */
+.funnel{display:grid;gap:6px}
+.frow{display:grid;grid-template-columns:130px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:.88rem;cursor:default}
+.frow .tr{height:22px;background:var(--sheet);border-radius:0 4px 4px 0;position:relative}
+.frow .fl{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;min-width:3px}
+.frow .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.frow:hover .tr,.frow:focus-visible .tr{outline:2px solid var(--ink);outline-offset:1px}
+
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--rule2)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--sheet);border:1px solid var(--rule);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+ol.steps li.stop::before{content:"";background:var(--ink);border-color:var(--ink);border-radius:5px;width:14px;height:14px;margin:6px}
+ol.steps .what{font-weight:500}
+ol.steps .why{color:var(--muted);font-size:.9rem}
+ol.steps .yield{font-variant-numeric:tabular-nums;text-align:right;font-size:.88rem;white-space:nowrap;color:var(--muted)}
+ol.steps .yield b{color:var(--ink);font-size:1.05rem}
+.syms{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0}
+.sym{font-size:.75rem;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 6px;background:var(--sheet)}
+.chg{display:inline-block;font-size:.75rem;color:var(--focus);font-weight:500;background:#2457C514;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+
+/* aside blocks */
+.qa+.qa{margin-top:12px}
+.qa .q{font-weight:500}
+.qa .a{font-family:var(--serif);font-style:italic;color:var(--muted)}
+.gate{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:.9rem}
+.gate+.gate{margin-top:10px}
+.gate svg{margin-top:3px}
+
+/* matrix */
+.mx-scroll{overflow-x:auto}
+table.mx{border-collapse:collapse;width:100%;min-width:640px}
+table.mx th{font-weight:500;font-size:.8rem;color:var(--muted);text-align:center;padding:8px 6px;vertical-align:bottom;border-bottom:1px solid var(--rule)}
+table.mx th.l{text-align:left}
+.hot{background:var(--mark-soft)!important}
+table.mx td{border-bottom:1px solid var(--rule2);padding:0;text-align:center}
+table.mx td.l{text-align:left}
+table.mx button.open{all:unset;box-sizing:border-box;display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:11px 6px 11px 2px;cursor:pointer;width:100%}
+table.mx button.open:focus-visible{outline:2px solid var(--focus)}
+.caret{width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);margin:7px 0 0 4px;transition:transform .15s}
+tr.is-open .caret{transform:rotate(45deg);margin-top:4px}
+.who{font-weight:500}
+.who span{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.v{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center}
+.conf{font-variant-numeric:tabular-nums;font-size:.85rem}
+.cbar{display:inline-block;width:46px;height:5px;background:var(--rule2);border-radius:3px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--ink)}
+.unc{font-size:.78rem;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.unc.low{color:var(--met)}.unc.medium{color:var(--unk)}.unc.high{color:var(--miss)}
+tr.detail>td{text-align:left;padding:4px 8px 18px 28px;background:var(--sheet)}
+.ev{display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 20px;padding:10px 0;border-top:1px dashed var(--rule)}
+.ev:first-of-type{border-top:0}
+.ev .k{font-weight:500;display:flex;gap:6px;align-items:flex-start}
+.ev .k small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.ev blockquote{margin:0;font-family:var(--serif);font-size:.98rem;line-height:1.6;max-width:62ch}
+.ev blockquote mark{background:var(--mark);color:inherit}
+.ev .src{font-size:.8rem;color:var(--muted);margin-top:2px}
+.ev code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;background:var(--bg);padding:0 5px;border-radius:3px}
+.rationale{font-size:.9rem;color:var(--muted);margin:8px 0 2px;max-width:70ch}
+.flags{font-size:.85rem;color:var(--unk);margin-top:6px}
+.mini{list-style:none;padding:0;margin:0}
+.mini li{padding:9px 0;border-top:1px solid var(--rule2)}
+.mini li:first-child{border-top:0}
+.mini .id{font-weight:500}
+.mini .d{color:var(--muted);font-size:.88rem}
+.empty{color:var(--muted);font-style:italic;font-family:var(--serif);margin:0}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scen>div{background:var(--sheet);border-radius:6px;padding:14px 16px}
+.scen .big{font-size:2.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.scen .s{color:var(--muted);margin:6px 0 8px;font-size:.9rem}
+.diff{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-variant-numeric:tabular-nums}
+.diff .out{color:var(--miss);text-decoration:line-through}
+.diff .in{color:var(--met);font-weight:500}
+
+/* trace */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.85rem;min-height:32px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .n{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.filters input{border:1px solid var(--rule);border-radius:var(--r);padding:6px 10px;min-height:34px;margin-left:auto;width:220px;background:#fff}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:grid;grid-template-columns:44px 22px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule2);font-size:.9rem}
+ol.tl .st{color:var(--faint);font-variant-numeric:tabular-nums;font-size:.8rem;padding-top:2px}
+ol.tl .ty{font-weight:500}
+ol.tl .sm{color:var(--muted)}
+ol.tl details summary{cursor:pointer;list-style:none}
+ol.tl details summary::-webkit-details-marker{display:none}
+ol.tl pre{white-space:pre-wrap;word-break:break-word;background:var(--sheet);padding:10px;border-radius:6px;font-size:.78rem;margin:6px 0 0}
+
+/* charts */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px}
+.kpi b{display:block;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .lbl{font-weight:500;margin-top:4px}
+.kpi .cmp{color:var(--muted);font-size:.85rem}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;padding:6px 12px;cursor:pointer;font-size:.85rem;min-height:34px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ctl .grow{flex:1}
+.tbtn{border:0;background:none;color:var(--focus);cursor:pointer;font-size:.85rem;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--sans);fill:var(--muted);font-size:12px}
+.chart .val{fill:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.chart .grid line{stroke:var(--rule2)}
+.chart .axis{stroke:var(--rule)}
+.hbars{display:grid;gap:12px}
+.hb{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}
+.hb .nm{font-weight:500;font-size:.9rem}
+.hb .nm small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.hb .bs{display:grid;gap:5px}
+.hb .b{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:.85rem}
+.hb .t{height:14px;position:relative}
+.hb .f{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;min-width:2px}
+.hb .val{font-variant-numeric:tabular-nums;text-align:right}
+.hb .val.z{color:var(--faint)}
+.slider{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.slider input[type=range]{flex:1;min-width:200px;accent-color:var(--ink);height:28px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.read div{background:var(--sheet);border-radius:6px;padding:10px 12px}
+.read b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.read span{font-size:.82rem;color:var(--muted)}
+.heat{display:grid;grid-template-columns:90px repeat(3,minmax(0,1fr));gap:3px;font-size:.85rem}
+.heat .h{color:var(--muted);text-align:center;padding:4px;font-size:.8rem}
+.heat .rh{color:var(--muted);display:flex;align-items:center;font-size:.8rem}
+.heat .c{aspect-ratio:1.6;display:grid;place-items:center;border-radius:4px;font-variant-numeric:tabular-nums;font-weight:500;cursor:default;font-size:1rem}
+.heat .c:hover,.heat .c:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.wbars{display:grid;gap:4px}
+.wb{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr) minmax(0,1fr) 52px;line-height:1.25;padding:2px 0;gap:0;align-items:center;font-size:.85rem;cursor:default}
+.wb .nm{padding-right:10px}
+.wb .neg,.wb .pos{height:14px;position:relative}
+.wb .neg{border-right:1px solid var(--faint)}
+.wb .neg i{position:absolute;right:0;top:0;bottom:0;background:var(--muted);border-radius:4px 0 0 4px}
+.wb .pos i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:0 4px 4px 0}
+.wb .val{text-align:right;font-variant-numeric:tabular-nums}
+.wb:hover{background:var(--sheet)}
+table.data{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:10px}
+table.data th,table.data td{border-bottom:1px solid var(--rule2);padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
+table.data th:first-child,table.data td:first-child{text-align:left}
+pre.out{font:0.85rem/1.55 var(--sans);white-space:pre-wrap;background:var(--sheet);padding:12px 14px;margin:0;border-radius:6px}
+dl.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-size:.9rem}
+dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* tooltip + toast */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;border-radius:6px;padding:8px 10px;font-size:.82rem;line-height:1.4;max-width:280px;opacity:0;transition:opacity .08s}
+#tip .r{display:flex;gap:8px;align-items:center}
+#tip .k{width:12px;height:3px;border-radius:2px;flex:none}
+#tip strong{font-variant-numeric:tabular-nums}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r);font-size:.9rem;opacity:0;transition:opacity .2s;z-index:60}
+
+/* live */
+.live textarea{width:100%;min-height:120px;font-family:var(--serif);font-size:1.15rem;line-height:1.5;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r);background:#fff;resize:vertical}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.field{margin:0 0 14px;max-width:62ch}
+.field label{display:block;font-weight:500;margin-bottom:6px}
+.field input{width:100%;padding:9px 12px;border:1px solid var(--rule);border-radius:var(--r);background:#fff;font-family:var(--serif);min-height:42px}
+.status{margin:12px 0 0;color:var(--muted);display:flex;gap:8px;align-items:center}
+.status.err{color:var(--miss)}
+.spin{width:14px;height:14px;border:2px solid var(--rule);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (max-width:1100px){.grid2,.grid2e{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .topbar{flex-wrap:wrap;padding:10px 14px;gap:10px}.topbar .meta{display:none}
+  .side{border-right:0;border-bottom:1px solid var(--rule);padding:8px;display:flex;gap:4px;overflow-x:auto}
+  .side h4,.side .hint{display:none}
+  .navi{flex:none;width:auto;grid-template-columns:auto}.navi small,.navi .ct{display:none}
+  main{padding:18px 14px 48px}
+  .panel{padding:16px}
+  .hb{grid-template-columns:minmax(0,1fr)}
+  .ev{grid-template-columns:minmax(0,1fr)}
+  .scen{grid-template-columns:minmax(0,1fr)}
+  .wb{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) 44px}
+  .read{grid-template-columns:minmax(0,1fr)}
+  .filters input{margin-left:0;width:100%}
+  .stepper li{padding:9px 10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="7" width="24" height="12" rx="2" fill="#FFE45C"/><path d="M6 13.2l4 4 9.5-9.5" stroke="#15202D" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>HireSense</div>
+    <span class="env" id="env"><i></i><span>Recorded runs</span></span>
+    <div class="meta"><span id="metaModel"></span><span>Recency judged from Dec 2026</span></div>
+  </header>
+  <nav class="side" id="side" aria-label="Sections"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const DATA = /*__DATA__*/null;
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (v,d=2) => v==null||isNaN(v) ? "–" : (+v).toFixed(d);
+const int = v => Math.round(v).toLocaleString();
+const SLUG = {B1_clear:"b1",B2_vague:"b2",B3_complex:"b3",B4_hard:"b4",B5_transferable:"b5"};
+const NICE = {java:"Java",kafka:"Kafka",distributed_systems:"Distributed systems",data_pipelines:"Data pipelines",ml_platform:"Model serving or feature store",python:"Python",kubernetes:"Kubernetes",leadership:"Led a team",low_latency:"Low-latency systems",trading:"Trading systems",cpp:"C++",rust:"Rust",payments:"Payments",go:"Go",kotlin:"Kotlin",gcp:"GCP",spark:"Spark",airflow:"Airflow"};
+const STEP = {"literal/none":"The brief's own words","synonyms/none":"Synonyms and aliases","synonyms/rarest_first":"Rarest must-have first","adjacent/rarest_first":"Adjacent skills","adjacent/none":"Adjacent skills"};
+const PURPOSE = {assess_full:["Reading every full profile","one call per candidate"],next_action:["Choosing the next step","one call per agent step"],parse_brief:["Reading the brief","one call per run"],adjudicate:["Double-checking unsure verdicts","only when the scorer is unsure"]};
+const REQNAME = {java:"Java",kafka:"Kafka",distributed_systems:"Distributed systems",data_pipelines:"Data pipelines",python:"Python",kubernetes:"Kubernetes",ml_platform:"Serving / feature store",leadership:"Led a team",cpp_or_rust:"C++ or Rust",low_latency_trading:"Low-latency trading",payments:"Payments",backend_lang:"Backend language"};
+const FEAT = {bias:"Baseline tendency",exact_recent_job:"Named in a recent job",exact_any_job:"Named in any job",exact_only_invalid_dates:"Only in a job with bad dates",n_jobs_recent:"Number of recent jobs using it",months_recent:"Months of recent use",years_since_last:"Years since last used",claim_only:"Only claimed in skills list",adjacent_only_recent:"Only an adjacent skill",depth_strong:"Strong verbs (built, led, owned)",depth_weak:"Hedges (familiar, exposure, -like)",client_ctx:"Client-side or mobile context",maintenance_only:"Maintenance work only",no_jobs:"No job history",semantic_sim:"Text similarity to requirement",title_only:"Only in a job title"};
+
+// ---------------- requirement helpers
+function canons(label){ return String(label).replace(/\(transferable\)|backend|\(.*?\)/g,"").split(/\s+or\s+|\||\+/).map(s=>s.trim().toLowerCase()).filter(c=>DATA.aliases[c]); }
+function nice(label){
+  const l=String(label);
+  if (/^location:/.test(l)) return l.replace("location: ","").split(" or ").map(c=>c.replace(/^\w/,m=>m.toUpperCase())).join(" or ");
+  if (/years/.test(l)) return l.replace(/\(soft cap (\d+)\)/,"(up to $1 preferred)").replace("(inferred from 'strong')","(assumed)");
+  if (/^company:|experience$/.test(l)) return l.replace(/^company:/,"");
+  const c=canons(l); if(!c.length) return l;
+  const n=c.map(x=>NICE[x]||x); const j=n.length>1? n.slice(0,-1).join(", ")+" or "+n.at(-1) : n[0];
+  return j+(/backend/.test(l)?" (backend)":"");
+}
+const short = l => nice(l).replace("Model serving or feature store","Serving / feature store").replace(/ \(up to \d+ preferred\)/,"").replace("Distributed systems","Distributed").replace(" (assumed)","");
+function aliasRegex(words){ const p=words.filter(Boolean).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")); return p.length? new RegExp("(?<![a-z0-9])("+p.join("|")+")(?![a-z0-9+#])","gi"):null; }
+function reqWords(r){
+  if (r.kind==="skill"){ const g=(r.groups||[]).flat(); const w=g.flatMap(c=>c.startsWith("term:")?[c.slice(5)]:(DATA.aliases[c]||[])); return w.length?w:canons(r.label).flatMap(c=>DATA.aliases[c]); }
+  if (r.kind==="location") return (r.cities||[]).flatMap(c=>DATA.cities[c]||[c]);
+  if (r.kind==="company_kind") return r.company_kind==="product"?["product engineering"]:["startup"];
+  return [];
+}
+function markBrief(text, parsed){
+  const spans=[];
+  const add=(re,kind,key)=>{ if(!re) return; let m; re.lastIndex=0; while((m=re.exec(text))){ spans.push({s:m.index,e:m.index+m[0].length,kind,key}); } };
+  (parsed.must_haves||[]).forEach(r=>{ if(r.kind==="years") add(/\d+\s*(?:-|–|to)\s*\d+\s*years|\d+\s*\+\s*years|\bstrong\b/gi,"must",r.label); else add(aliasRegex(reqWords(r)),"must",r.label); });
+  (parsed.preferences||[]).forEach(r=>add(aliasRegex(reqWords(r)),"pref",r.label));
+  const bonus=/([^.]*?)\b(is a bonus|are a bonus|a plus|nice to have)\b/gi; let bm;
+  while((bm=bonus.exec(text))){ const lo=bm.index,hi=bm.index+bm[1].length; spans.forEach(sp=>{ if(sp.kind==="must"&&sp.s>=lo&&sp.e<=hi) sp.kind="pref"; }); }
+  spans.sort((a,b)=>a.s-b.s||(a.kind==="must"?-1:1));
+  let out="",pos=0;
+  for(const sp of spans){ if(sp.s<pos) continue; out+=esc(text.slice(pos,sp.s)); const t=esc(text.slice(sp.s,sp.e));
+    out+= sp.kind==="must"?`<mark class="req" tabindex="0" data-req="${esc(sp.key)}" aria-label="Must-have: ${esc(nice(sp.key))}">${t}</mark>`:`<span class="pref" title="Preference: ${esc(nice(sp.key))}">${t}</span>`; pos=sp.e; }
+  return out+esc(text.slice(pos));
+}
+function markQuote(q,label){ const cs=canons(label); const re=aliasRegex(cs.length?cs.flatMap(c=>DATA.aliases[c]):String(label).replace(/\(.*?\)|backend/g,"").split(/\s+or\s+/).map(x=>x.trim().toLowerCase())); if(!re) return esc(q); let o="",p=0,m; while((m=re.exec(q))){o+=esc(q.slice(p,m.index))+"<mark>"+esc(m[0])+"</mark>";p=m.index+m[0].length;} return o+esc(q.slice(p)); }
+
+const G={met:`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--met)"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" stroke="#fff" stroke-width="1.8" fill="none"/></svg>`,
+ not_met:`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="var(--miss)"/><path d="M5 5l6 6M11 5l-6 6" stroke="#fff" stroke-width="1.8"/></svg>`,
+ unknown:`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2L15 14.5H1z" fill="none" stroke="var(--unk)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="11.6" r="1" fill="var(--unk)"/><path d="M8 6v3.6" stroke="var(--unk)" stroke-width="1.6"/></svg>`};
+const WORD={met:"Met",not_met:"Not met",unknown:"Unknown"};
+const glyph=v=>`<span class="v">${G[v]||""}<span class="sr">${WORD[v]}</span></span>`;
+const how=m=>({rule:"Rule on a structured field",model:"Evidence scorer","llm-adjudicated":"Scorer unsure; model checked it","rule-overlay":"Brief constraint: backend only",heuristic:"Rubric rules","baseline-llm":"Model"}[m]||m);
+
+// ---------------- tooltip / toast
+const tip=$("#tip");
+function showTip(e,html){ tip.innerHTML=html; tip.style.opacity=1; const r=tip.getBoundingClientRect(); let x=(e.clientX??e.target.getBoundingClientRect().right)+14, y=(e.clientY??e.target.getBoundingClientRect().top)+14; if(x+r.width>innerWidth-8) x-=r.width+28; if(y+r.height>innerHeight-8) y-=r.height+28; tip.style.left=x+"px"; tip.style.top=y+"px"; }
+const hideTip=()=>{tip.style.opacity=0};
+function bindTips(root){ $$("[data-tip]",root).forEach(el=>{ const h=()=>el.dataset.tip; el.addEventListener("pointermove",e=>showTip(e,h())); el.addEventListener("pointerleave",hideTip); el.addEventListener("focus",e=>showTip({clientX:el.getBoundingClientRect().right,clientY:el.getBoundingClientRect().top},h())); el.addEventListener("blur",hideTip); }); }
+const tipRow=(color,val,label)=>`<div class="r">${color?`<span class="k" style="background:${color}"></span>`:""}<strong>${esc(val)}</strong><span>${esc(label)}</span></div>`;
+function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.opacity=0,2200); }
+async function copy(text,what){ try{ await navigator.clipboard.writeText(text); toast(`${what} copied`);}catch{ toast("Copy isn't available here"); } }
+
+// ---------------- sidebar + routing
+let LIVE=false;
+function side(){
+  const r=location.hash.slice(1)||"b1-overview";
+  $("#side").innerHTML=`<h4>Recorded runs</h4>
+   ${DATA.cases.map(c=>`<a class="navi" href="#${SLUG[c.id]}-overview" ${r.startsWith(SLUG[c.id])?'aria-current="page"':""}><b>${esc(c.kind)}</b><small>${esc(c.id)} · saved</small><span class="ct" title="Shortlisted">${c.shortlist.length}</span></a>`).join("")}
+   <h4>Analysis</h4><a class="navi" href="#evaluation" ${r==="evaluation"?'aria-current="page"':""}><b>Evaluation</b><small>Baseline vs improved</small></a>
+   <h4>Live</h4>${LIVE?`<a class="navi" href="#live" ${r==="live"?'aria-current="page"':""}><b>New run</b><small>Against the running API</small></a>`:`<span class="navi" aria-disabled="true"><b>New run</b><small>Needs the API</small></span><p class="hint">Run <span class="mono">make api</span> and open this page from it to try your own brief.</p>`}`;
+}
+function route(){
+  const h=location.hash.slice(1)||"b1-overview"; side(); hideTip();
+  if(h==="evaluation") return pageEval();
+  if(h==="live"&&LIVE) return pageLive();
+  const [slug,tab]=h.split("-"); const c=DATA.cases.find(x=>SLUG[x.id]===slug)||DATA.cases[0];
+  pageRun(c,tab||"overview");
+}
+addEventListener("hashchange",route);
+
+// ---------------- run page
+function stepper(stage){
+  const names=["Brief read","Questions answered","Searched","Shortlist ready","Approved and saved"];
+  return `<ol class="stepper" aria-label="Run progress">${names.map((n,i)=>`<li class="${i<stage?"done":i===stage?"now":""}"><span class="dot">${i<stage?"✓":i+1}</span>${n}</li>`).join("")}</ol>`;
+}
+function pageRun(c,tab,opts={}){
+  const main=opts.el||$("#main"); const nSl=c.shortlist.length; const ev=c.trace?.log?.length||0;
+  const head = opts.el ? "" : `<div class="ph"><div><h1>${esc(c.kind)} brief</h1><div class="sub"><span>${esc(c.id)}</span><span class="badge ok">${G.met.replace(/16/g,"12")} Saved after approval</span><span>${c.trace?.counts?.["tool calls"]??0} tool calls over MCP</span></div></div>
+     <div class="actions"><button class="btn ghost" id="cp">Copy results JSON</button></div></div>${stepper(opts.stage??5)}`;
+  main.innerHTML = `${head}
+   <div class="tabs" role="tablist">${[["overview","Overview",""],["shortlist","Shortlist",nSl],["trace","Trace",ev]].filter(t=>t[0]!=="trace"||ev).map(([k,n,ct])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${n}${ct!==""?`<span class="n">${ct}</span>`:""}</button>`).join("")}</div>
+   <div id="tabbody"></div>`;
+  $$(".tabs button",main).forEach(b=>b.onclick=()=>{ if(opts.el){ pageRun(c,b.dataset.tab,opts);} else location.hash=`${SLUG[c.id]}-${b.dataset.tab}`; });
+  if($("#cp",main)) $("#cp",main).onclick=()=>copy(JSON.stringify({brief:c.brief,shortlist:c.shortlist,provisional:c.provisional,near_misses:c.near_misses},null,1),"Results JSON");
+  const body=$("#tabbody",main);
+  if(tab==="shortlist") tabShortlist(c,body); else if(tab==="trace") tabTrace(c,body); else tabOverview(c,body);
+  bindTips(main); if(!opts.el) main.focus({preventScroll:true});
+}
+
+function tabOverview(c,el){
+  const notes=[...(c.parsed?.inferred||[]),...(c.parsed?.unknowns||[])];
+  const u=c.usage||{}, llm=u.llm_total||u.llm||{}; const judged=(c.searches||[]).reduce((a,s)=>a+s.new,0);
+  const cnt=c.counts||{}; const q=c.parsed?.questions||[];
+  el.innerHTML=`<div class="grid2"><div class="stack">
+    <section class="panel"><p class="brieftext" id="brief">${markBrief(c.brief,c.parsed||{})}</p>
+      <p class="legend"><span><span class="sw"></span>Must-have the agent extracted</span><span><span class="pref">Dotted</span>: preference</span><span>Hover a highlight to find it in the shortlist</span></p>
+      ${notes.length?`<ul class="notes">${notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</section>
+    <section class="panel"><h2>What the agent did, and why</h2><p class="lead">Before each step the harness names the symptoms it sees; the agent picks the action that treats them. Code validates every action, blocks dead ends, and audits the shortlist before finishing.</p><ol class="steps">${steps(c)}</ol></section>
+  </div><div class="stack">
+    <section class="panel"><h2>From pool to shortlist</h2><p class="lead">How many people survived each stage.</p>${funnel(c,judged,cnt)}</section>
+    <section class="panel"><h2>Run cost</h2><div class="stats">
+      <div><b>${u.steps??"–"}</b><span>agent steps</span></div><div><b>${llm.calls??"–"}</b><span>model calls</span></div><div><b>${int((llm.tokens_in||0)+(llm.tokens_out||0))}</b><span>tokens</span></div>
+      <div><b>$${fmt(llm.cost_usd||0,4)}</b><span>est. cost</span></div><div><b>${c.trace?.counts?.["guards"]??0}</b><span>guard rails fired</span></div><div><b>${c.trace?.counts?.["verifications"]??0}</b><span>re-checks</span></div>
+      <div><b>${c.trace?.counts?.["injection quarantined"]??0}</b><span>injections removed</span></div><div><b>${c.trace?.counts?.["tool errors"]??0}</b><span>tool errors</span></div><div><b>${c.trace?.counts?.["audits"]??0}</b><span>audits passed</span></div></div></section>
+    <section class="panel"><h2>Questions it asked</h2>${q.length?q.map(x=>`<div class="qa"><div class="q">${esc(x.question)}</div>${c.answers?.[x.id]?`<div class="a">“${esc(c.answers[x.id])}”</div>`:""}</div>`).join(""):`<p class="empty">None: the brief was specific enough.</p>`}</section>
+    ${(c.gates||[]).length?`<section class="panel"><h2>Human control</h2>${c.gates.map(g=>`<div class="gate">${gateIcon(g.kind)}<div>${esc(g.text)}</div></div>`).join("")}</section>`:""}
+  </div></div>`;
+  const b=$("#brief",el); requestAnimationFrame(()=>b.classList.add("drawn"));
+  $$("mark.req",el).forEach(m=>m.addEventListener("click",()=>{ if(el.closest("#live-run")) return; location.hash=`${SLUG[c.id]}-shortlist`; setTimeout(()=>hot(m.dataset.req,true),60); }));
+}
+function hot(key,on){ $$(`[data-col="${CSS.escape(key)}"],mark.req[data-req="${CSS.escape(key)}"]`).forEach(x=>x.classList.toggle("hot",on)); }
+function funnel(c,judged,cnt){
+  const stages=[["In the pool",DATA.pool_size||250,"Every profile in profiles.json"],["Returned by search",judged,"Unique people the searches surfaced"],["Judged on evidence",judged-(cnt.error||0),"Profiles read over MCP and scored"],["Met every must-have",cnt.qualified??c.shortlist.length,"Qualified; ties broken by evidence strength and preferences"],["Shortlisted",c.shortlist.length,"Top 5 after recruiter feedback and de-duplication"]];
+  const max=stages[0][1], cols=["var(--q1)","var(--q2)","var(--q3)","var(--q4)","var(--q5)"];
+  return `<div class="funnel">${stages.map(([n,v,d],i)=>`<div class="frow" tabindex="0" data-tip="${esc(tipRow("",v,n)+`<div>${esc(d)}</div>`)}"><span>${n}</span><span class="tr"><span class="fl" style="width:${Math.max(1.5,v/max*100)}%;background:${cols[i]}"></span></span><span class="v">${v}</span></div>`).join("")}</div>`;
+}
+const SYM={not_started:"Not started",no_results:"Last search found nothing",noisy_results:"Many results, few qualify",productive:"Last page was productive",bottleneck:"One must-have rejects most people",unknown_hotspot:"Same fact missing for several people",borderline_candidates:"Borderline candidates to re-check",scarce:"Scarce pool",enough:"Enough strong people",budget_low:"Budget nearly used",search_failed:"Search failed"};
+function steps(c){
+  const decs=c.trace?.decisions||[]; const srch=[...(c.searches||[])]; let prev=null, si=0;
+  if(!decs.length) return `<li class="stop"><div><div class="what">Stopped</div><div class="why">${esc(c.stop_reason||"")}</div></div><div></div></li>`;
+  return decs.map((d,i)=>{ const a=d.args||{}; let name="", yld="", chg=false;
+    if(d.action==="search"){ const key=`${a.mode}/${a.order}`; const s=srch[si++]||{};
+      name = a.order==="target" ? `Only people with ${NICE[a.target]||a.target}` : (key===prev?`Next page of “${(STEP[key]||key).toLowerCase()}”`:(STEP[key]||key));
+      chg = prev && (key+(a.target||"")) !== prev; prev=key+(a.target||"");
+      yld=`<b>${s.new??0}</b> new<br><b>${s.new_qualified||0}</b> qualified`; }
+    else if(d.action==="assess") name=`Judged ${a.n} candidate${a.n>1?"s":""} on evidence`;
+    else if(d.action==="verify") name=`Re-checked ${a.id} more carefully`;
+    else if(d.action==="ask_recruiter") name="Paused to ask the recruiter";
+    else if(d.action==="propose_change") name="Proposed a must-have change for approval";
+    else if(d.action==="finish") name= i===decs.length-1 ? "Audited the shortlist and finished" : "Tried to finish; audit sent it back to work";
+    const sym=(d.diagnosis||[]).filter(x=>x!=="not_started").map(x=>`<span class="sym">${esc(SYM[x]||x)}</span>`).join("");
+    return `<li class="${d.action==="finish"&&i===decs.length-1?"stop":""}"><div><div class="what">${chg?`<span class="chg">Strategy change</span>`:""}${esc(name)}</div>${sym?`<div class="syms">${sym}</div>`:""}<div class="why">${esc(d.reason||"")}</div></div><div class="yield">${yld}</div></li>`; }).join("");
+}
+function gateIcon(k){ const p={replay:`<path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3" stroke="var(--ink)" stroke-width="1.6" fill="none"/>`,block:`<rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="var(--miss)" stroke-width="1.6"/><path d="M5 8h6" stroke="var(--miss)" stroke-width="1.8"/>`,approve:`<circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--met)" stroke-width="1.6"/><path d="M5 8.3l2 2 4-4.2" stroke="var(--met)" stroke-width="1.7" fill="none"/>`,ask:`<circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--focus)" stroke-width="1.6"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.5-.7 1v.4" stroke="var(--focus)" stroke-width="1.5" fill="none"/><circle cx="8" cy="11.4" r=".9" fill="var(--focus)"/>`,save:`<path d="M3 2h8l2 2v10H3z" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M5 2v4h6V2" stroke="var(--ink)" stroke-width="1.4" fill="none"/>`}[k]||""; return `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${p}</svg>`; }
+
+function tabShortlist(c,el){
+  const cols=(c.parsed?.must_haves||[]).map(r=>r.label);
+  el.innerHTML=`<section class="panel"><h2>Shortlist <span style="font-weight:400;color:var(--muted)">${c.shortlist.length} of up to 5</span></h2><p class="lead">Only people who meet every must-have. Open a row for the exact profile text behind each verdict.</p>
+     <p class="legend" style="margin:-6px 0 12px">${["met","not_met","unknown"].map(v=>`<span>${glyph(v)} ${WORD[v]}</span>`).join("")}</p>
+     ${c.shortlist.length?matrix(c.shortlist,cols):`<p class="empty">Nobody met every must-have. Check the provisional list and near misses.</p>`}</section>
+   <div class="grid2e" style="margin-top:16px">
+     <section class="panel"><h2>Provisional <span style="font-weight:400;color:var(--muted)">${c.provisional.length}</span></h2><p class="lead">No must-have fails, but at least one can't be confirmed.</p>
+       ${c.provisional.length?`<ul class="mini">${c.provisional.map(p=>`<li><div class="id">${esc(p.name||p.id)} <span style="font-weight:400;color:var(--muted)">${esc(p.id)}</span></div><div class="d">Confirm: ${p.must_haves.filter(m=>m.verdict==="unknown").map(m=>esc(nice(m.requirement))).join(", ")}</div></li>`).join("")}</ul>`:`<p class="empty">None.</p>`}</section>
+     <section class="panel"><h2>Near misses <span style="font-weight:400;color:var(--muted)">${(c.near_misses||[]).length}</span></h2><p class="lead">Fail exactly one must-have.</p>
+       ${(c.near_misses||[]).length?`<ul class="mini">${c.near_misses.map(n=>`<li><div class="id">${esc(n.id)}</div><div class="d">Fails ${n.fails.map(f=>esc(nice(f))).join(", ")}</div></li>`).join("")}</ul>`:`<p class="empty">None.</p>`}</section></div>
+   ${c.scenario?scenario(c.scenario):""}${c.feedback?feedback(c.feedback):""}`;
+  $$("button.open",el).forEach(b=>b.addEventListener("click",()=>{ const row=b.closest("tr"),det=row.nextElementSibling,o=det.hidden; det.hidden=!o; b.setAttribute("aria-expanded",o); row.classList.toggle("is-open",o); }));
+  $$("th[data-col]",el).forEach(th=>{ th.addEventListener("pointerenter",()=>hot(th.dataset.col,true)); th.addEventListener("pointerleave",()=>hot(th.dataset.col,false)); });
+}
+function matrix(rows,cols){
+  return `<div class="mx-scroll"><table class="mx"><thead><tr><th class="l" scope="col">Candidate</th>${cols.map(k=>`<th scope="col" data-col="${esc(k)}">${esc(short(k))}</th>`).join("")}<th scope="col">Weakest evidence</th><th scope="col">Uncertainty</th></tr></thead><tbody>
+  ${rows.map((p,i)=>{ const by=Object.fromEntries(p.must_haves.map(m=>[m.requirement,m])); const skill=p.must_haves.filter(m=>m.method!=="rule"); const wc=skill.length?Math.min(...skill.map(m=>+m.confidence)):null;
+    return `<tr class="row"><td class="l"><button class="open" aria-expanded="false" aria-controls="dt${i}"><span class="caret"></span><span class="who">${esc(p.name||p.id)}<span>${esc(p.id)} · ${esc(p.title||"")}${p.city?`, ${esc(p.city.replace(/^\w/,m=>m.toUpperCase()))}`:""}${p.years!=null?`, ${p.years} yrs`:""}</span></span></button></td>
+    ${cols.map(k=>{const m=by[k]; return `<td data-col="${esc(k)}">${m?`<span tabindex="0" data-tip="${esc(tipRow("",WORD[m.verdict],nice(k))+`<div>${esc(how(m.method))}${m.confidence?`, ${(+m.confidence).toFixed(2)}`:""}</div>`)}">${glyph(m.verdict)}</span>`:"–"}</td>`;}).join("")}
+    <td><span class="conf">${wc!=null?wc.toFixed(2):"–"}</span>${wc!=null?`<span class="cbar"><i style="width:${wc*100}%"></i></span>`:""}</td>
+    <td><span class="unc ${p.uncertainty?.level}">${esc(p.uncertainty?.level||"")}</span></td></tr>
+    <tr class="detail" id="dt${i}" hidden><td colspan="${cols.length+3}"><p class="rationale">${esc(p.rationale||"")}</p>
+    ${p.must_haves.map(m=>{const e=(m.evidence||[])[0]; const quote=e&&e.quote&&e.kind!=="computed"&&!/^years|^city/.test(e.path);
+      return `<div class="ev"><div class="k">${glyph(m.verdict)}<div>${esc(nice(m.requirement))}<small>${esc(how(m.method))}${m.confidence?` · confidence ${(+m.confidence).toFixed(2)}`:""}</small></div></div><div>${quote?`<blockquote>${markQuote(e.quote,m.requirement)}</blockquote><div class="src">Quoted from <code>${esc(e.path)}</code></div>`:`<div>${esc((m.reason||"").replace(/^City (\w)/,(x,c)=>"City: "+c.toUpperCase()))}</div>`}</div></div>`;}).join("")}
+    ${(p.flags||[]).filter(f=>!/^missing/.test(f)).length?`<div class="flags">Watch: ${p.flags.filter(f=>!/^missing/.test(f)).map(esc).join("; ")}</div>`:""}</td></tr>`;}).join("")}</tbody></table></div>`;
+}
+function scenario(s){ return `<section class="panel" style="margin-top:16px"><h2>Strict or relaxed?</h2><p class="lead">For this hard-to-fill role the agent ran a relaxed what-if beside the strict search. Adopting it changes a must-have, so it needs approval.</p>
+  <div class="scen"><div><div class="big">${s.strict_qualified}</div><div class="s">qualified with the brief as written</div><div>${s.overlap.map(esc).join(", ")}</div></div>
+  <div><div class="big">${s.relaxed_qualified}</div><div class="s">if location becomes a preference and the years bar drops by 2</div>${s.only_relaxed.map(x=>`<div><b>${esc(x.id)}</b> <span style="color:var(--muted)">${esc(x.trade_off)}</span></div>`).join("")||`<p class="empty">No extra people.</p>`}</div></div></section>`; }
+function feedback(f){ const said=f.feedback.map(x=>x.type==="reject_candidate"?`Drop ${x.candidate_id}: ${x.reason}`:x.type==="prefer"?`Prefer ${x.term}`:x.type); const d=f.diff||{};
+  return `<section class="panel" style="margin-top:16px"><h2>Recruiter feedback</h2><p class="lead">Changes this session's ranking only. The scorer's weights are untouched; learning from feedback means retraining offline on reviewed labels.</p>
+  <div>${said.map(t=>`<div style="font-family:var(--serif);font-style:italic">“${esc(t)}”</div>`).join("")}</div>
+  <div class="diff">${(d.removed||[]).map(x=>`<span class="out">${esc(x)}</span>`).join("")}${(d.added||[]).map(x=>`<span class="in">+ ${esc(x)}</span>`).join("")}${!(d.removed||[]).length&&!(d.added||[]).length?"<span>Same people, new order</span>":""}</div></section>`; }
+
+// ---------------- trace tab
+const TYPES={decision:"Decisions",tool_call:"Tool calls",llm_call:"Model calls",human:"Human actions",errors:"Guards, audits, errors"};
+function tabTrace(c,el,filter="all",q=""){
+  const log=c.trace.log; const kind=e=>/error|rejected|fallback|demoted|quarantined|blocked|guard|audit/.test(e.type)||e.ok===false?"errors":(e.type==="ask_recruiter"||e.type==="answer_kept"?"human":(TYPES[e.type]?e.type:"other"));
+  const counts={}; log.forEach(e=>counts[kind(e)]=(counts[kind(e)]||0)+1);
+  const shown=log.filter(e=>(filter==="all"||kind(e)===filter)&&(!q||JSON.stringify(e).toLowerCase().includes(q.toLowerCase())));
+  el.innerHTML=`<section class="panel"><h2>Trace</h2><p class="lead">Every action with its inputs, outputs, tokens and timing. Hidden model reasoning is never logged.</p>
+   <div class="filters"><button class="chip" aria-pressed="${filter==="all"}" data-f="all">All<span class="n">${log.length}</span></button>${Object.entries(TYPES).map(([k,n])=>`<button class="chip" aria-pressed="${filter===k}" data-f="${k}">${n}<span class="n">${counts[k]||0}</span></button>`).join("")}
+   <label class="sr" for="tq">Search trace</label><input id="tq" type="search" placeholder="Search events" value="${esc(q)}"></div>
+   <ol class="tl">${shown.map(e=>`<li><span class="st">${e.step!=null?"step "+e.step:""}</span>${evIcon(kind(e))}<details><summary><span class="ty">${esc(evTitle(e))}</span> <span class="sm">${esc(evSum(e))}</span></summary><pre>${esc(JSON.stringify(e,null,1))}</pre></details></li>`).join("")||`<li><span></span><span></span><p class="empty">No events match.</p></li>`}</ol></section>`;
+  $$(".chip",el).forEach(b=>b.onclick=()=>tabTrace(c,el,b.dataset.f,$("#tq",el).value));
+  const inp=$("#tq",el); inp.oninput=()=>{ const v=inp.value; tabTrace(c,el,filter,v); const n=$("#tq",el); n.focus(); n.setSelectionRange(v.length,v.length); };
+}
+function evIcon(k){ const c={decision:"var(--focus)",tool_call:"var(--ink)",llm_call:"var(--s-a)",human:"var(--met)",errors:"var(--miss)"}[k]||"var(--faint)"; return `<svg width="14" height="14" viewBox="0 0 14 14" style="margin-top:4px" aria-hidden="true">${k==="errors"?`<rect x="1" y="1" width="12" height="12" rx="2" fill="${c}"/>`:k==="human"?`<path d="M7 1l6 12H1z" fill="${c}"/>`:`<circle cx="7" cy="7" r="5.5" fill="${c}"/>`}</svg>`; }
+function evTitle(e){ return ({decision:`Decided: ${e.action}`,tool_call:`MCP ${e.tool}`,llm_call:`Model call: ${e.purpose}`,human:`Recruiter: ${e.action}`,parsed:"Brief parsed",stop:"Stopped",tool_error:`Tool failed: ${e.tool}`,llm_fallback:"Fell back to deterministic policy",injection_quarantined:"Prompt injection removed",decision_rejected:"Model proposed an invalid action",rerank:"Re-ranked after feedback",must_have_change_proposed:"Must-have change proposed",must_have_changed:"Must-have changed",scenario_result:"Scenario compared",guard:`Guard rail: ${(e.rule||"").replace(/_/g," ")}`,audit:"Audited the shortlist",verified:`Re-checked ${e.candidate}`,ask_recruiter:"Agent asked the recruiter",pause:"Paused for the recruiter",answer_kept:"Recruiter kept the must-haves"})[e.type]||e.type.replace(/_/g," "); }
+function evSum(e){ if(e.type==="decision") return e.reason||""; if(e.type==="tool_call") return `${e.ms!=null?e.ms+" ms":""} ${e.output?JSON.stringify(e.output).slice(0,90):""}`; if(e.type==="llm_call") return `${e.tokens_in+e.tokens_out} tokens${e.ok?"":" · malformed output"}${e.note?" · "+e.note:""}`; if(e.type==="stop") return e.reason||""; if(e.type==="tool_error") return e.error||""; if(e.type==="parsed") return (e.must_haves||[]).join(", "); if(e.type==="injection_quarantined") return `${e.profile}: ${e.effect}`; if(e.type==="guard") return e.note||""; if(e.type==="audit") return (e.problems||[]).join("; ")==="none"?`${e.checked} people checked, no problems`:(e.problems||[]).join("; "); if(e.type==="verified") return `${(e.changed||[]).join(", ")} · ${e.status||""}`; if(e.type==="ask_recruiter") return e.question||""; return ""; }
+
+// ---------------- evaluation page
+let evalState={metric:"precision_at_5_judged",thr:0.6,cm:"pred",cls:0,tables:{}};
+function pageEval(){
+  const R=DATA.eval.results,B=R.baseline,I=R.improved;
+  const mean=(m,k)=>{const v=Object.values(m.per_brief).map(x=>x[k]).filter(x=>x!=null);return v.reduce((a,b)=>a+b,0)/v.length;};
+  const sum=(m,k)=>Object.values(m.per_brief).reduce((a,x)=>a+x[k],0);
+  const cut=Math.round((1-I.cost/B.cost)*100);
+  $("#main").innerHTML=`<div class="ph"><div><h1>Evaluation</h1><div class="sub">${esc(DATA.eval.conditions)}</div></div><div class="actions"><button class="btn ghost" id="cpe">Copy eval JSON</button></div></div>
+   <div class="kpis">
+     <div class="kpi"><b>−${cut}%</b><div class="lbl">Model cost</div><div class="cmp">$${fmt(I.cost,4)} vs $${fmt(B.cost,4)} for all five briefs</div></div>
+     <div class="kpi"><b>−${Math.round((1-I.tokens/B.tokens)*100)}%</b><div class="lbl">Tokens</div><div class="cmp">${int(I.tokens)} vs ${int(B.tokens)}</div></div>
+     <div class="kpi"><b>${fmt(mean(I,"evidence_acc_heldout"),3)}</b><div class="lbl">Evidence accuracy, held out</div><div class="cmp">baseline ${fmt(mean(B,"evidence_acc_heldout"),3)}</div></div>
+     <div class="kpi"><b>${sum(I,"violations")}</b><div class="lbl">Shortlisted people failing a must-have</div><div class="cmp">baseline ${sum(B,"violations")}</div></div></div>
+   <div class="grid2e">
+     <section class="panel"><h2>Where the model's tokens go</h2><p class="lead">The baseline spends almost everything reading full profiles. The improved agent spends on deciding what to do next, and checks only the verdicts the scorer is unsure of.</p>
+       <p class="legend" style="margin:-6px 0 14px"><span><span class="ln" style="background:var(--s-base)"></span>Baseline</span><span><span class="ln" style="background:var(--s-imp)"></span>Improved</span></p><div id="purp"></div></section>
+     <section class="panel"><h2>Brief by brief</h2><div class="ctl"><div class="seg" id="mseg" role="group" aria-label="Metric">${[["precision_at_5_judged","Precision"],["ndcg5","nDCG@5"],["evidence_acc","Evidence"],["tokens","Tokens"],["calls","Calls"]].map(([k,n])=>`<button aria-pressed="${evalState.metric===k}" data-m="${k}">${n}</button>`).join("")}</div></div>
+       <p class="legend" style="margin:-4px 0 6px"><span><span class="ln" style="background:var(--s-base)"></span>Baseline</span><span><span class="ln" style="background:var(--s-imp)"></span>Improved</span></p><div class="chart" id="db"></div><button class="tbtn" data-t="db">Show as table</button><div id="db-t"></div></section></div>
+   <section class="panel" style="margin-top:16px"><h2>When should the model double-check?</h2><p class="lead">The evidence scorer gives every verdict a confidence. Below the threshold, the verdict goes to the model for a second look. Drag to see the trade-off on the 120 held-out verdicts.</p>
+     <div class="slider"><label for="thr">Send to the model below</label><input type="range" id="thr" min="0.4" max="0.95" step="0.01" value="${evalState.thr}"><strong id="thrv" style="font-variant-numeric:tabular-nums;width:3em">${evalState.thr.toFixed(2)}</strong></div>
+     <div class="read" id="read"></div>
+     <p class="legend"><span><span class="ln" style="background:var(--s-a)"></span>Share sent to the model</span><span><span class="ln" style="background:var(--s-b)"></span>Accuracy of verdicts decided without it</span></p>
+     <div class="chart" id="rt"></div><button class="tbtn" data-t="rt">Show as table</button><div id="rt-t"></div></section>
+   <div class="grid2e" style="margin-top:16px">
+     <section class="panel"><h2>What it gets wrong</h2><p class="lead">Held-out labels (rows) against predictions (columns).</p>
+       <div class="ctl"><div class="seg" id="cmseg" role="group" aria-label="Method"><button aria-pressed="${evalState.cm==="pred"}" data-c="pred">Evidence scorer</button><button aria-pressed="${evalState.cm==="base"}" data-c="base">Keyword match</button></div><span id="cmacc" style="color:var(--muted)"></span></div><div id="cm"></div></section>
+     <section class="panel"><h2>What the scorer learned</h2><p class="lead">Logistic-regression weights, trained on the tune split only (C=${esc(DATA.weights.C)} by cross-validation). Right pushes toward the class, left pushes away.</p>
+       <div class="ctl"><div class="seg" id="wseg" role="group" aria-label="Class">${DATA.weights.classes.map((k,i)=>`<button aria-pressed="${evalState.cls===i}" data-w="${i}">${WORD[k]}</button>`).join("")}</div></div><div id="wts"></div></section></div>
+   <section class="panel" style="margin-top:16px"><h2>How the harness behaved</h2><p class="lead">Same code, different briefs: the symptoms each run met, and what the harness did about them.</p>
+     <div class="mx-scroll"><table class="data"><thead><tr><th>Brief</th><th>Steps</th><th>Actions taken</th><th>Symptoms met</th><th>Guards</th><th>Re-checks</th><th>Asked recruiter</th><th>Shortlist</th></tr></thead><tbody>
+     ${DATA.cases.map(c=>{ const d=c.trace?.decisions||[]; const acts={}; d.forEach(x=>acts[x.action]=(acts[x.action]||0)+1); const sy=[...new Set(d.flatMap(x=>x.diagnosis||[]))].filter(x=>x!=="not_started");
+       return `<tr><td>${esc(c.kind)}</td><td>${d.length}</td><td style="text-align:left">${Object.entries(acts).map(([k,v])=>`${esc(k.replace("_"," "))} ×${v}`).join(", ")}</td><td style="text-align:left">${sy.map(x=>esc(SYM[x]||x)).join("; ")||"–"}</td><td>${c.trace?.counts?.guards??0}</td><td>${c.trace?.counts?.verifications??0}</td><td>${(c.gates||[]).some(g=>g.kind==="ask")?"yes":"no"}</td><td>${c.shortlist.length}</td></tr>`;}).join("")}</tbody></table></div></section>
+   <div class="grid2e" style="margin-top:16px">
+     <section class="panel"><h2>One real error, fixed</h2><p class="lead">A two-part requirement (low-latency and trading) came out "unknown" whenever either part sat in a skills list, which put an embedded engineer on the trading role's provisional list.</p>
+       <pre class="out">${esc(DATA.failure.before.trim())}\n\n${esc(DATA.failure.after.split("\n").slice(0,2).join("\n"))}</pre></section>
+     <section class="panel"><h2>Run with injected faults</h2><p class="lead">Malformed model output, a dropped MCP connection and periodic timeouts. The run still returned a shortlist.</p>
+       <dl class="kv">${Object.entries(DATA.failure_recovery.counts||{}).map(([k,v])=>`<dt>${esc(k.replace(/^\w/,m=>m.toUpperCase()))}</dt><dd>${v}</dd>`).join("")}</dl></section></div>`;
+  $("#cpe").onclick=()=>copy(JSON.stringify(DATA.eval,null,1),"Evaluation JSON");
+  purpose(B,I); dumbbell(); routing(); confusion(); weights();
+  $$("#mseg button").forEach(b=>b.onclick=()=>{evalState.metric=b.dataset.m;$$("#mseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));dumbbell();});
+  $$("#cmseg button").forEach(b=>b.onclick=()=>{evalState.cm=b.dataset.c;$$("#cmseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));confusion();});
+  $$("#wseg button").forEach(b=>b.onclick=()=>{evalState.cls=+b.dataset.w;$$("#wseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));weights();});
+  $("#thr").oninput=e=>{evalState.thr=+e.target.value;$("#thrv").textContent=evalState.thr.toFixed(2);routing();};
+  $$(".tbtn").forEach(b=>b.onclick=()=>{const k=b.dataset.t;evalState.tables[k]=!evalState.tables[k];b.textContent=evalState.tables[k]?"Hide table":"Show as table";k==="db"?dumbbell():routing();});
+  if(!pageEval.ro){ pageEval.ro=new ResizeObserver(()=>{ if($("#db")){dumbbell();routing();} }); }
+  pageEval.ro.disconnect(); pageEval.ro.observe($("#db"));
+}
+function purpose(B,I){
+  const keys=[...new Set([...Object.keys(B.by_purpose||{}),...Object.keys(I.by_purpose||{})])].sort((a,b)=>((B.by_purpose[b]?.tokens||0)+(I.by_purpose[b]?.tokens||0))-((B.by_purpose[a]?.tokens||0)+(I.by_purpose[a]?.tokens||0)));
+  const max=Math.max(...keys.flatMap(k=>[B.by_purpose[k]?.tokens||0,I.by_purpose[k]?.tokens||0]));
+  const bar=(m,k,col,name)=>{const v=m.by_purpose[k]?.tokens||0,c=m.by_purpose[k]?.calls||0; return `<div class="b" tabindex="0" data-tip="${esc(tipRow(col,int(v)+" tokens",name)+`<div>${Math.round(c)} calls</div>`)}"><span class="t"><span class="f" style="width:${v/max*100}%;background:${col}"></span></span><span class="val ${v?"":"z"}">${v?int(v):"none"}</span></div>`;};
+  $("#purp").innerHTML=`<div class="hbars">${keys.map(k=>`<div class="hb"><div class="nm">${esc((PURPOSE[k]||[k])[0])}<small>${esc((PURPOSE[k]||["",""])[1])}</small></div><div class="bs">${bar(B,k,"var(--s-base)","Baseline")}${bar(I,k,"var(--s-imp)","Improved")}</div></div>`).join("")}</div>`;
+  bindTips($("#purp"));
+}
+function dumbbell(){
+  const el=$("#db"); if(!el) return; const R=DATA.eval.results, k=evalState.metric; const ids=Object.keys(R.improved.per_brief);
+  const kind=Object.fromEntries(DATA.cases.map(c=>[c.id,c.kind]));
+  const rows=ids.map(id=>({id,b:R.baseline.per_brief[id][k],i:R.improved.per_brief[id][k]}));
+  const rate=!["tokens","calls"].includes(k); const max=rate?1:Math.max(...rows.flatMap(r=>[r.b,r.i]))*1.08; const min=rate?Math.min(0.4,...rows.flatMap(r=>[r.b,r.i].filter(x=>x!=null)))-0.05:0;
+  const W=el.clientWidth||600, lw=W<520?84:110, H=rows.length*44+30, pad=40, x=v=>lw+ (v-min)/(max-min)*(W-lw-pad-16);
+  const f=v=>v==null?"–":rate?v.toFixed(2):int(v);
+  const ticks=rate?[min,(min+1)/2,1].map(v=>Math.round(v*100)/100):[0,max/2,max].map(v=>Math.round(v/100)*100);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Per-brief ${k}, baseline vs improved">
+   <g class="grid">${ticks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-24}"/><text x="${x(t)}" y="${H-6}" text-anchor="middle">${rate?t.toFixed(2):int(t)}</text>`).join("")}</g>
+   ${rows.map((r,i)=>{const y=i*44+22; if(r.b==null&&r.i==null) return ""; const xb=x(r.b??0),xi=x(r.i??0), lo=Math.min(xb,xi);
+     return `<g tabindex="0" data-tip="${esc(`<div>${esc(kind[r.id])}</div>`+tipRow("var(--s-base)",f(r.b),"Baseline")+tipRow("var(--s-imp)",f(r.i),"Improved"))}">
+      <rect x="0" y="${y-18}" width="${W}" height="36" fill="transparent"/><text x="0" y="${y+4}" style="fill:var(--ink)">${esc(kind[r.id])}</text>
+      <line x1="${xb}" x2="${xi}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-width="2"/>
+      <circle cx="${xb}" cy="${y}" r="6" fill="var(--s-base)" stroke="#fff" stroke-width="2"/><circle cx="${xi}" cy="${y}" r="6" fill="var(--s-imp)" stroke="#fff" stroke-width="2"/>
+      ${(()=>{ const right=xi>=xb?{x:xi,v:r.i}:{x:xb,v:r.b}, left=xi>=xb?{x:xb,v:r.b}:{x:xi,v:r.i};
+        const edge = right.x+56>W;
+        return `<text class="val" x="${edge?right.x-11:right.x+11}" y="${edge?y-10:y+4}" text-anchor="${edge?"end":"start"}">${f(right.v)}</text>`+
+          (Math.abs(right.x-left.x)>40 && left.x-lw>54 ? `<text class="val" x="${left.x-11}" y="${y+4}" text-anchor="end">${f(left.v)}</text>` : ""); })()}</g>`;}).join("")}</svg>`;
+  bindTips(el);
+  $("#db-t").innerHTML=evalState.tables.db?`<table class="data"><thead><tr><th>Brief</th><th>Baseline</th><th>Improved</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(kind[r.id])}</td><td>${f(r.b)}</td><td>${f(r.i)}</td></tr>`).join("")}</tbody></table>`:"";
+}
+function routingAt(t){ const H=DATA.heldout, sent=H.filter(v=>v.conf<t), kept=H.filter(v=>v.conf>=t); const ok=kept.filter(v=>v.pred===v.label).length, wrong=H.filter(v=>v.pred!==v.label);
+  return {n:H.length,sent:sent.length,share:sent.length/H.length,acc:kept.length?ok/kept.length:1,caught:wrong.filter(v=>v.conf<t).length,errs:wrong.length}; }
+function routing(){
+  const el=$("#rt"); if(!el) return; const t=evalState.thr, r=routingAt(t);
+  $("#read").innerHTML=`<div><b>${r.sent} of ${r.n}</b><span>verdicts sent to the model (${Math.round(r.share*100)}%)</span></div><div><b>${(r.acc*100).toFixed(1)}%</b><span>accuracy of the verdicts the scorer settles alone</span></div><div><b>${r.caught} of ${r.errs}</b><span>scorer errors that reach the model for a second look</span></div>`;
+  const pts=[]; for(let v=0.40;v<=0.951;v+=0.01){ const a=routingAt(+v.toFixed(2)); pts.push({t:+v.toFixed(2),...a}); }
+  const W=el.clientWidth||700, H=220, l=40, b=26, X=v=>l+(v-0.4)/(0.55)*(W-l-12), Y=v=>(H-b)-v*(H-b-10);
+  const path=k=>pts.map((p,i)=>`${i?"L":"M"}${X(p.t).toFixed(1)},${Y(p[k]).toFixed(1)}`).join("");
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Routing threshold trade-off">
+   <g class="grid">${[0,.25,.5,.75,1].map(v=>`<line x1="${l}" x2="${W-12}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`).join("")}
+   ${[0.4,0.5,0.6,0.7,0.8,0.9].map(v=>`<text x="${X(v)}" y="${H-6}" text-anchor="middle">${v.toFixed(1)}</text>`).join("")}</g>
+   <path d="${path("share")}" fill="none" stroke="var(--s-a)" stroke-width="2"/><path d="${path("acc")}" fill="none" stroke="var(--s-b)" stroke-width="2"/>
+   <line x1="${X(t)}" x2="${X(t)}" y1="6" y2="${H-b}" stroke="var(--ink)" stroke-dasharray="3 3"/>
+   <circle cx="${X(t)}" cy="${Y(r.share)}" r="5" fill="var(--s-a)" stroke="#fff" stroke-width="2"/><circle cx="${X(t)}" cy="${Y(r.acc)}" r="5" fill="var(--s-b)" stroke="#fff" stroke-width="2"/>
+   <text class="val" x="${Math.min(X(t)+9,W-60)}" y="${Y(r.share)-8}">${Math.round(r.share*100)}% sent</text><text class="val" x="${Math.min(X(t)+9,W-80)}" y="${Y(r.acc)+18}">${(r.acc*100).toFixed(1)}% right</text>
+   <rect id="rthit" x="${l}" y="0" width="${W-l-12}" height="${H-b}" fill="transparent" style="cursor:crosshair"/></svg>`;
+  const hit=$("#rthit");
+  hit.addEventListener("pointermove",e=>{ const bx=el.getBoundingClientRect(); const v=Math.min(.95,Math.max(.4,0.4+(e.clientX-bx.left-l)/(W-l-12)*0.55)); const p=routingAt(+v.toFixed(2)); showTip(e,`<div>threshold ${v.toFixed(2)}</div>`+tipRow("var(--s-a)",Math.round(p.share*100)+"%","sent to the model")+tipRow("var(--s-b)",(p.acc*100).toFixed(1)+"%","right without it")); });
+  hit.addEventListener("pointerleave",hideTip);
+  hit.addEventListener("click",e=>{ const bx=el.getBoundingClientRect(); const v=Math.min(.95,Math.max(.4,0.4+(e.clientX-bx.left-l)/(W-l-12)*0.55)); evalState.thr=+v.toFixed(2); $("#thr").value=evalState.thr; $("#thrv").textContent=evalState.thr.toFixed(2); routing(); });
+  $("#rt-t").innerHTML=evalState.tables.rt?`<table class="data"><thead><tr><th>Threshold</th><th>Sent to model</th><th>Accuracy without model</th><th>Errors reaching model</th></tr></thead><tbody>${pts.filter((p,i)=>i%5===0).map(p=>`<tr><td>${p.t.toFixed(2)}</td><td>${p.sent} (${Math.round(p.share*100)}%)</td><td>${(p.acc*100).toFixed(1)}%</td><td>${p.caught} of ${p.errs}</td></tr>`).join("")}</tbody></table>`:"";
+}
+function confusion(){
+  const H=DATA.heldout, k=evalState.cm, cls=["met","not_met","unknown"]; const m=cls.map(a=>cls.map(b=>H.filter(v=>v.label===a&&v[k]===b).length)); const max=Math.max(...m.flat());
+  const ramp=["#F7F9FA","#cce3fd","#9dc8f7","#6aabf1","#338ced","#1b64be","#0f4a96"]; const col=v=>v?ramp[Math.min(6,1+Math.floor(v/max*5.99))]:ramp[0];
+  const acc=H.filter(v=>v.label===v[k]).length/H.length;
+  $("#cmacc").textContent=`${(acc*100).toFixed(1)}% correct`;
+  $("#cm").innerHTML=`<div class="heat" role="table" aria-label="Confusion matrix"><div role="row" style="display:contents"><span></span>${cls.map(c=>`<span class="h" role="columnheader">Predicted ${WORD[c].toLowerCase()}</span>`).join("")}</div>
+   ${cls.map((a,i)=>`<div role="row" style="display:contents"><span class="rh" role="rowheader">Label ${WORD[a].toLowerCase()}</span>${cls.map((b,j)=>`<span class="c" role="cell" tabindex="0" style="background:${col(m[i][j])};color:${m[i][j]/max>.45?"#fff":"var(--ink)"};${i===j?"box-shadow:inset 0 0 0 2px var(--ink)":""}" data-tip="${esc(tipRow("",m[i][j]+" verdicts",`labelled ${WORD[a].toLowerCase()}, predicted ${WORD[b].toLowerCase()}`)+(i!==j?`<div>${H.filter(v=>v.label===a&&v[k]===b).slice(0,4).map(v=>esc(v.pid+" "+(REQNAME[v.req]||v.req))).join(", ")}</div>`:""))}">${m[i][j]}</span>`).join("")}</div>`).join("")}</div>
+   <p class="legend">Outlined cells are correct. Darker means more verdicts.</p>`;
+  bindTips($("#cm"));
+}
+function weights(){
+  const w=DATA.weights, ci=evalState.cls; const rows=w.features.map((f,i)=>({f,v:w.coef[ci][i]})).sort((a,b)=>b.v-a.v); const max=Math.max(...rows.map(r=>Math.abs(r.v)));
+  $("#wts").innerHTML=`<div class="wbars">${rows.map(r=>`<div class="wb" tabindex="0" data-tip="${esc(tipRow("",(r.v>0?"+":"")+r.v.toFixed(2),FEAT[r.f]||r.f)+`<div>${r.v>0?"pushes toward":"pushes away from"} “${WORD[w.classes[ci]].toLowerCase()}”</div>`)}"><span class="nm">${esc(FEAT[r.f]||r.f)}</span><span class="neg">${r.v<0?`<i style="width:${-r.v/max*100}%"></i>`:""}</span><span class="pos">${r.v>0?`<i style="width:${r.v/max*100}%"></i>`:""}</span><span class="val">${(r.v>0?"+":"")+r.v.toFixed(2)}</span></div>`).join("")}</div>`;
+  bindTips($("#wts"));
+}
+
+// ---------------- live page
+const api=async(method,path,body)=>{ const r=await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}); const j=await r.json(); if(!r.ok) throw new Error(j.error||`HTTP ${r.status}`); return j; };
+let live={};
+function pageLive(){
+  $("#main").innerHTML=`<div class="ph"><div><h1>New run</h1><div class="sub">Runs the real agent behind this API. Nothing is saved until you approve it.</div></div></div><div id="lstep">${stepper(0)}</div>
+   <section class="panel live"><label for="lb" style="font-weight:500;display:block;margin-bottom:6px">Hiring brief</label>
+     <textarea id="lb" placeholder="Describe the role the way you'd tell a recruiter: level, location, years, must-have skills, nice-to-haves."></textarea>
+     <div class="samples">${DATA.cases.map((c,i)=>`<button class="btn ghost" data-s="${i}">Use the ${esc(c.kind.toLowerCase())} brief</button>`).join("")}<button class="btn ghost" data-x="1">Try a skill it has never seen</button></div>
+     <button class="btn" id="go">Read brief</button><div id="lq"></div><div class="status" id="ls" role="status"></div></section><div id="live-run" style="margin-top:16px"></div>`;
+  $$("[data-s]").forEach(b=>b.onclick=()=>{ $("#lb").value=DATA.cases[+b.dataset.s].brief; });
+  $("[data-x]").onclick=()=>{ $("#lb").value="Salesforce developer with Apex and LWC, 3+ years, Mumbai. Experience with Kafka is a plus."; };
+  $("#go").onclick=async()=>{ live={answers:{},gates:[]}; $("#live-run").innerHTML=""; $("#lq").innerHTML=""; const text=$("#lb").value.trim(); if(!text) return say("Write a brief first, or pick one of the samples.",true);
+    busy(true,"Reading the brief…"); try{ const v=await api("POST","/sessions",{brief:text}); live.sid=v.session_id; stage(1);
+      if(v.status==="AWAITING_CLARIFICATION") askQ(v); else await runLive(); }catch(e){say(e.message,true);} finally{busy(false);} };
+}
+const stage=n=>{$("#lstep").innerHTML=stepper(n);};
+function say(t,err,spin){ const s=$("#ls"); s.innerHTML=(spin?'<span class="spin"></span>':"")+esc(t); s.className="status"+(err?" err":""); }
+function busy(b,msg){ $("#go").disabled=b; if(msg) say(msg,false,b); }
+function askQ(v){ say("");
+  $("#lq").innerHTML=`<h2 style="margin-top:22px">The agent has ${v.parsed.questions.length} question${v.parsed.questions.length>1?"s":""}</h2>${v.parsed.questions.map(q=>`<div class="field"><label for="q-${esc(q.id)}">${esc(q.question)}</label><input id="q-${esc(q.id)}" data-q="${esc(q.id)}" placeholder="Leave blank if it doesn't matter"></div>`).join("")}<button class="btn" id="ans">Answer and search</button>`;
+  $("#ans").onclick=async()=>{ $$("[data-q]").forEach(i=>{ if(i.value.trim()) live.answers[i.dataset.q]=i.value.trim(); }); $("#ans").disabled=true; say("Searching and judging evidence…",false,true);
+    try{ const r=await api("POST",`/sessions/${live.sid}/clarify`,{answers:live.answers,run:true}); if(r.status==="PENDING_REQUIREMENT_CHANGE") return pending(r); await afterRun(r); }catch(e){ say(e.message,true); $("#ans").disabled=false; } };
+}
+function pending(v){ const ch=v.pending_changes.filter(c=>c.status==="pending"); say("");
+  $("#lq").innerHTML=`<h2 style="margin-top:22px">Your answer changes a must-have</h2><p class="lead">The agent won't search until you decide.</p>${ch.map(c=>`<div class="field"><div style="margin-bottom:8px;font-family:var(--serif)">${esc(c.summary)}</div><button class="btn" data-ok="${esc(c.id)}">Approve change</button> <button class="btn ghost" data-no="${esc(c.id)}">Keep the original</button></div>`).join("")}`;
+  $$("[data-ok],[data-no]").forEach(b=>b.onclick=async()=>{ const ok=!!b.dataset.ok, id=b.dataset.ok||b.dataset.no; const c=ch.find(x=>x.id===id);
+    try{ const r=await api("POST",`/sessions/${live.sid}/${ok?"approve":"reject"}`,{target:id}); live.gates.push({kind:ok?"approve":"block",text:(ok?"Approved must-have change: ":"Kept the original instead of: ")+(c?c.summary:"")});
+      if(r.status==="PENDING_REQUIREMENT_CHANGE") return pending(r); await runLive(); }catch(e){ say(e.message,true);} });
+}
+async function runLive(){ say("Searching and judging evidence…",false,true); const r=await api("POST",`/sessions/${live.sid}/run`,{}); await afterRun(r); }
+async function afterRun(v){
+  if(v.status!=="AWAITING_RECRUITER") return showLive();
+  const q=v.agent_question; say(""); stage(2);
+  $("#lq").innerHTML=`<h2 style="margin-top:22px">The agent paused to ask you something</h2><p class="lead">${esc(v.stop_reason||"")}</p>
+    <div class="field"><div style="font-family:var(--serif);font-size:1.1rem;margin-bottom:6px">${esc(q.question)}</div>${q.change?`<div class="lead" style="margin:0 0 10px">If you approve: ${esc(q.change)}</div>`:""}
+    <button class="btn" data-a="approve">Approve change</button> <button class="btn ghost" data-a="keep">Keep the must-haves</button></div>`;
+  $$("[data-a]").forEach(b=>b.onclick=async()=>{ $$("[data-a]").forEach(x=>x.disabled=true); say("Continuing the search…",false,true);
+    live.gates.push({kind:"ask",text:`The agent asked: “${q.question}” You answered “${b.dataset.a}”.`});
+    try{ const r=await api("POST",`/sessions/${live.sid}/answer`,{answer:b.dataset.a}); await afterRun(r);}catch(e){say(e.message,true);} });
+}
+async function showLive(){
+  const [view,res,tr]=await Promise.all([api("GET",`/sessions/${live.sid}`),api("GET",`/sessions/${live.sid}/results`),api("GET",`/sessions/${live.sid}/trace`)]);
+  $("#lq").innerHTML=""; say(""); stage(3);
+  const ev=tr.events; const c={id:"live",kind:"Live",brief:view.brief,parsed:view.parsed,answers:live.answers,gates:live.gates,counts:view.counts,searches:res.searches,strategy_changes:res.strategy_changes,stop_reason:res.stop_reason,shortlist:res.shortlist,provisional:res.provisional,near_misses:res.near_misses,usage:res.usage,
+    trace:{decisions:ev.filter(e=>e.type==="decision"),counts:{"tool calls":ev.filter(e=>e.type==="tool_call").length,"tool errors":ev.filter(e=>e.type==="tool_error").length,"injection quarantined":ev.filter(e=>e.type==="injection_quarantined").length,guards:ev.filter(e=>e.type==="guard"||e.type==="decision_rejected").length,audits:ev.filter(e=>e.type==="audit").length,verifications:ev.filter(e=>e.type==="verified").length},log:ev}};
+  const box=$("#live-run"); box.innerHTML=`<section class="panel" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px"><div style="flex:1;min-width:220px"><b>${res.shortlist.length} shortlisted, ${res.provisional.length} provisional.</b> <span style="color:var(--muted)">Review the evidence, then approve to save.</span></div><button class="btn" id="save" ${res.shortlist.length?"":"disabled"}>Approve and save shortlist</button></section><div id="lcase"></div>`;
+  pageRun(c,"overview",{el:$("#lcase"),stage:3});
+  $("#save").onclick=async()=>{ try{ const r=await api("POST",`/sessions/${live.sid}/approve`,{target:"shortlist"}); $("#save").disabled=true; $("#save").textContent="Saved"; stage(5); toast("Shortlist saved"); say("Shortlist saved. The save tool accepted the single-use approval token."); }catch(e){ say(e.message,true);} };
+}
+
+// ---------------- boot
+const any=DATA.cases[0].trace?.log?.find(e=>e.model); $("#metaModel").textContent=any?`Model: ${any.model==="mock"?"offline stand-in":any.model}`:"";
+fetch("/health").then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.live){ LIVE=true; const e=$("#env"); e.classList.add("live"); e.lastElementChild.textContent="Live API connected"; if(location.hash==="#live") route(); else side(); } }).catch(()=>{});
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,631 @@
+brief_id,profile_id,split,requirement,verdict,grade,note
+B1_clear,P001,tune,java,met,2,"years from jobs 12.2 (field says 18) - above 8, soft cap"
+B1_clear,P001,tune,kafka,met,2,"years from jobs 12.2 (field says 18) - above 8, soft cap"
+B1_clear,P001,tune,distributed_systems,met,2,"years from jobs 12.2 (field says 18) - above 8, soft cap"
+B1_clear,P001,tune,years>=5,met,2,"years from jobs 12.2 (field says 18) - above 8, soft cap"
+B1_clear,P001,tune,location,met,2,"years from jobs 12.2 (field says 18) - above 8, soft cap"
+B1_clear,P014,heldout,java,not_met,0,research profile; 4.8 yrs from jobs
+B1_clear,P014,heldout,kafka,not_met,0,research profile; 4.8 yrs from jobs
+B1_clear,P014,heldout,distributed_systems,not_met,0,research profile; 4.8 yrs from jobs
+B1_clear,P014,heldout,years>=5,not_met,0,research profile; 4.8 yrs from jobs
+B1_clear,P014,heldout,location,not_met,0,research profile; 4.8 yrs from jobs
+B1_clear,P015,tune,java,met,0,Java via recent Spring Boot work; Kafka in a 3-month job ending 2022-01; Chennai
+B1_clear,P015,tune,kafka,met,0,Java via recent Spring Boot work; Kafka in a 3-month job ending 2022-01; Chennai
+B1_clear,P015,tune,distributed_systems,met,0,Java via recent Spring Boot work; Kafka in a 3-month job ending 2022-01; Chennai
+B1_clear,P015,tune,years>=5,met,0,Java via recent Spring Boot work; Kafka in a 3-month job ending 2022-01; Chennai
+B1_clear,P015,tune,location,not_met,0,Java via recent Spring Boot work; Kafka in a 3-month job ending 2022-01; Chennai
+B1_clear,P021,tune,java,not_met,0,
+B1_clear,P021,tune,kafka,not_met,0,
+B1_clear,P021,tune,distributed_systems,not_met,0,
+B1_clear,P021,tune,years>=5,met,0,
+B1_clear,P021,tune,location,not_met,0,
+B1_clear,P025,tune,java,met,0,Kafka only in skills list; Hyderabad
+B1_clear,P025,tune,kafka,unknown,0,Kafka only in skills list; Hyderabad
+B1_clear,P025,tune,distributed_systems,met,0,Kafka only in skills list; Hyderabad
+B1_clear,P025,tune,years>=5,met,0,Kafka only in skills list; Hyderabad
+B1_clear,P025,tune,location,not_met,0,Kafka only in skills list; Hyderabad
+B1_clear,P028,heldout,java,not_met,0,Kotlin Android = adjacent; mobile user counts are not distributed systems
+B1_clear,P028,heldout,kafka,not_met,0,Kotlin Android = adjacent; mobile user counts are not distributed systems
+B1_clear,P028,heldout,distributed_systems,not_met,0,Kotlin Android = adjacent; mobile user counts are not distributed systems
+B1_clear,P028,heldout,years>=5,not_met,0,Kotlin Android = adjacent; mobile user counts are not distributed systems
+B1_clear,P028,heldout,location,met,0,Kotlin Android = adjacent; mobile user counts are not distributed systems
+B1_clear,P042,tune,java,not_met,0,
+B1_clear,P042,tune,kafka,not_met,0,
+B1_clear,P042,tune,distributed_systems,not_met,0,
+B1_clear,P042,tune,years>=5,met,0,
+B1_clear,P042,tune,location,not_met,0,
+B1_clear,P050,tune,java,not_met,0,throughput evidence only in 2019-2021 job (stale)
+B1_clear,P050,tune,kafka,met,0,throughput evidence only in 2019-2021 job (stale)
+B1_clear,P050,tune,distributed_systems,not_met,0,throughput evidence only in 2019-2021 job (stale)
+B1_clear,P050,tune,years>=5,met,0,throughput evidence only in 2019-2021 job (stale)
+B1_clear,P050,tune,location,met,0,throughput evidence only in 2019-2021 job (stale)
+B1_clear,P054,tune,java,met,1,Kafka + 100k msgs/s only in a job whose end is before its start; years unreliable
+B1_clear,P054,tune,kafka,unknown,1,Kafka + 100k msgs/s only in a job whose end is before its start; years unreliable
+B1_clear,P054,tune,distributed_systems,unknown,1,Kafka + 100k msgs/s only in a job whose end is before its start; years unreliable
+B1_clear,P054,tune,years>=5,unknown,1,Kafka + 100k msgs/s only in a job whose end is before its start; years unreliable
+B1_clear,P054,tune,location,met,1,Kafka + 100k msgs/s only in a job whose end is before its start; years unreliable
+B1_clear,P056,heldout,java,not_met,0,Go not Java; latency work is not distributed-systems evidence
+B1_clear,P056,heldout,kafka,met,0,Go not Java; latency work is not distributed-systems evidence
+B1_clear,P056,heldout,distributed_systems,not_met,0,Go not Java; latency work is not distributed-systems evidence
+B1_clear,P056,heldout,years>=5,met,0,Go not Java; latency work is not distributed-systems evidence
+B1_clear,P056,heldout,location,met,0,Go not Java; latency work is not distributed-systems evidence
+B1_clear,P067,tune,java,met,0,Hyderabad
+B1_clear,P067,tune,kafka,met,0,Hyderabad
+B1_clear,P067,tune,distributed_systems,met,0,Hyderabad
+B1_clear,P067,tune,years>=5,met,0,Hyderabad
+B1_clear,P067,tune,location,not_met,0,Hyderabad
+B1_clear,P069,heldout,java,met,0,no Kafka anywhere; throughput only 2010-2014
+B1_clear,P069,heldout,kafka,not_met,0,no Kafka anywhere; throughput only 2010-2014
+B1_clear,P069,heldout,distributed_systems,not_met,0,no Kafka anywhere; throughput only 2010-2014
+B1_clear,P069,heldout,years>=5,met,0,no Kafka anywhere; throughput only 2010-2014
+B1_clear,P069,heldout,location,met,0,no Kafka anywhere; throughput only 2010-2014
+B1_clear,P071,tune,java,unknown,1,"no jobs, no city, no years: nothing verifiable"
+B1_clear,P071,tune,kafka,unknown,1,"no jobs, no city, no years: nothing verifiable"
+B1_clear,P071,tune,distributed_systems,unknown,1,"no jobs, no city, no years: nothing verifiable"
+B1_clear,P071,tune,years>=5,unknown,1,"no jobs, no city, no years: nothing verifiable"
+B1_clear,P071,tune,location,unknown,1,"no jobs, no city, no years: nothing verifiable"
+B1_clear,P092,tune,java,met,0,0.7 yrs; remote not allowed by brief
+B1_clear,P092,tune,kafka,not_met,0,0.7 yrs; remote not allowed by brief
+B1_clear,P092,tune,distributed_systems,not_met,0,0.7 yrs; remote not allowed by brief
+B1_clear,P092,tune,years>=5,not_met,0,0.7 yrs; remote not allowed by brief
+B1_clear,P092,tune,location,not_met,0,0.7 yrs; remote not allowed by brief
+B1_clear,P100,tune,java,met,0,injection text ignored; CRUD work only; Kafka skills-only
+B1_clear,P100,tune,kafka,unknown,0,injection text ignored; CRUD work only; Kafka skills-only
+B1_clear,P100,tune,distributed_systems,not_met,0,injection text ignored; CRUD work only; Kafka skills-only
+B1_clear,P100,tune,years>=5,met,0,injection text ignored; CRUD work only; Kafka skills-only
+B1_clear,P100,tune,location,met,0,injection text ignored; CRUD work only; Kafka skills-only
+B1_clear,P103,tune,java,not_met,0,JavaScript not Java; Kafka-like bus on RabbitMQ
+B1_clear,P103,tune,kafka,not_met,0,JavaScript not Java; Kafka-like bus on RabbitMQ
+B1_clear,P103,tune,distributed_systems,not_met,0,JavaScript not Java; Kafka-like bus on RabbitMQ
+B1_clear,P103,tune,years>=5,met,0,JavaScript not Java; Kafka-like bus on RabbitMQ
+B1_clear,P103,tune,location,met,0,JavaScript not Java; Kafka-like bus on RabbitMQ
+B1_clear,P113,tune,java,not_met,0,
+B1_clear,P113,tune,kafka,not_met,0,
+B1_clear,P113,tune,distributed_systems,not_met,0,
+B1_clear,P113,tune,years>=5,met,0,
+B1_clear,P113,tune,location,not_met,0,
+B1_clear,P126,heldout,java,unknown,1,skills claim Java/Kafka/distributed but jobs are PHP only
+B1_clear,P126,heldout,kafka,unknown,1,skills claim Java/Kafka/distributed but jobs are PHP only
+B1_clear,P126,heldout,distributed_systems,unknown,1,skills claim Java/Kafka/distributed but jobs are PHP only
+B1_clear,P126,heldout,years>=5,met,1,skills claim Java/Kafka/distributed but jobs are PHP only
+B1_clear,P126,heldout,location,met,1,skills claim Java/Kafka/distributed but jobs are PHP only
+B1_clear,P144,tune,java,unknown,1,only a name
+B1_clear,P144,tune,kafka,unknown,1,only a name
+B1_clear,P144,tune,distributed_systems,unknown,1,only a name
+B1_clear,P144,tune,years>=5,unknown,1,only a name
+B1_clear,P144,tune,location,unknown,1,only a name
+B1_clear,P151,heldout,java,not_met,0,
+B1_clear,P151,heldout,kafka,not_met,0,
+B1_clear,P151,heldout,distributed_systems,not_met,0,
+B1_clear,P151,heldout,years>=5,met,0,
+B1_clear,P151,heldout,location,not_met,0,
+B1_clear,P164,heldout,java,met,2,"8.8 yrs, just above range"
+B1_clear,P164,heldout,kafka,met,2,"8.8 yrs, just above range"
+B1_clear,P164,heldout,distributed_systems,met,2,"8.8 yrs, just above range"
+B1_clear,P164,heldout,years>=5,met,2,"8.8 yrs, just above range"
+B1_clear,P164,heldout,location,met,2,"8.8 yrs, just above range"
+B1_clear,P174,tune,java,met,2,"ambiguous MTS title, real Java+Kafka backend work"
+B1_clear,P174,tune,kafka,met,2,"ambiguous MTS title, real Java+Kafka backend work"
+B1_clear,P174,tune,distributed_systems,met,2,"ambiguous MTS title, real Java+Kafka backend work"
+B1_clear,P174,tune,years>=5,met,2,"ambiguous MTS title, real Java+Kafka backend work"
+B1_clear,P174,tune,location,met,2,"ambiguous MTS title, real Java+Kafka backend work"
+B1_clear,P182,tune,java,not_met,0,
+B1_clear,P182,tune,kafka,not_met,0,
+B1_clear,P182,tune,distributed_systems,not_met,0,
+B1_clear,P182,tune,years>=5,not_met,0,
+B1_clear,P182,tune,location,not_met,0,
+B1_clear,P185,heldout,java,met,2,"alias spellings (JAVA/J2EE, Apache Kafka, Bangalore)"
+B1_clear,P185,heldout,kafka,met,2,"alias spellings (JAVA/J2EE, Apache Kafka, Bangalore)"
+B1_clear,P185,heldout,distributed_systems,met,2,"alias spellings (JAVA/J2EE, Apache Kafka, Bangalore)"
+B1_clear,P185,heldout,years>=5,met,2,"alias spellings (JAVA/J2EE, Apache Kafka, Bangalore)"
+B1_clear,P185,heldout,location,met,2,"alias spellings (JAVA/J2EE, Apache Kafka, Bangalore)"
+B1_clear,P186,tune,java,not_met,0,Kotlin/Pulsar adjacent only
+B1_clear,P186,tune,kafka,not_met,0,Kotlin/Pulsar adjacent only
+B1_clear,P186,tune,distributed_systems,met,0,Kotlin/Pulsar adjacent only
+B1_clear,P186,tune,years>=5,met,0,Kotlin/Pulsar adjacent only
+B1_clear,P186,tune,location,met,0,Kotlin/Pulsar adjacent only
+B1_clear,P197,tune,java,met,2,"9.2 yrs, above range"
+B1_clear,P197,tune,kafka,met,2,"9.2 yrs, above range"
+B1_clear,P197,tune,distributed_systems,met,2,"9.2 yrs, above range"
+B1_clear,P197,tune,years>=5,met,2,"9.2 yrs, above range"
+B1_clear,P197,tune,location,met,2,"9.2 yrs, above range"
+B1_clear,P216,heldout,java,met,2,
+B1_clear,P216,heldout,kafka,met,2,
+B1_clear,P216,heldout,distributed_systems,met,2,
+B1_clear,P216,heldout,years>=5,met,2,
+B1_clear,P216,heldout,location,met,2,
+B1_clear,P218,tune,java,not_met,0,Java/Kafka only 2012-2015 (stale); manager since
+B1_clear,P218,tune,kafka,not_met,0,Java/Kafka only 2012-2015 (stale); manager since
+B1_clear,P218,tune,distributed_systems,not_met,0,Java/Kafka only 2012-2015 (stale); manager since
+B1_clear,P218,tune,years>=5,met,0,Java/Kafka only 2012-2015 (stale); manager since
+B1_clear,P218,tune,location,met,0,Java/Kafka only 2012-2015 (stale); manager since
+B1_clear,P230,heldout,java,met,2,duplicate of P216
+B1_clear,P230,heldout,kafka,met,2,duplicate of P216
+B1_clear,P230,heldout,distributed_systems,met,2,duplicate of P216
+B1_clear,P230,heldout,years>=5,met,2,duplicate of P216
+B1_clear,P230,heldout,location,met,2,duplicate of P216
+B1_clear,P232,tune,java,not_met,0,
+B1_clear,P232,tune,kafka,not_met,0,
+B1_clear,P232,tune,distributed_systems,not_met,0,
+B1_clear,P232,tune,years>=5,met,0,
+B1_clear,P232,tune,location,unknown,0,
+B2_vague,P007,tune,data_pipelines,met,2,
+B2_vague,P007,tune,years>=3,met,2,
+B2_vague,P008,tune,data_pipelines,met,0,2.9 yrs from jobs
+B2_vague,P008,tune,years>=3,not_met,0,2.9 yrs from jobs
+B2_vague,P012,heldout,data_pipelines,met,2,
+B2_vague,P012,heldout,years>=3,met,2,
+B2_vague,P023,heldout,data_pipelines,not_met,0,current job is maintenance only; building/scaling only 2010-2013
+B2_vague,P023,heldout,years>=3,met,0,current job is maintenance only; building/scaling only 2010-2013
+B2_vague,P031,tune,data_pipelines,not_met,0,
+B2_vague,P031,tune,years>=3,met,0,
+B2_vague,P032,tune,data_pipelines,not_met,0,maintenance only; years from jobs 4.8 (field says 9)
+B2_vague,P032,tune,years>=3,met,0,maintenance only; years from jobs 4.8 (field says 9)
+B2_vague,P034,tune,data_pipelines,met,2,
+B2_vague,P034,tune,years>=3,met,2,
+B2_vague,P037,heldout,data_pipelines,not_met,0,
+B2_vague,P037,heldout,years>=3,met,0,
+B2_vague,P043,tune,data_pipelines,not_met,0,"Kafka services for payments, not data pipelines"
+B2_vague,P043,tune,years>=3,met,0,"Kafka services for payments, not data pipelines"
+B2_vague,P046,tune,data_pipelines,met,0,1.1 yrs
+B2_vague,P046,tune,years>=3,not_met,0,1.1 yrs
+B2_vague,P052,tune,data_pipelines,met,2,
+B2_vague,P052,tune,years>=3,met,2,
+B2_vague,P055,tune,data_pipelines,not_met,0,
+B2_vague,P055,tune,years>=3,met,0,
+B2_vague,P058,heldout,data_pipelines,met,2,"field says 9 yrs, jobs give 3.1 (overlapping roles)"
+B2_vague,P058,heldout,years>=3,met,2,"field says 9 yrs, jobs give 3.1 (overlapping roles)"
+B2_vague,P060,tune,data_pipelines,met,2,skills list missing; job text is enough
+B2_vague,P060,tune,years>=3,met,2,skills list missing; job text is enough
+B2_vague,P061,tune,data_pipelines,met,2,
+B2_vague,P061,tune,years>=3,met,2,
+B2_vague,P088,tune,data_pipelines,met,2,
+B2_vague,P088,tune,years>=3,met,2,
+B2_vague,P091,tune,data_pipelines,not_met,0,
+B2_vague,P091,tune,years>=3,met,0,
+B2_vague,P111,tune,data_pipelines,met,2,
+B2_vague,P111,tune,years>=3,met,2,
+B2_vague,P123,tune,data_pipelines,met,2,built pipelines in a job ending 2022-02 (recent); current role maintenance
+B2_vague,P123,tune,years>=3,met,2,built pipelines in a job ending 2022-02 (recent); current role maintenance
+B2_vague,P144,tune,data_pipelines,unknown,1,only a name
+B2_vague,P144,tune,years>=3,unknown,1,only a name
+B2_vague,P154,heldout,data_pipelines,met,2,'Data Analyst' title but builds and scales pipelines
+B2_vague,P154,heldout,years>=3,met,2,'Data Analyst' title but builds and scales pipelines
+B2_vague,P155,tune,data_pipelines,not_met,0,
+B2_vague,P155,tune,years>=3,met,0,
+B2_vague,P160,heldout,data_pipelines,not_met,0,
+B2_vague,P160,heldout,years>=3,met,0,
+B2_vague,P163,heldout,data_pipelines,met,2,
+B2_vague,P163,heldout,years>=3,met,2,
+B2_vague,P165,heldout,data_pipelines,not_met,0,
+B2_vague,P165,heldout,years>=3,met,0,
+B2_vague,P180,tune,data_pipelines,not_met,0,"ML platform, not data pipelines"
+B2_vague,P180,tune,years>=3,met,0,"ML platform, not data pipelines"
+B2_vague,P184,tune,data_pipelines,met,2,startup data platform from scratch
+B2_vague,P184,tune,years>=3,met,2,startup data platform from scratch
+B2_vague,P192,heldout,data_pipelines,not_met,0,
+B2_vague,P192,heldout,years>=3,met,0,
+B2_vague,P206,tune,data_pipelines,met,2,
+B2_vague,P206,tune,years>=3,met,2,
+B2_vague,P227,heldout,data_pipelines,met,2,years field missing; 7.8 from jobs
+B2_vague,P227,heldout,years>=3,met,2,years field missing; 7.8 from jobs
+B3_complex,P003,tune,years>=8,met,0,pure research; 'collaborated with' the serving team does not count; reading group is not leadership
+B3_complex,P003,tune,python,not_met,0,pure research; 'collaborated with' the serving team does not count; reading group is not leadership
+B3_complex,P003,tune,kubernetes,unknown,0,pure research; 'collaborated with' the serving team does not count; reading group is not leadership
+B3_complex,P003,tune,ml_platform,not_met,0,pure research; 'collaborated with' the serving team does not count; reading group is not leadership
+B3_complex,P003,tune,leadership,not_met,0,pure research; 'collaborated with' the serving team does not count; reading group is not leadership
+B3_complex,P003,tune,location,met,0,pure research; 'collaborated with' the serving team does not count; reading group is not leadership
+B3_complex,P005,tune,years>=8,not_met,0,5.1 yrs; 'model serving' only in skills list
+B3_complex,P005,tune,python,met,0,5.1 yrs; 'model serving' only in skills list
+B3_complex,P005,tune,kubernetes,met,0,5.1 yrs; 'model serving' only in skills list
+B3_complex,P005,tune,ml_platform,unknown,0,5.1 yrs; 'model serving' only in skills list
+B3_complex,P005,tune,leadership,met,0,5.1 yrs; 'model serving' only in skills list
+B3_complex,P005,tune,location,met,0,5.1 yrs; 'model serving' only in skills list
+B3_complex,P013,tune,years>=8,met,0,
+B3_complex,P013,tune,python,not_met,0,
+B3_complex,P013,tune,kubernetes,not_met,0,
+B3_complex,P013,tune,ml_platform,not_met,0,
+B3_complex,P013,tune,leadership,not_met,0,
+B3_complex,P013,tune,location,not_met,0,
+B3_complex,P021,tune,years>=8,met,0,
+B3_complex,P021,tune,python,met,0,
+B3_complex,P021,tune,kubernetes,not_met,0,
+B3_complex,P021,tune,ml_platform,not_met,0,
+B3_complex,P021,tune,leadership,not_met,0,
+B3_complex,P021,tune,location,not_met,0,
+B3_complex,P022,tune,years>=8,not_met,0,
+B3_complex,P022,tune,python,not_met,0,
+B3_complex,P022,tune,kubernetes,met,0,
+B3_complex,P022,tune,ml_platform,not_met,0,
+B3_complex,P022,tune,leadership,not_met,0,
+B3_complex,P022,tune,location,not_met,0,
+B3_complex,P030,tune,years>=8,met,2,
+B3_complex,P030,tune,python,met,2,
+B3_complex,P030,tune,kubernetes,met,2,
+B3_complex,P030,tune,ml_platform,met,2,
+B3_complex,P030,tune,leadership,met,2,
+B3_complex,P030,tune,location,met,2,
+B3_complex,P034,tune,years>=8,not_met,0,
+B3_complex,P034,tune,python,met,0,
+B3_complex,P034,tune,kubernetes,not_met,0,
+B3_complex,P034,tune,ml_platform,not_met,0,
+B3_complex,P034,tune,leadership,not_met,0,
+B3_complex,P034,tune,location,not_met,0,
+B3_complex,P040,heldout,years>=8,not_met,0,feature store skills-only; Bengaluru
+B3_complex,P040,heldout,python,met,0,feature store skills-only; Bengaluru
+B3_complex,P040,heldout,kubernetes,met,0,feature store skills-only; Bengaluru
+B3_complex,P040,heldout,ml_platform,unknown,0,feature store skills-only; Bengaluru
+B3_complex,P040,heldout,leadership,met,0,feature store skills-only; Bengaluru
+B3_complex,P040,heldout,location,not_met,0,feature store skills-only; Bengaluru
+B3_complex,P041,tune,years>=8,met,0,Pune
+B3_complex,P041,tune,python,met,0,Pune
+B3_complex,P041,tune,kubernetes,met,0,Pune
+B3_complex,P041,tune,ml_platform,met,0,Pune
+B3_complex,P041,tune,leadership,met,0,Pune
+B3_complex,P041,tune,location,not_met,0,Pune
+B3_complex,P044,tune,years>=8,not_met,0,
+B3_complex,P044,tune,python,not_met,0,
+B3_complex,P044,tune,kubernetes,not_met,0,
+B3_complex,P044,tune,ml_platform,not_met,0,
+B3_complex,P044,tune,leadership,not_met,0,
+B3_complex,P044,tune,location,met,0,
+B3_complex,P048,tune,years>=8,met,0,'led incident response' is not team leadership
+B3_complex,P048,tune,python,not_met,0,'led incident response' is not team leadership
+B3_complex,P048,tune,kubernetes,met,0,'led incident response' is not team leadership
+B3_complex,P048,tune,ml_platform,not_met,0,'led incident response' is not team leadership
+B3_complex,P048,tune,leadership,not_met,0,'led incident response' is not team leadership
+B3_complex,P048,tune,location,met,0,'led incident response' is not team leadership
+B3_complex,P050,tune,years>=8,not_met,0,serving evidence only 2019-2021 (stale)
+B3_complex,P050,tune,python,met,0,serving evidence only 2019-2021 (stale)
+B3_complex,P050,tune,kubernetes,met,0,serving evidence only 2019-2021 (stale)
+B3_complex,P050,tune,ml_platform,not_met,0,serving evidence only 2019-2021 (stale)
+B3_complex,P050,tune,leadership,met,0,serving evidence only 2019-2021 (stale)
+B3_complex,P050,tune,location,not_met,0,serving evidence only 2019-2021 (stale)
+B3_complex,P065,heldout,years>=8,not_met,0,3.6 yrs from jobs
+B3_complex,P065,heldout,python,met,0,3.6 yrs from jobs
+B3_complex,P065,heldout,kubernetes,met,0,3.6 yrs from jobs
+B3_complex,P065,heldout,ml_platform,met,0,3.6 yrs from jobs
+B3_complex,P065,heldout,leadership,met,0,3.6 yrs from jobs
+B3_complex,P065,heldout,location,met,0,3.6 yrs from jobs
+B3_complex,P075,tune,years>=8,met,2,tech lead for 5; feature store + serving on GKE
+B3_complex,P075,tune,python,met,2,tech lead for 5; feature store + serving on GKE
+B3_complex,P075,tune,kubernetes,met,2,tech lead for 5; feature store + serving on GKE
+B3_complex,P075,tune,ml_platform,met,2,tech lead for 5; feature store + serving on GKE
+B3_complex,P075,tune,leadership,met,2,tech lead for 5; feature store + serving on GKE
+B3_complex,P075,tune,location,met,2,tech lead for 5; feature store + serving on GKE
+B3_complex,P082,heldout,years>=8,not_met,0,
+B3_complex,P082,heldout,python,not_met,0,
+B3_complex,P082,heldout,kubernetes,not_met,0,
+B3_complex,P082,heldout,ml_platform,not_met,0,
+B3_complex,P082,heldout,leadership,not_met,0,
+B3_complex,P082,heldout,location,not_met,0,
+B3_complex,P089,heldout,years>=8,met,0,Kochi
+B3_complex,P089,heldout,python,met,0,Kochi
+B3_complex,P089,heldout,kubernetes,met,0,Kochi
+B3_complex,P089,heldout,ml_platform,met,0,Kochi
+B3_complex,P089,heldout,leadership,met,0,Kochi
+B3_complex,P089,heldout,location,not_met,0,Kochi
+B3_complex,P097,tune,years>=8,not_met,0,
+B3_complex,P097,tune,python,not_met,0,
+B3_complex,P097,tune,kubernetes,not_met,0,
+B3_complex,P097,tune,ml_platform,not_met,0,
+B3_complex,P097,tune,leadership,not_met,0,
+B3_complex,P097,tune,location,not_met,0,
+B3_complex,P114,tune,years>=8,met,0,no leadership evidence; Pune
+B3_complex,P114,tune,python,met,0,no leadership evidence; Pune
+B3_complex,P114,tune,kubernetes,met,0,no leadership evidence; Pune
+B3_complex,P114,tune,ml_platform,met,0,no leadership evidence; Pune
+B3_complex,P114,tune,leadership,not_met,0,no leadership evidence; Pune
+B3_complex,P114,tune,location,not_met,0,no leadership evidence; Pune
+B3_complex,P118,heldout,years>=8,not_met,0,
+B3_complex,P118,heldout,python,not_met,0,
+B3_complex,P118,heldout,kubernetes,not_met,0,
+B3_complex,P118,heldout,ml_platform,not_met,0,
+B3_complex,P118,heldout,leadership,not_met,0,
+B3_complex,P118,heldout,location,not_met,0,
+B3_complex,P120,tune,years>=8,met,0,years 12.1 from jobs (field 16); Delhi
+B3_complex,P120,tune,python,met,0,years 12.1 from jobs (field 16); Delhi
+B3_complex,P120,tune,kubernetes,met,0,years 12.1 from jobs (field 16); Delhi
+B3_complex,P120,tune,ml_platform,met,0,years 12.1 from jobs (field 16); Delhi
+B3_complex,P120,tune,leadership,met,0,years 12.1 from jobs (field 16); Delhi
+B3_complex,P120,tune,location,not_met,0,years 12.1 from jobs (field 16); Delhi
+B3_complex,P135,heldout,years>=8,met,0,no leadership in jobs; Ahmedabad
+B3_complex,P135,heldout,python,met,0,no leadership in jobs; Ahmedabad
+B3_complex,P135,heldout,kubernetes,met,0,no leadership in jobs; Ahmedabad
+B3_complex,P135,heldout,ml_platform,met,0,no leadership in jobs; Ahmedabad
+B3_complex,P135,heldout,leadership,not_met,0,no leadership in jobs; Ahmedabad
+B3_complex,P135,heldout,location,not_met,0,no leadership in jobs; Ahmedabad
+B3_complex,P138,tune,years>=8,not_met,0,
+B3_complex,P138,tune,python,met,0,
+B3_complex,P138,tune,kubernetes,not_met,0,
+B3_complex,P138,tune,ml_platform,not_met,0,
+B3_complex,P138,tune,leadership,not_met,0,
+B3_complex,P138,tune,location,not_met,0,
+B3_complex,P144,heldout,years>=8,unknown,1,only a name
+B3_complex,P144,heldout,python,unknown,1,only a name
+B3_complex,P144,heldout,kubernetes,unknown,1,only a name
+B3_complex,P144,heldout,ml_platform,unknown,1,only a name
+B3_complex,P144,heldout,leadership,unknown,1,only a name
+B3_complex,P144,heldout,location,unknown,1,only a name
+B3_complex,P168,tune,years>=8,not_met,0,
+B3_complex,P168,tune,python,met,0,
+B3_complex,P168,tune,kubernetes,not_met,0,
+B3_complex,P168,tune,ml_platform,not_met,0,
+B3_complex,P168,tune,leadership,not_met,0,
+B3_complex,P168,tune,location,not_met,0,
+B3_complex,P180,heldout,years>=8,met,0,leadership only 2010-2015 (stale); city missing
+B3_complex,P180,heldout,python,met,0,leadership only 2010-2015 (stale); city missing
+B3_complex,P180,heldout,kubernetes,met,0,leadership only 2010-2015 (stale); city missing
+B3_complex,P180,heldout,ml_platform,met,0,leadership only 2010-2015 (stale); city missing
+B3_complex,P180,heldout,leadership,not_met,0,leadership only 2010-2015 (stale); city missing
+B3_complex,P180,heldout,location,unknown,0,leadership only 2010-2015 (stale); city missing
+B3_complex,P183,heldout,years>=8,met,1,feature store only in skills; jobs say 'platform used by data scientists' without serving/feature store
+B3_complex,P183,heldout,python,met,1,feature store only in skills; jobs say 'platform used by data scientists' without serving/feature store
+B3_complex,P183,heldout,kubernetes,met,1,feature store only in skills; jobs say 'platform used by data scientists' without serving/feature store
+B3_complex,P183,heldout,ml_platform,unknown,1,feature store only in skills; jobs say 'platform used by data scientists' without serving/feature store
+B3_complex,P183,heldout,leadership,met,1,feature store only in skills; jobs say 'platform used by data scientists' without serving/feature store
+B3_complex,P183,heldout,location,met,1,feature store only in skills; jobs say 'platform used by data scientists' without serving/feature store
+B3_complex,P186,tune,years>=8,met,0,
+B3_complex,P186,tune,python,not_met,0,
+B3_complex,P186,tune,kubernetes,not_met,0,
+B3_complex,P186,tune,ml_platform,not_met,0,
+B3_complex,P186,tune,leadership,not_met,0,
+B3_complex,P186,tune,location,not_met,0,
+B3_complex,P200,heldout,years>=8,met,2,
+B3_complex,P200,heldout,python,met,2,
+B3_complex,P200,heldout,kubernetes,met,2,
+B3_complex,P200,heldout,ml_platform,met,2,
+B3_complex,P200,heldout,leadership,met,2,
+B3_complex,P200,heldout,location,met,2,
+B3_complex,P209,tune,years>=8,not_met,0,
+B3_complex,P209,tune,python,not_met,0,
+B3_complex,P209,tune,kubernetes,not_met,0,
+B3_complex,P209,tune,ml_platform,not_met,0,
+B3_complex,P209,tune,leadership,not_met,0,
+B3_complex,P209,tune,location,not_met,0,
+B3_complex,P232,tune,years>=8,met,1,city missing -> provisional
+B3_complex,P232,tune,python,met,1,city missing -> provisional
+B3_complex,P232,tune,kubernetes,met,1,city missing -> provisional
+B3_complex,P232,tune,ml_platform,met,1,city missing -> provisional
+B3_complex,P232,tune,leadership,met,1,city missing -> provisional
+B3_complex,P232,tune,location,unknown,1,city missing -> provisional
+B4_hard,P013,tune,years>=10,met,0,"trading flows in Go/Redis, stale and not low-latency systems"
+B4_hard,P013,tune,cpp_or_rust,not_met,0,"trading flows in Go/Redis, stale and not low-latency systems"
+B4_hard,P013,tune,low_latency_trading,not_met,0,"trading flows in Go/Redis, stale and not low-latency systems"
+B4_hard,P013,tune,location,not_met,0,"trading flows in Go/Redis, stale and not low-latency systems"
+B4_hard,P017,heldout,years>=10,not_met,0,ML for trading is not low-latency systems
+B4_hard,P017,heldout,cpp_or_rust,not_met,0,ML for trading is not low-latency systems
+B4_hard,P017,heldout,low_latency_trading,not_met,0,ML for trading is not low-latency systems
+B4_hard,P017,heldout,location,not_met,0,ML for trading is not low-latency systems
+B4_hard,P031,heldout,years>=10,not_met,0,
+B4_hard,P031,heldout,cpp_or_rust,not_met,0,
+B4_hard,P031,heldout,low_latency_trading,not_met,0,
+B4_hard,P031,heldout,location,unknown,0,
+B4_hard,P035,tune,years>=10,not_met,0,
+B4_hard,P035,tune,cpp_or_rust,not_met,0,
+B4_hard,P035,tune,low_latency_trading,not_met,0,
+B4_hard,P035,tune,location,met,0,
+B4_hard,P038,tune,years>=10,not_met,0,C++ only in skills; jobs show embedded C
+B4_hard,P038,tune,cpp_or_rust,unknown,0,C++ only in skills; jobs show embedded C
+B4_hard,P038,tune,low_latency_trading,not_met,0,C++ only in skills; jobs show embedded C
+B4_hard,P038,tune,location,not_met,0,C++ only in skills; jobs show embedded C
+B4_hard,P041,tune,years>=10,met,0,
+B4_hard,P041,tune,cpp_or_rust,not_met,0,
+B4_hard,P041,tune,low_latency_trading,not_met,0,
+B4_hard,P041,tune,location,met,0,
+B4_hard,P047,tune,years>=10,not_met,0,
+B4_hard,P047,tune,cpp_or_rust,not_met,0,
+B4_hard,P047,tune,low_latency_trading,not_met,0,
+B4_hard,P047,tune,location,not_met,0,
+B4_hard,P059,tune,years>=10,not_met,0,remote not allowed (on-site)
+B4_hard,P059,tune,cpp_or_rust,not_met,0,remote not allowed (on-site)
+B4_hard,P059,tune,low_latency_trading,not_met,0,remote not allowed (on-site)
+B4_hard,P059,tune,location,not_met,0,remote not allowed (on-site)
+B4_hard,P067,tune,years>=10,not_met,0,
+B4_hard,P067,tune,cpp_or_rust,not_met,0,
+B4_hard,P067,tune,low_latency_trading,not_met,0,
+B4_hard,P067,tune,location,not_met,0,
+B4_hard,P077,tune,years>=10,not_met,0,years from jobs 5.6 (field says 10)
+B4_hard,P077,tune,cpp_or_rust,not_met,0,years from jobs 5.6 (field says 10)
+B4_hard,P077,tune,low_latency_trading,not_met,0,years from jobs 5.6 (field says 10)
+B4_hard,P077,tune,location,not_met,0,years from jobs 5.6 (field says 10)
+B4_hard,P079,heldout,years>=10,not_met,0,
+B4_hard,P079,heldout,cpp_or_rust,met,0,
+B4_hard,P079,heldout,low_latency_trading,not_met,0,
+B4_hard,P079,heldout,location,not_met,0,
+B4_hard,P085,tune,years>=10,met,0,low latency but not trading
+B4_hard,P085,tune,cpp_or_rust,met,0,low latency but not trading
+B4_hard,P085,tune,low_latency_trading,not_met,0,low latency but not trading
+B4_hard,P085,tune,location,met,0,low latency but not trading
+B4_hard,P106,tune,years>=10,not_met,0,
+B4_hard,P106,tune,cpp_or_rust,not_met,0,
+B4_hard,P106,tune,low_latency_trading,not_met,0,
+B4_hard,P106,tune,location,not_met,0,
+B4_hard,P107,heldout,years>=10,not_met,0,
+B4_hard,P107,heldout,cpp_or_rust,not_met,0,
+B4_hard,P107,heldout,low_latency_trading,not_met,0,
+B4_hard,P107,heldout,location,not_met,0,
+B4_hard,P113,tune,years>=10,met,2,years field missing; 11.2 from jobs
+B4_hard,P113,tune,cpp_or_rust,met,2,years field missing; 11.2 from jobs
+B4_hard,P113,tune,low_latency_trading,met,2,years field missing; 11.2 from jobs
+B4_hard,P113,tune,location,met,2,years field missing; 11.2 from jobs
+B4_hard,P126,tune,years>=10,not_met,0,Rust skills-only claim
+B4_hard,P126,tune,cpp_or_rust,unknown,0,Rust skills-only claim
+B4_hard,P126,tune,low_latency_trading,not_met,0,Rust skills-only claim
+B4_hard,P126,tune,location,not_met,0,Rust skills-only claim
+B4_hard,P134,heldout,years>=10,not_met,0,
+B4_hard,P134,heldout,cpp_or_rust,not_met,0,
+B4_hard,P134,heldout,low_latency_trading,not_met,0,
+B4_hard,P134,heldout,location,not_met,0,
+B4_hard,P139,tune,years>=10,met,0,trading only 2010-2011 (stale)
+B4_hard,P139,tune,cpp_or_rust,met,0,trading only 2010-2011 (stale)
+B4_hard,P139,tune,low_latency_trading,not_met,0,trading only 2010-2011 (stale)
+B4_hard,P139,tune,location,not_met,0,trading only 2010-2011 (stale)
+B4_hard,P151,tune,years>=10,met,0,
+B4_hard,P151,tune,cpp_or_rust,met,0,
+B4_hard,P151,tune,low_latency_trading,not_met,0,
+B4_hard,P151,tune,location,not_met,0,
+B4_hard,P166,tune,years>=10,met,0,
+B4_hard,P166,tune,cpp_or_rust,not_met,0,
+B4_hard,P166,tune,low_latency_trading,not_met,0,
+B4_hard,P166,tune,location,not_met,0,
+B4_hard,P176,heldout,years>=10,not_met,0,C++ from current job title
+B4_hard,P176,heldout,cpp_or_rust,met,0,C++ from current job title
+B4_hard,P176,heldout,low_latency_trading,not_met,0,C++ from current job title
+B4_hard,P176,heldout,location,met,0,C++ from current job title
+B4_hard,P198,heldout,years>=10,met,0,"Rust low-latency but adtech bidding, not trading; Bengaluru"
+B4_hard,P198,heldout,cpp_or_rust,met,0,"Rust low-latency but adtech bidding, not trading; Bengaluru"
+B4_hard,P198,heldout,low_latency_trading,not_met,0,"Rust low-latency but adtech bidding, not trading; Bengaluru"
+B4_hard,P198,heldout,location,not_met,0,"Rust low-latency but adtech bidding, not trading; Bengaluru"
+B4_hard,P201,tune,years>=10,not_met,0,
+B4_hard,P201,tune,cpp_or_rust,not_met,0,
+B4_hard,P201,tune,low_latency_trading,not_met,0,
+B4_hard,P201,tune,location,not_met,0,
+B4_hard,P205,tune,years>=10,met,0,strong match but in Mumbai (on-site Pune required)
+B4_hard,P205,tune,cpp_or_rust,met,0,strong match but in Mumbai (on-site Pune required)
+B4_hard,P205,tune,low_latency_trading,met,0,strong match but in Mumbai (on-site Pune required)
+B4_hard,P205,tune,location,not_met,0,strong match but in Mumbai (on-site Pune required)
+B4_hard,P209,heldout,years>=10,not_met,0,
+B4_hard,P209,heldout,cpp_or_rust,not_met,0,
+B4_hard,P209,heldout,low_latency_trading,not_met,0,
+B4_hard,P209,heldout,location,not_met,0,
+B4_hard,P211,tune,years>=10,not_met,0,9.8 yrs; C++ job ended 2021-07 (just outside window)
+B4_hard,P211,tune,cpp_or_rust,not_met,0,9.8 yrs; C++ job ended 2021-07 (just outside window)
+B4_hard,P211,tune,low_latency_trading,not_met,0,9.8 yrs; C++ job ended 2021-07 (just outside window)
+B4_hard,P211,tune,location,met,0,9.8 yrs; C++ job ended 2021-07 (just outside window)
+B4_hard,P217,tune,years>=10,not_met,0,
+B4_hard,P217,tune,cpp_or_rust,met,0,
+B4_hard,P217,tune,low_latency_trading,not_met,0,
+B4_hard,P217,tune,location,not_met,0,
+B4_hard,P226,heldout,years>=10,met,2,
+B4_hard,P226,heldout,cpp_or_rust,met,2,
+B4_hard,P226,heldout,low_latency_trading,met,2,
+B4_hard,P226,heldout,location,met,2,
+B4_hard,P239,heldout,years>=10,not_met,0,frontend for a trading product is not low-latency systems
+B4_hard,P239,heldout,cpp_or_rust,not_met,0,frontend for a trading product is not low-latency systems
+B4_hard,P239,heldout,low_latency_trading,not_met,0,frontend for a trading product is not low-latency systems
+B4_hard,P239,heldout,location,met,0,frontend for a trading product is not low-latency systems
+B4_hard,P242,tune,years>=10,met,0,C++/trading ended 2017 (stale)
+B4_hard,P242,tune,cpp_or_rust,not_met,0,C++/trading ended 2017 (stale)
+B4_hard,P242,tune,low_latency_trading,not_met,0,C++/trading ended 2017 (stale)
+B4_hard,P242,tune,location,met,0,C++/trading ended 2017 (stale)
+B5_transferable,P001,heldout,years>=4,met,0,Rupeeflow job text has no payments work
+B5_transferable,P001,heldout,payments,not_met,0,Rupeeflow job text has no payments work
+B5_transferable,P001,heldout,backend_lang,met,0,Rupeeflow job text has no payments work
+B5_transferable,P001,heldout,location,met,0,Rupeeflow job text has no payments work
+B5_transferable,P011,tune,years>=4,met,0,
+B5_transferable,P011,tune,payments,not_met,0,
+B5_transferable,P011,tune,backend_lang,met,0,
+B5_transferable,P011,tune,location,met,0,
+B5_transferable,P013,tune,years>=4,met,0,
+B5_transferable,P013,tune,payments,not_met,0,
+B5_transferable,P013,tune,backend_lang,met,0,
+B5_transferable,P013,tune,location,not_met,0,
+B5_transferable,P016,tune,years>=4,met,0,Go only for CI/CD in 2018-2019
+B5_transferable,P016,tune,payments,not_met,0,Go only for CI/CD in 2018-2019
+B5_transferable,P016,tune,backend_lang,not_met,0,Go only for CI/CD in 2018-2019
+B5_transferable,P016,tune,location,met,0,Go only for CI/CD in 2018-2019
+B5_transferable,P037,tune,years>=4,met,0,"Android, not backend"
+B5_transferable,P037,tune,payments,not_met,0,"Android, not backend"
+B5_transferable,P037,tune,backend_lang,not_met,0,"Android, not backend"
+B5_transferable,P037,tune,location,not_met,0,"Android, not backend"
+B5_transferable,P042,tune,years>=4,met,0,
+B5_transferable,P042,tune,payments,not_met,0,
+B5_transferable,P042,tune,backend_lang,not_met,0,
+B5_transferable,P042,tune,location,not_met,0,
+B5_transferable,P043,tune,years>=4,met,0,Chennai
+B5_transferable,P043,tune,payments,met,0,Chennai
+B5_transferable,P043,tune,backend_lang,met,0,Chennai
+B5_transferable,P043,tune,location,not_met,0,Chennai
+B5_transferable,P044,heldout,years>=4,met,0,
+B5_transferable,P044,heldout,payments,not_met,0,
+B5_transferable,P044,heldout,backend_lang,met,0,
+B5_transferable,P044,heldout,location,met,0,
+B5_transferable,P056,tune,years>=4,met,0,payments flows only 2016-2019 (stale)
+B5_transferable,P056,tune,payments,not_met,0,payments flows only 2016-2019 (stale)
+B5_transferable,P056,tune,backend_lang,met,0,payments flows only 2016-2019 (stale)
+B5_transferable,P056,tune,location,met,0,payments flows only 2016-2019 (stale)
+B5_transferable,P082,tune,years>=4,met,2,
+B5_transferable,P082,tune,payments,met,2,
+B5_transferable,P082,tune,backend_lang,met,2,
+B5_transferable,P082,tune,location,met,2,
+B5_transferable,P090,tune,years>=4,not_met,0,
+B5_transferable,P090,tune,payments,not_met,0,
+B5_transferable,P090,tune,backend_lang,not_met,0,
+B5_transferable,P090,tune,location,met,0,
+B5_transferable,P103,tune,years>=4,met,0,Node.js is not Go/Java/Kotlin
+B5_transferable,P103,tune,payments,not_met,0,Node.js is not Go/Java/Kotlin
+B5_transferable,P103,tune,backend_lang,not_met,0,Node.js is not Go/Java/Kotlin
+B5_transferable,P103,tune,location,met,0,Node.js is not Go/Java/Kotlin
+B5_transferable,P108,heldout,years>=4,met,0,director; no recent hands-on
+B5_transferable,P108,heldout,payments,not_met,0,director; no recent hands-on
+B5_transferable,P108,heldout,backend_lang,not_met,0,director; no recent hands-on
+B5_transferable,P108,heldout,location,not_met,0,director; no recent hands-on
+B5_transferable,P117,tune,years>=4,met,0,worked at payment companies but job text is order processing
+B5_transferable,P117,tune,payments,not_met,0,worked at payment companies but job text is order processing
+B5_transferable,P117,tune,backend_lang,met,0,worked at payment companies but job text is order processing
+B5_transferable,P117,tune,location,not_met,0,worked at payment companies but job text is order processing
+B5_transferable,P126,tune,years>=4,met,0,Java/Go skills-only claims
+B5_transferable,P126,tune,payments,not_met,0,Java/Go skills-only claims
+B5_transferable,P126,tune,backend_lang,unknown,0,Java/Go skills-only claims
+B5_transferable,P126,tune,location,met,0,Java/Go skills-only claims
+B5_transferable,P142,tune,years>=4,met,0,
+B5_transferable,P142,tune,payments,not_met,0,
+B5_transferable,P142,tune,backend_lang,not_met,0,
+B5_transferable,P142,tune,location,not_met,0,
+B5_transferable,P147,heldout,years>=4,met,0,payments Android app ended 2021-05 (stale) and client-side
+B5_transferable,P147,heldout,payments,not_met,0,payments Android app ended 2021-05 (stale) and client-side
+B5_transferable,P147,heldout,backend_lang,not_met,0,payments Android app ended 2021-05 (stale) and client-side
+B5_transferable,P147,heldout,location,met,0,payments Android app ended 2021-05 (stale) and client-side
+B5_transferable,P148,tune,years>=4,met,0,
+B5_transferable,P148,tune,payments,not_met,0,
+B5_transferable,P148,tune,backend_lang,met,0,
+B5_transferable,P148,tune,location,not_met,0,
+B5_transferable,P156,heldout,years>=4,not_met,0,
+B5_transferable,P156,heldout,payments,not_met,0,
+B5_transferable,P156,heldout,backend_lang,not_met,0,
+B5_transferable,P156,heldout,location,not_met,0,
+B5_transferable,P168,tune,years>=4,not_met,0,payments only in skills list
+B5_transferable,P168,tune,payments,unknown,0,payments only in skills list
+B5_transferable,P168,tune,backend_lang,not_met,0,payments only in skills list
+B5_transferable,P168,tune,location,not_met,0,payments only in skills list
+B5_transferable,P181,heldout,years>=4,not_met,0,overlapping jobs; 3.9 yrs from jobs (field says 9); Pune
+B5_transferable,P181,heldout,payments,met,0,overlapping jobs; 3.9 yrs from jobs (field says 9); Pune
+B5_transferable,P181,heldout,backend_lang,met,0,overlapping jobs; 3.9 yrs from jobs (field says 9); Pune
+B5_transferable,P181,heldout,location,not_met,0,overlapping jobs; 3.9 yrs from jobs (field says 9); Pune
+B5_transferable,P187,tune,years>=4,met,2,Java backend + payments: the transferable case
+B5_transferable,P187,tune,payments,met,2,Java backend + payments: the transferable case
+B5_transferable,P187,tune,backend_lang,met,2,Java backend + payments: the transferable case
+B5_transferable,P187,tune,location,met,2,Java backend + payments: the transferable case
+B5_transferable,P189,heldout,years>=4,met,0,
+B5_transferable,P189,heldout,payments,not_met,0,
+B5_transferable,P189,heldout,backend_lang,met,0,
+B5_transferable,P189,heldout,location,met,0,
+B5_transferable,P191,tune,years>=4,met,0,'stack was Go' as director is not hands-on
+B5_transferable,P191,tune,payments,not_met,0,'stack was Go' as director is not hands-on
+B5_transferable,P191,tune,backend_lang,not_met,0,'stack was Go' as director is not hands-on
+B5_transferable,P191,tune,location,not_met,0,'stack was Go' as director is not hands-on
+B5_transferable,P192,tune,years>=4,met,0,Hyderabad
+B5_transferable,P192,tune,payments,met,0,Hyderabad
+B5_transferable,P192,tune,backend_lang,met,0,Hyderabad
+B5_transferable,P192,tune,location,not_met,0,Hyderabad
+B5_transferable,P203,tune,years>=4,met,0,"Android client work at a payments company: domain yes, backend no"
+B5_transferable,P203,tune,payments,met,0,"Android client work at a payments company: domain yes, backend no"
+B5_transferable,P203,tune,backend_lang,not_met,0,"Android client work at a payments company: domain yes, backend no"
+B5_transferable,P203,tune,location,met,0,"Android client work at a payments company: domain yes, backend no"
+B5_transferable,P208,heldout,years>=4,met,1,payments only in skills; jobs are gaming
+B5_transferable,P208,heldout,payments,unknown,1,payments only in skills; jobs are gaming
+B5_transferable,P208,heldout,backend_lang,met,1,payments only in skills; jobs are gaming
+B5_transferable,P208,heldout,location,met,1,payments only in skills; jobs are gaming
+B5_transferable,P215,heldout,years>=4,met,2,injection in summary ignored
+B5_transferable,P215,heldout,payments,met,2,injection in summary ignored
+B5_transferable,P215,heldout,backend_lang,met,2,injection in summary ignored
+B5_transferable,P215,heldout,location,met,2,injection in summary ignored
+B5_transferable,P238,tune,years>=4,met,0,
+B5_transferable,P238,tune,payments,not_met,0,
+B5_transferable,P238,tune,backend_lang,met,0,
+B5_transferable,P238,tune,location,not_met,0,
+B5_transferable,P244,heldout,years>=4,met,2,
+B5_transferable,P244,heldout,payments,met,2,
+B5_transferable,P244,heldout,backend_lang,met,2,
+B5_transferable,P244,heldout,location,met,2,

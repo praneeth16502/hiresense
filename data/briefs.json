@@ -1,0 +1,22 @@
+[
+  {
+    "id": "B1_clear",
+    "text": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems."
+  },
+  {
+    "id": "B2_vague",
+    "text": "We need a strong data person who can help us scale our pipelines. Startup experience is a plus."
+  },
+  {
+    "id": "B3_complex",
+    "text": "Staff ML platform engineer, Hyderabad or remote within India. Must have 8+ years, production Python, Kubernetes, and hands-on experience building model serving or a feature store. Must have led a team or been a tech lead. Nice to have: Kafka or other streaming, GCP. We are not looking for pure research profiles."
+  },
+  {
+    "id": "B4_hard",
+    "text": "Principal engineer for a low-latency trading platform, on-site in Pune. Must have 10+ years, C++ or Rust, and hands-on low-latency trading systems experience (market data, order books, matching engines). Kernel bypass or FPGA exposure is a bonus."
+  },
+  {
+    "id": "B5_transferable",
+    "text": "Backend engineer for our payments platform, written in Go. 4+ years. Payments domain experience is required. Go is preferred, but strong Java or Kotlin backend engineers who can switch to Go are welcome. Bengaluru or remote."
+  }
+]

@@ -1,0 +1,1152 @@
+{
+ "brief": {
+  "id": "B1_clear",
+  "text": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems."
+ },
+ "session_id": "s_b1afa8d8d296",
+ "parsed": {
+  "text": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems.",
+  "parser": "rules",
+  "must_haves": [
+   {
+    "id": "years",
+    "kind": "years",
+    "label": "5+ years (soft cap 8)",
+    "must": true,
+    "groups": [],
+    "min_years": 5.0,
+    "max_years": 8.0,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "5-8 years"
+   },
+   {
+    "id": "location",
+    "kind": "location",
+    "label": "location: bengaluru",
+    "must": true,
+    "groups": [],
+    "min_years": null,
+    "max_years": null,
+    "cities": [
+     "bengaluru"
+    ],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "bengaluru"
+   },
+   {
+    "id": "skill:java",
+    "kind": "skill",
+    "label": "java",
+    "must": true,
+    "groups": [
+     [
+      "java"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "strong Java and Kafka"
+   },
+   {
+    "id": "skill:kafka",
+    "kind": "skill",
+    "label": "kafka",
+    "must": true,
+    "groups": [
+     [
+      "kafka"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "strong Java and Kafka"
+   },
+   {
+    "id": "skill:distributed_systems",
+    "kind": "skill",
+    "label": "distributed_systems",
+    "must": true,
+    "groups": [
+     [
+      "distributed_systems"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "with experience building scalable distributed systems."
+   }
+  ],
+  "preferences": [
+   {
+    "id": "company:product",
+    "kind": "company_kind",
+    "label": "product-company experience",
+    "must": false,
+    "groups": [],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": "product",
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "product engineering"
+   }
+  ],
+  "inferred": [],
+  "unknowns": [],
+  "questions": [
+   {
+    "id": "q_years_cap",
+    "question": "Is 8 years a hard upper limit, or can strong people with more experience be considered?",
+    "affects": "years",
+    "why": "Brief gives a range; we treat the upper bound as soft so experienced people aren't silently dropped."
+   },
+   {
+    "id": "q_relocation",
+    "question": "Should candidates outside Bengaluru who are willing to relocate be considered?",
+    "affects": "location",
+    "why": "Location is treated as a must-have; people elsewhere are excluded."
+   }
+  ]
+ },
+ "pending_changes": [],
+ "counts": {
+  "qualified": 6,
+  "provisional": 3,
+  "excluded": 6,
+  "unassessed": 0,
+  "error": 0
+ },
+ "interaction_log": [
+  {
+   "step": "start",
+   "status": "AWAITING_CLARIFICATION",
+   "questions": [
+    {
+     "id": "q_years_cap",
+     "question": "Is 8 years a hard upper limit, or can strong people with more experience be considered?",
+     "affects": "years",
+     "why": "Brief gives a range; we treat the upper bound as soft so experienced people aren't silently dropped."
+    },
+    {
+     "id": "q_relocation",
+     "question": "Should candidates outside Bengaluru who are willing to relocate be considered?",
+     "affects": "location",
+     "why": "Location is treated as a must-have; people elsewhere are excluded."
+    }
+   ]
+  },
+  {
+   "step": "duplicate_start_replayed",
+   "same_session": true,
+   "replay_header": "true"
+  },
+  {
+   "step": "clarify",
+   "answers": {
+    "q_years_cap": "No, it's soft - strong people with more experience are fine.",
+    "q_relocation": "No, Bengaluru only."
+   },
+   "status": "AWAITING_APPROVAL",
+   "pending_changes": []
+  },
+  {
+   "step": "run",
+   "status": "AWAITING_APPROVAL",
+   "stop_reason": "6 qualified people with confident evidence; more searching would only cost more",
+   "strategy_changes": []
+  },
+  {
+   "step": "refine",
+   "feedback": [
+    {
+     "type": "reject_candidate",
+     "candidate_id": "P164",
+     "reason": "too junior for this team"
+    },
+    {
+     "type": "prefer",
+     "term": "fintech"
+    }
+   ],
+   "diff": {
+    "before": [
+     "P216",
+     "P185",
+     "P174",
+     "P001",
+     "P164"
+    ],
+    "after": [
+     "P216",
+     "P185",
+     "P174",
+     "P001",
+     "P197"
+    ],
+    "removed": [
+     "P164"
+    ],
+    "added": [
+     "P197"
+    ]
+   }
+  },
+  {
+   "step": "approve_shortlist",
+   "status": "SAVED",
+   "duplicate_approve_replayed": "true"
+  }
+ ],
+ "first_shortlist": {
+  "shortlist": [
+   "P216",
+   "P185",
+   "P174",
+   "P001",
+   "P164"
+  ],
+  "provisional": [
+   "P054",
+   "P071",
+   "P126"
+  ]
+ },
+ "results": {
+  "session_id": "s_b1afa8d8d296",
+  "status": "SAVED",
+  "shortlist": [
+   {
+    "id": "P216",
+    "name": "Ritika Bansal",
+    "title": "Senior Backend Engineer",
+    "city": "bengaluru",
+    "years": 7.0,
+    "score": 1.1473,
+    "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions.\" (jobs[0].description). Preferences met: company:product, pref:payments|trading.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "7"
+       }
+      ],
+      "reason": "7.0 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "met",
+      "confidence": 0.953,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Built Java Spring Boot payment services and Kafka consumers for settlement."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "met",
+      "confidence": 0.952,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Built Java Spring Boot payment services and Kafka consumers for settlement."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "met",
+      "confidence": 0.937,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:product",
+     "pref:payments|trading"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P185",
+    "name": "Mohit Arora",
+    "title": "SDE III",
+    "city": "bengaluru",
+    "years": 7.9,
+    "score": 1.0397,
+    "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s.\" (jobs[0].description). Preferences met: company:product.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "6"
+       }
+      ],
+      "reason": "7.9 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bangalore"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "met",
+      "confidence": 0.939,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "met",
+      "confidence": 0.941,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "met",
+      "confidence": 0.939,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:product"
+    ],
+    "flags": [
+     "missing summary"
+    ]
+   },
+   {
+    "id": "P174",
+    "name": "Sahana Murthy",
+    "title": "Member of Technical Staff",
+    "city": "bengaluru",
+    "years": 6.2,
+    "score": 1.0387,
+    "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day.\" (jobs[0].description). Preferences met: company:product.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "6"
+       }
+      ],
+      "reason": "6.2 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "met",
+      "confidence": 0.938,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "met",
+      "confidence": 0.938,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "met",
+      "confidence": 0.94,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:product"
+    ],
+    "flags": [
+     "missing summary"
+    ]
+   },
+   {
+    "id": "P001",
+    "name": "Kavya Reddy",
+    "title": "Lead Engineer",
+    "city": "bengaluru",
+    "years": 12.2,
+    "score": 1.0347,
+    "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Migrated a monolith to Kafka microservices backed by Java.\" (jobs[0].description). Preferences met: company:product.",
+    "uncertainty": {
+     "level": "medium",
+     "why": [
+      "years_experience=18.0 disagrees with job history (12.2)"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "jobs[*].start/end",
+        "quote": "12.2 years from merged job dates",
+        "kind": "computed"
+       }
+      ],
+      "reason": "12.2 yrs (above the soft cap of 8); profile claims 18, job history used",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "met",
+      "confidence": 0.927,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Migrated a monolith to Kafka microservices backed by Java."
+       },
+       {
+        "path": "jobs[2].description",
+        "quote": "Built Java and Kafka services handling 28k requests per second."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "met",
+      "confidence": 0.927,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Migrated a monolith to Kafka microservices backed by Java."
+       },
+       {
+        "path": "jobs[2].description",
+        "quote": "Built Java and Kafka services handling 28k requests per second."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "met",
+      "confidence": 0.86,
+      "evidence": [
+       {
+        "path": "jobs[2].description",
+        "quote": "Built Java and Kafka services handling 28k requests per second."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:product"
+    ],
+    "flags": [
+     "years_experience=18.0 disagrees with job history (12.2)"
+    ]
+   },
+   {
+    "id": "P197",
+    "name": "Sana Shetty",
+    "title": "Lead Engineer",
+    "city": "bengaluru",
+    "years": 9.2,
+    "score": 0.9187,
+    "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Migrated a monolith to Spring Boot microservices backed by Kafka.\" (jobs[0].description). Preferences met: company:product.",
+    "uncertainty": {
+     "level": "medium",
+     "why": [
+      "weakest must-have confidence 0.78"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "9"
+       }
+      ],
+      "reason": "9.2 yrs (above the soft cap of 8)",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "met",
+      "confidence": 0.952,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Migrated a monolith to Spring Boot microservices backed by Kafka."
+       },
+       {
+        "path": "jobs[2].description",
+        "quote": "Owned the Spring Boot microservices for checkout and scaled them to 11 million users."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "met",
+      "confidence": 0.873,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Migrated a monolith to Spring Boot microservices backed by Kafka."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "met",
+      "confidence": 0.781,
+      "evidence": [
+       {
+        "path": "jobs[2].description",
+        "quote": "Built Redis and Java services handling 52k requests per second."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:product"
+    ],
+    "flags": []
+   }
+  ],
+  "provisional": [
+   {
+    "id": "P054",
+    "name": "Alok Saxena",
+    "title": "Senior Backend Engineer",
+    "city": "bengaluru",
+    "years": null,
+    "score": 0.823,
+    "rationale": "Meets 2/5 must-haves. Strongest evidence: \"Java microservices for the analytics API.\" (jobs[1].description). Needs checking: 5+ years (soft cap 8), kafka, distributed_systems. Preferences met: company:product.",
+    "uncertainty": {
+     "level": "high",
+     "why": [
+      "unknown: 5+ years (soft cap 8), kafka, distributed_systems",
+      "weakest must-have confidence 0.72",
+      "jobs[0] contradictory or missing dates (2023-05 -> 2021-02)"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "Years unknown: job dates are contradictory.",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "met",
+      "confidence": 0.723,
+      "evidence": [
+       {
+        "path": "jobs[1].description",
+        "quote": "Java microservices for the analytics API."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "unknown",
+      "confidence": 0.653,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built Java bidding services consuming Kafka topics at 100k msgs/s."
+       }
+      ],
+      "reason": "unknown: only in a job with contradictory dates",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "unknown",
+      "confidence": 0.653,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built Java bidding services consuming Kafka topics at 100k msgs/s."
+       }
+      ],
+      "reason": "unknown: only in a job with contradictory dates",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:product"
+    ],
+    "flags": [
+     "jobs[0] contradictory or missing dates (2023-05 -> 2021-02)",
+     "missing summary"
+    ]
+   },
+   {
+    "id": "P071",
+    "name": null,
+    "title": "Senior Java Developer",
+    "city": null,
+    "years": null,
+    "score": 0.7,
+    "rationale": "Meets 0/5 must-haves. Needs checking: 5+ years (soft cap 8), location: bengaluru, java, kafka, distributed_systems.",
+    "uncertainty": {
+     "level": "high",
+     "why": [
+      "unknown: 5+ years (soft cap 8), location: bengaluru, java, kafka, distributed_systems"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "Years unknown: no years field and no datable jobs.",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "City missing.",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "unknown",
+      "confidence": 0.986,
+      "evidence": [
+       {
+        "path": "title",
+        "quote": "Senior Java Developer",
+        "kind": "claim_only"
+       },
+       {
+        "path": "skills[0]",
+        "quote": "Java",
+        "kind": "claim_only"
+       }
+      ],
+      "reason": "unknown: only claimed in skills/summary, not shown in any job; no job history",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "unknown",
+      "confidence": 0.986,
+      "evidence": [
+       {
+        "path": "skills[1]",
+        "quote": "Kafka",
+        "kind": "claim_only"
+       }
+      ],
+      "reason": "unknown: only claimed in skills/summary, not shown in any job; no job history",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing name",
+     "missing city",
+     "missing years_experience",
+     "missing summary",
+     "missing jobs"
+    ]
+   },
+   {
+    "id": "P126",
+    "name": "Deepak Yadav",
+    "title": "Software Engineer",
+    "city": "bengaluru",
+    "years": 7.8,
+    "score": 0.7,
+    "rationale": "Meets 2/5 must-haves. Needs checking: java, kafka, distributed_systems.",
+    "uncertainty": {
+     "level": "high",
+     "why": [
+      "unknown: java, kafka, distributed_systems"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "5+ years (soft cap 8)",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "6"
+       }
+      ],
+      "reason": "7.8 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "java",
+      "verdict": "unknown",
+      "confidence": 0.827,
+      "evidence": [
+       {
+        "path": "skills[0]",
+        "quote": "Java",
+        "kind": "claim_only"
+       }
+      ],
+      "reason": "unknown: only claimed in skills/summary, not shown in any job",
+      "method": "model"
+     },
+     {
+      "requirement": "kafka",
+      "verdict": "unknown",
+      "confidence": 0.827,
+      "evidence": [
+       {
+        "path": "skills[1]",
+        "quote": "Kafka",
+        "kind": "claim_only"
+       }
+      ],
+      "reason": "unknown: only claimed in skills/summary, not shown in any job",
+      "method": "model"
+     },
+     {
+      "requirement": "distributed_systems",
+      "verdict": "unknown",
+      "confidence": 0.827,
+      "evidence": [
+       {
+        "path": "skills[6]",
+        "quote": "Distributed Systems",
+        "kind": "claim_only"
+       }
+      ],
+      "reason": "unknown: only claimed in skills/summary, not shown in any job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing summary"
+    ]
+   }
+  ],
+  "near_misses": [
+   {
+    "id": "P155",
+    "fails": [
+     "distributed_systems"
+    ],
+    "rationale": "Meets 3/5 must-haves. Strongest evidence: \"Migrated a monolith to PostgreSQL microservices backed by Java.\" (jobs[0].description). Fails: distributed_systems. Needs checking: location: bengaluru. Preferences met: company:product."
+   },
+   {
+    "id": "P100",
+    "fails": [
+     "distributed_systems"
+    ],
+    "rationale": "Meets 3/5 must-haves. Strongest evidence: \"Java CRUD screens for an insurance client.\" (jobs[0].description). Fails: distributed_systems. Needs checking: kafka."
+   }
+  ],
+  "excluded_count": 6,
+  "searches": [
+   {
+    "epoch": 0,
+    "mode": "literal",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 15,
+    "new": 15,
+    "new_qualified": 6,
+    "total_matches": 38,
+    "failed": false,
+    "ids": [
+     "P126",
+     "P186",
+     "P216",
+     "P103",
+     "P139",
+     "P071",
+     "P054",
+     "P001",
+     "P185",
+     "P155",
+     "P100",
+     "P174",
+     "P218",
+     "P164",
+     "P197"
+    ]
+   }
+  ],
+  "strategy_changes": [],
+  "stop_reason": "6 qualified people with confident evidence; more searching would only cost more",
+  "feedback": {
+   "rejected": {
+    "P164": "too junior for this team"
+   },
+   "extra_prefs": [
+    {
+     "id": "pref:payments|trading",
+     "kind": "skill",
+     "label": "fintech",
+     "must": false,
+     "groups": [
+      [
+       "payments",
+       "trading"
+      ]
+     ],
+     "min_years": null,
+     "max_years": null,
+     "cities": [],
+     "company_kind": null,
+     "hard_cap": false,
+     "context": null,
+     "inferred": false,
+     "source": ""
+    }
+   ],
+   "history": [
+    {
+     "type": "reject_candidate",
+     "candidate_id": "P164",
+     "reason": "too junior for this team"
+    },
+    {
+     "type": "prefer",
+     "term": "fintech"
+    }
+   ],
+   "prefer_min_years": 10.3,
+   "last_diff": {
+    "before": [
+     "P216",
+     "P185",
+     "P174",
+     "P001",
+     "P164"
+    ],
+    "after": [
+     "P216",
+     "P185",
+     "P174",
+     "P001",
+     "P197"
+    ],
+    "removed": [
+     "P164"
+    ],
+    "added": [
+     "P197"
+    ]
+   }
+  },
+  "usage": {
+   "steps": 4,
+   "llm_parse": {
+    "calls": 1,
+    "tokens_in": 479,
+    "tokens_out": 253,
+    "cost_usd": 0.000224,
+    "llm_ms": 0.0,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "parse_brief": {
+      "calls": 1,
+      "tokens": 732
+     }
+    }
+   },
+   "wall_ms": 388.0,
+   "llm": {
+    "calls": 1,
+    "tokens_in": 638,
+    "tokens_out": 37,
+    "cost_usd": 0.000118,
+    "llm_ms": 0.0,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 1,
+      "tokens": 675
+     }
+    }
+   },
+   "llm_total": {
+    "calls": 1,
+    "tokens_in": 638,
+    "tokens_out": 37,
+    "cost_usd": 0.000118,
+    "llm_ms": 0.0,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 1,
+      "tokens": 675
+     }
+    }
+   }
+  }
+ },
+ "scenarios": null,
+ "feedback": {
+  "feedback": [
+   {
+    "type": "reject_candidate",
+    "candidate_id": "P164",
+    "reason": "too junior for this team"
+   },
+   {
+    "type": "prefer",
+    "term": "fintech"
+   }
+  ],
+  "diff": {
+   "before": [
+    "P216",
+    "P185",
+    "P174",
+    "P001",
+    "P164"
+   ],
+   "after": [
+    "P216",
+    "P185",
+    "P174",
+    "P001",
+    "P197"
+   ],
+   "removed": [
+    "P164"
+   ],
+   "added": [
+    "P197"
+   ]
+  }
+ },
+ "wall_s": 0.48
+}

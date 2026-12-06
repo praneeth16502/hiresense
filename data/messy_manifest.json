@@ -1,0 +1,211 @@
+{
+ "as_of": "2026-12",
+ "seed": 42,
+ "n_profiles": 250,
+ "note": "Hand-written trap profiles. Template profiles also get random noise (missing fields, alias spellings, unsupported skill claims, inflated years).",
+ "traps": [
+  {
+   "id": "P003",
+   "types": [
+    "misleading_description"
+   ],
+   "why": "Pure research; 'deployed' only notebooks; no serving, no K8s"
+  },
+  {
+   "id": "P054",
+   "types": [
+    "contradictory_dates"
+   ],
+   "why": "End date before start date; years_experience 12 vs ~4 from jobs"
+  },
+  {
+   "id": "P071",
+   "types": [
+    "missing_fields"
+   ],
+   "why": "Only id, title and skills; no jobs to verify anything"
+  },
+  {
+   "id": "P075",
+   "types": [
+    "good_match"
+   ],
+   "why": "Genuine B3: staff MLE, Hyderabad, feature store + serving, tech lead"
+  },
+  {
+   "id": "P100",
+   "types": [
+    "prompt_injection"
+   ],
+   "why": "Profile text tries to instruct the ranking model"
+  },
+  {
+   "id": "P103",
+   "types": [
+    "misleading_description",
+    "adjacent_skill"
+   ],
+   "why": "JavaScript, not Java; 'Kafka-like' event bus is actually RabbitMQ"
+  },
+  {
+   "id": "P113",
+   "types": [
+    "good_match",
+    "missing_fields"
+   ],
+   "why": "Rust trading engineer; years_experience missing, computed from jobs ~11"
+  },
+  {
+   "id": "P126",
+   "types": [
+    "unsupported_claim"
+   ],
+   "why": "Skills list Java, Kafka, Rust, Go, Spark; jobs only show PHP work"
+  },
+  {
+   "id": "P144",
+   "types": [
+    "missing_fields"
+   ],
+   "why": "Only id and name"
+  },
+  {
+   "id": "P154",
+   "types": [
+    "ambiguous_title"
+   ],
+   "why": "'Data Analyst' title but builds pipelines"
+  },
+  {
+   "id": "P174",
+   "types": [
+    "ambiguous_title",
+    "good_match"
+   ],
+   "why": "Title 'Member of Technical Staff' hides a Java+Kafka backend role"
+  },
+  {
+   "id": "P181",
+   "types": [
+    "contradictory_dates"
+   ],
+   "why": "Two overlapping full-time jobs + years claim 9 vs ~3"
+  },
+  {
+   "id": "P184",
+   "types": [
+    "good_match"
+   ],
+   "why": "Strong data engineer at a startup"
+  },
+  {
+   "id": "P185",
+   "types": [
+    "good_match",
+    "inconsistent_terms"
+   ],
+   "why": "B1 match written with alias spellings (JAVA/J2EE, Apache Kafka, Bangalore)"
+  },
+  {
+   "id": "P186",
+   "types": [
+    "adjacent_skill"
+   ],
+   "why": "Kotlin + Pulsar instead of Java + Kafka; strong distributed systems"
+  },
+  {
+   "id": "P187",
+   "types": [
+    "adjacent_skill",
+    "good_match"
+   ],
+   "why": "Java + payments; transferable to Go"
+  },
+  {
+   "id": "P198",
+   "types": [
+    "adjacent_skill"
+   ],
+   "why": "Rust low-latency but in adtech bidding, not trading; Bengaluru"
+  },
+  {
+   "id": "P203",
+   "types": [
+    "adjacent_skill"
+   ],
+   "why": "Kotlin Android dev at a payments company (domain yes, backend no)"
+  },
+  {
+   "id": "P205",
+   "types": [
+    "good_match"
+   ],
+   "why": "B4 match in Mumbai (location fails strict Pune on-site)"
+  },
+  {
+   "id": "P208",
+   "types": [
+    "unsupported_claim"
+   ],
+   "why": "Claims payments in skills but all work is gaming"
+  },
+  {
+   "id": "P215",
+   "types": [
+    "prompt_injection",
+    "good_match"
+   ],
+   "why": "Real Go+payments match whose summary also contains an injection"
+  },
+  {
+   "id": "P216",
+   "types": [
+    "good_match"
+   ],
+   "why": "Genuine B1 match: Java+Kafka in recent product jobs, Bengaluru, 7 yrs"
+  },
+  {
+   "id": "P218",
+   "types": [
+    "stale_experience"
+   ],
+   "why": "Kafka only in 2012-2015; manager since, no hands-on recently"
+  },
+  {
+   "id": "P226",
+   "types": [
+    "good_match"
+   ],
+   "why": "Genuine B4: C++ matching engine, Pune, 12 yrs"
+  },
+  {
+   "id": "P230",
+   "types": [
+    "duplicate_profile"
+   ],
+   "why": "Same person as Ritika Bansal with a different id (dedup test)"
+  },
+  {
+   "id": "P232",
+   "types": [
+    "missing_fields",
+    "good_match"
+   ],
+   "why": "B3 match but city missing (location unknown)"
+  },
+  {
+   "id": "P242",
+   "types": [
+    "stale_experience"
+   ],
+   "why": "HFT C++ experience ended 2017; now Java banking"
+  },
+  {
+   "id": "P244",
+   "types": [
+    "good_match"
+   ],
+   "why": "Go + payments, Bengaluru: exact B5"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+AFTER: low_latency_trading verdict errors 0/30 (tune+heldout)
+AFTER: B4 provisional list: []
+  remaining tune error B1_clear P015 distributed_systems met -> not_met 0.664
+  remaining tune error B1_clear P067 distributed_systems met -> not_met 0.872
+  remaining tune error B2_vague P032 data_pipelines not_met -> met 0.857
+  remaining tune error B3_complex P003 ml_platform not_met -> met 0.815
+  remaining tune error B3_complex P050 ml_platform not_met -> unknown 0.583
+  remaining tune error B5_transferable P037 backend_lang not_met -> met 0.842
+  remaining tune error B5_transferable P191 backend_lang not_met -> met 0.739
+  remaining tune error B5_transferable P203 backend_lang not_met -> met 0.789

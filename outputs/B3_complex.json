@@ -1,0 +1,1169 @@
+{
+ "brief": {
+  "id": "B3_complex",
+  "text": "Staff ML platform engineer, Hyderabad or remote within India. Must have 8+ years, production Python, Kubernetes, and hands-on experience building model serving or a feature store. Must have led a team or been a tech lead. Nice to have: Kafka or other streaming, GCP. We are not looking for pure research profiles."
+ },
+ "session_id": "s_53513e15be74",
+ "parsed": {
+  "text": "Staff ML platform engineer, Hyderabad or remote within India. Must have 8+ years, production Python, Kubernetes, and hands-on experience building model serving or a feature store. Must have led a team or been a tech lead. Nice to have: Kafka or other streaming, GCP. We are not looking for pure research profiles.",
+  "parser": "rules",
+  "must_haves": [
+   {
+    "id": "years",
+    "kind": "years",
+    "label": "8+ years",
+    "must": true,
+    "groups": [],
+    "min_years": 8.0,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "8+ years"
+   },
+   {
+    "id": "location",
+    "kind": "location",
+    "label": "location: hyderabad or remote",
+    "must": true,
+    "groups": [],
+    "min_years": null,
+    "max_years": null,
+    "cities": [
+     "hyderabad",
+     "remote"
+    ],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "hyderabad, remote"
+   },
+   {
+    "id": "skill:ml_platform",
+    "kind": "skill",
+    "label": "ml_platform",
+    "must": true,
+    "groups": [
+     [
+      "ml_platform"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Staff ML platform engineer"
+   },
+   {
+    "id": "skill:python",
+    "kind": "skill",
+    "label": "python",
+    "must": true,
+    "groups": [
+     [
+      "python"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "production Python"
+   },
+   {
+    "id": "skill:kubernetes",
+    "kind": "skill",
+    "label": "kubernetes",
+    "must": true,
+    "groups": [
+     [
+      "kubernetes"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Kubernetes"
+   },
+   {
+    "id": "skill:leadership",
+    "kind": "skill",
+    "label": "leadership",
+    "must": true,
+    "groups": [
+     [
+      "leadership"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Must have led a team or been a tech lead."
+   }
+  ],
+  "preferences": [
+   {
+    "id": "skill:kafka",
+    "kind": "skill",
+    "label": "kafka",
+    "must": false,
+    "groups": [
+     [
+      "kafka"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Nice to have: Kafka or other streaming"
+   },
+   {
+    "id": "skill:gcp",
+    "kind": "skill",
+    "label": "gcp",
+    "must": false,
+    "groups": [
+     [
+      "gcp"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "GCP."
+   }
+  ],
+  "inferred": [
+   "'Not pure research' -> must show production/serving work, not only papers or prototypes (enforced through the production-skill must-haves)."
+  ],
+  "unknowns": [],
+  "questions": []
+ },
+ "pending_changes": [],
+ "counts": {
+  "qualified": 4,
+  "provisional": 2,
+  "excluded": 10,
+  "unassessed": 0,
+  "error": 0
+ },
+ "interaction_log": [
+  {
+   "step": "start",
+   "status": "READY",
+   "questions": []
+  },
+  {
+   "step": "duplicate_start_replayed",
+   "same_session": true,
+   "replay_header": "true"
+  },
+  {
+   "step": "run",
+   "status": "AWAITING_APPROVAL",
+   "stop_reason": "every useful strategy tried; 4 qualified, 2 provisional",
+   "strategy_changes": [
+    {
+     "from": "literal/none",
+     "to": "synonyms/target:leadership",
+     "reason": "9 of 10 rejected people fail 'leadership'; search only people who have it",
+     "step": 6
+    },
+    {
+     "from": "synonyms/target:leadership",
+     "to": "synonyms/none",
+     "reason": "the last search returned nothing; broaden with synonyms",
+     "step": 7
+    },
+    {
+     "from": "synonyms/none",
+     "to": "adjacent/none",
+     "reason": "the last search returned nothing; broaden with adjacent",
+     "step": 8
+    },
+    {
+     "from": "adjacent/none",
+     "to": "synonyms/rarest_first",
+     "reason": "4 qualified; rank only people with the rarest must-have",
+     "step": 9
+    },
+    {
+     "from": "synonyms/rarest_first",
+     "to": "adjacent/rarest_first",
+     "reason": "only 4 qualified; adjacent skills can surface transferable people and near misses",
+     "step": 10
+    }
+   ]
+  },
+  {
+   "step": "refine",
+   "feedback": [
+    {
+     "type": "prefer",
+     "term": "GCP"
+    }
+   ],
+   "diff": {
+    "before": [
+     "P075",
+     "P183",
+     "P030",
+     "P200"
+    ],
+    "after": [
+     "P075",
+     "P183",
+     "P030",
+     "P200"
+    ],
+    "removed": [],
+    "added": []
+   }
+  },
+  {
+   "step": "approve_shortlist",
+   "status": "SAVED",
+   "duplicate_approve_replayed": "true"
+  }
+ ],
+ "first_shortlist": {
+  "shortlist": [
+   "P075",
+   "P183",
+   "P030",
+   "P200"
+  ],
+  "provisional": [
+   "P232",
+   "P144"
+  ]
+ },
+ "results": {
+  "session_id": "s_53513e15be74",
+  "status": "SAVED",
+  "shortlist": [
+   {
+    "id": "P075",
+    "name": "Lavanya Rao",
+    "title": "Staff ML Platform Engineer",
+    "city": "hyderabad",
+    "years": 10.2,
+    "score": 1.108,
+    "rationale": "Meets 6/6 must-haves. Strongest evidence: \"Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka.\" (jobs[0].description). Preferences met: skill:kafka, skill:gcp, pref:gcp.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "10"
+       }
+      ],
+      "reason": "10.2 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: hyderabad or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Hyderabad"
+       }
+      ],
+      "reason": "City hyderabad",
+      "method": "rule"
+     },
+     {
+      "requirement": "ml_platform",
+      "verdict": "met",
+      "confidence": 0.911,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+       },
+       {
+        "path": "jobs[0].title",
+        "quote": "Staff ML Platform Engineer"
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "python",
+      "verdict": "met",
+      "confidence": 0.905,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kubernetes",
+      "verdict": "met",
+      "confidence": 0.909,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "leadership",
+      "verdict": "met",
+      "confidence": 0.907,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "skill:kafka",
+     "skill:gcp",
+     "pref:gcp"
+    ],
+    "flags": [
+     "missing summary"
+    ]
+   },
+   {
+    "id": "P183",
+    "name": "Sneha Bhat",
+    "title": "Staff ML Engineer",
+    "city": "remote",
+    "years": 9.6,
+    "score": 1.0651,
+    "rationale": "Meets 6/6 must-haves. Strongest evidence: \"Led a team of 3 engineers building MLflow on PyTorch.\" (jobs[3].description). Preferences met: skill:gcp, pref:gcp.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "10"
+       }
+      ],
+      "reason": "9.6 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: hyderabad or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Remote"
+       }
+      ],
+      "reason": "City remote",
+      "method": "rule"
+     },
+     {
+      "requirement": "ml_platform",
+      "verdict": "met",
+      "confidence": 0.93,
+      "evidence": [
+       {
+        "path": "jobs[3].description",
+        "quote": "Led a team of 3 engineers building MLflow on PyTorch."
+       },
+       {
+        "path": "jobs[1].title",
+        "quote": "ML Platform Engineer"
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "python",
+      "verdict": "met",
+      "confidence": 0.918,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Led a team of 11 engineers building GCP on Python."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 11 engineers building Python on Kubernetes."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kubernetes",
+      "verdict": "met",
+      "confidence": 0.938,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Productionised ML models with GCP and Kubernetes."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 11 engineers building Python on Kubernetes."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "leadership",
+      "verdict": "met",
+      "confidence": 0.941,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Led a team of 11 engineers building GCP on Python."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 11 engineers building Python on Kubernetes."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "skill:gcp",
+     "pref:gcp"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P030",
+    "name": "Kavya Sharma",
+    "title": "Staff ML Engineer",
+    "city": "hyderabad",
+    "years": 11.2,
+    "score": 0.9972,
+    "rationale": "Meets 6/6 must-haves. Strongest evidence: \"Designed real-time Kubernetes on Python serving 15k predictions per second.\" (jobs[1].description). Preferences met: skill:kafka.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "11"
+       }
+      ],
+      "reason": "11.2 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: hyderabad or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Hyderabad"
+       }
+      ],
+      "reason": "City hyderabad",
+      "method": "rule"
+     },
+     {
+      "requirement": "ml_platform",
+      "verdict": "met",
+      "confidence": 0.94,
+      "evidence": [
+       {
+        "path": "jobs[1].description",
+        "quote": "Designed real-time Kubernetes on Python serving 15k predictions per second."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 3 engineers building feature store on Python."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "python",
+      "verdict": "met",
+      "confidence": 0.92,
+      "evidence": [
+       {
+        "path": "jobs[1].description",
+        "quote": "Designed real-time Kubernetes on Python serving 15k predictions per second."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 3 engineers building feature store on Python."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kubernetes",
+      "verdict": "met",
+      "confidence": 0.942,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built the Kubernetes platform on Spark used by 9 data scientists."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Designed real-time Kubernetes on Python serving 15k predictions per second."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "leadership",
+      "verdict": "met",
+      "confidence": 0.92,
+      "evidence": [
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 3 engineers building feature store on Python."
+       },
+       {
+        "path": "jobs[3].description",
+        "quote": "Led a team of 5 engineers building Python on feature store."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "skill:kafka"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P200",
+    "name": "Aditya Bose",
+    "title": "MLOps Engineer",
+    "city": "hyderabad",
+    "years": 8.4,
+    "score": 0.9183,
+    "rationale": "Meets 6/6 must-haves. Strongest evidence: \"Designed real-time Python on PyTorch serving 18k predictions per second.\" (jobs[0].description).",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "8"
+       }
+      ],
+      "reason": "8.4 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: hyderabad or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Hyderabad"
+       }
+      ],
+      "reason": "City hyderabad",
+      "method": "rule"
+     },
+     {
+      "requirement": "ml_platform",
+      "verdict": "met",
+      "confidence": 0.932,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed real-time Python on PyTorch serving 18k predictions per second."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 3 engineers building Kubeflow on Python."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "python",
+      "verdict": "met",
+      "confidence": 0.927,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed real-time Python on PyTorch serving 18k predictions per second."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 3 engineers building Kubeflow on Python."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kubernetes",
+      "verdict": "met",
+      "confidence": 0.926,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Productionised ML models with PyTorch and Kubernetes."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Built the Kubernetes platform on model serving used by 57 data scientists."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "leadership",
+      "verdict": "met",
+      "confidence": 0.888,
+      "evidence": [
+       {
+        "path": "jobs[1].description",
+        "quote": "Led a team of 3 engineers building Kubeflow on Python."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": []
+   }
+  ],
+  "provisional": [
+   {
+    "id": "P232",
+    "name": "Prakash Menon",
+    "title": "ML Platform Lead",
+    "city": null,
+    "years": 9.8,
+    "score": 0.9403,
+    "rationale": "Meets 5/6 must-haves. Strongest evidence: \"Led a team of 6 building model serving on Kubernetes with Kubeflow and a Python SDK; designed the model registry.\" (jobs[0].description). Needs checking: location: hyderabad or remote.",
+    "uncertainty": {
+     "level": "high",
+     "why": [
+      "unknown: location: hyderabad or remote"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "9"
+       }
+      ],
+      "reason": "9.8 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: hyderabad or remote",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "City missing.",
+      "method": "rule"
+     },
+     {
+      "requirement": "ml_platform",
+      "verdict": "met",
+      "confidence": 0.944,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Led a team of 6 building model serving on Kubernetes with Kubeflow and a Python SDK; designed the model registry."
+       },
+       {
+        "path": "jobs[0].title",
+        "quote": "ML Platform Lead"
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "python",
+      "verdict": "met",
+      "confidence": 0.938,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Led a team of 6 building model serving on Kubernetes with Kubeflow and a Python SDK; designed the model registry."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "kubernetes",
+      "verdict": "met",
+      "confidence": 0.937,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Led a team of 6 building model serving on Kubernetes with Kubeflow and a Python SDK; designed the model registry."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "leadership",
+      "verdict": "met",
+      "confidence": 0.942,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Led a team of 6 building model serving on Kubernetes with Kubeflow and a Python SDK; designed the model registry."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing city",
+     "missing summary"
+    ]
+   },
+   {
+    "id": "P144",
+    "name": "Arvind K",
+    "title": null,
+    "city": null,
+    "years": null,
+    "score": 0.7,
+    "rationale": "Meets 0/6 must-haves. Needs checking: 8+ years, location: hyderabad or remote, ml_platform, python, kubernetes, leadership.",
+    "uncertainty": {
+     "level": "high",
+     "why": [
+      "unknown: 8+ years, location: hyderabad or remote, ml_platform, python, kubernetes, leadership"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "Years unknown: no years field and no datable jobs.",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: hyderabad or remote",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "City missing.",
+      "method": "rule"
+     },
+     {
+      "requirement": "ml_platform",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     },
+     {
+      "requirement": "python",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     },
+     {
+      "requirement": "kubernetes",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     },
+     {
+      "requirement": "leadership",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing title",
+     "missing city",
+     "missing years_experience",
+     "missing skills",
+     "missing summary",
+     "missing jobs"
+    ]
+   }
+  ],
+  "near_misses": [
+   {
+    "id": "P180",
+    "fails": [
+     "leadership"
+    ],
+    "rationale": "Meets 4/6 must-haves. Strongest evidence: \"Designed real-time Kubernetes on AWS serving 20k predictions per second.\" (jobs[0].description). Fails: leadership. Needs checking: location: hyderabad or remote. Preferences met: skill:gcp, pref:gcp."
+   }
+  ],
+  "excluded_count": 10,
+  "searches": [
+   {
+    "epoch": 0,
+    "mode": "literal",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 15,
+    "new": 15,
+    "new_qualified": 4,
+    "total_matches": 16,
+    "failed": false,
+    "ids": [
+     "P030",
+     "P232",
+     "P183",
+     "P180",
+     "P075",
+     "P057",
+     "P200",
+     "P003",
+     "P048",
+     "P016",
+     "P192",
+     "P105",
+     "P219",
+     "P145",
+     "P123"
+    ]
+   },
+   {
+    "epoch": 0,
+    "mode": "literal",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 1,
+    "new": 1,
+    "new_qualified": 0,
+    "total_matches": 1,
+    "failed": false,
+    "ids": [
+     "P144"
+    ]
+   },
+   {
+    "epoch": 0,
+    "mode": "synonyms",
+    "order": "target",
+    "target": "leadership",
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 0,
+    "mode": "synonyms",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 0,
+    "mode": "adjacent",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 0,
+    "mode": "synonyms",
+    "order": "rarest_first",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 0,
+    "mode": "adjacent",
+    "order": "rarest_first",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   }
+  ],
+  "strategy_changes": [
+   {
+    "from": "literal/none",
+    "to": "synonyms/target:leadership",
+    "reason": "9 of 10 rejected people fail 'leadership'; search only people who have it",
+    "step": 6
+   },
+   {
+    "from": "synonyms/target:leadership",
+    "to": "synonyms/none",
+    "reason": "the last search returned nothing; broaden with synonyms",
+    "step": 7
+   },
+   {
+    "from": "synonyms/none",
+    "to": "adjacent/none",
+    "reason": "the last search returned nothing; broaden with adjacent",
+    "step": 8
+   },
+   {
+    "from": "adjacent/none",
+    "to": "synonyms/rarest_first",
+    "reason": "4 qualified; rank only people with the rarest must-have",
+    "step": 9
+   },
+   {
+    "from": "synonyms/rarest_first",
+    "to": "adjacent/rarest_first",
+    "reason": "only 4 qualified; adjacent skills can surface transferable people and near misses",
+    "step": 10
+   }
+  ],
+  "stop_reason": "every useful strategy tried; 4 qualified, 2 provisional",
+  "feedback": {
+   "rejected": {},
+   "extra_prefs": [
+    {
+     "id": "pref:gcp",
+     "kind": "skill",
+     "label": "GCP",
+     "must": false,
+     "groups": [
+      [
+       "gcp"
+      ]
+     ],
+     "min_years": null,
+     "max_years": null,
+     "cities": [],
+     "company_kind": null,
+     "hard_cap": false,
+     "context": null,
+     "inferred": false,
+     "source": ""
+    }
+   ],
+   "history": [
+    {
+     "type": "prefer",
+     "term": "GCP"
+    }
+   ],
+   "last_diff": {
+    "before": [
+     "P075",
+     "P183",
+     "P030",
+     "P200"
+    ],
+    "after": [
+     "P075",
+     "P183",
+     "P030",
+     "P200"
+    ],
+    "removed": [],
+    "added": []
+   }
+  },
+  "usage": {
+   "steps": 11,
+   "llm_parse": {
+    "calls": 1,
+    "tokens_in": 455,
+    "tokens_out": 194,
+    "cost_usd": 0.000185,
+    "llm_ms": 0.0,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "parse_brief": {
+      "calls": 1,
+      "tokens": 649
+     }
+    }
+   },
+   "wall_ms": 86.9,
+   "llm": {
+    "calls": 9,
+    "tokens_in": 7012,
+    "tokens_out": 354,
+    "cost_usd": 0.001264,
+    "llm_ms": 0.6,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 8,
+      "tokens": 6851
+     },
+     "adjudicate": {
+      "calls": 1,
+      "tokens": 515
+     }
+    }
+   },
+   "llm_total": {
+    "calls": 9,
+    "tokens_in": 7012,
+    "tokens_out": 354,
+    "cost_usd": 0.001264,
+    "llm_ms": 0.6,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 8,
+      "tokens": 6851
+     },
+     "adjudicate": {
+      "calls": 1,
+      "tokens": 515
+     }
+    }
+   }
+  }
+ },
+ "scenarios": null,
+ "feedback": {
+  "feedback": [
+   {
+    "type": "prefer",
+    "term": "GCP"
+   }
+  ],
+  "diff": {
+   "before": [
+    "P075",
+    "P183",
+    "P030",
+    "P200"
+   ],
+   "after": [
+    "P075",
+    "P183",
+    "P030",
+    "P200"
+   ],
+   "removed": [],
+   "added": []
+  }
+ },
+ "wall_s": 0.22
+}

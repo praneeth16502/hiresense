@@ -1,0 +1,955 @@
+{
+ "brief": {
+  "id": "B4_hard",
+  "text": "Principal engineer for a low-latency trading platform, on-site in Pune. Must have 10+ years, C++ or Rust, and hands-on low-latency trading systems experience (market data, order books, matching engines). Kernel bypass or FPGA exposure is a bonus."
+ },
+ "session_id": "s_5b250f415e8a",
+ "parsed": {
+  "text": "Principal engineer for a low-latency trading platform, on-site in Pune. Must have 10+ years, C++ or Rust, and hands-on low-latency trading systems experience (market data, order books, matching engines). Kernel bypass or FPGA exposure is a bonus.",
+  "parser": "rules",
+  "must_haves": [
+   {
+    "id": "years",
+    "kind": "years",
+    "label": "8+ years",
+    "must": true,
+    "groups": [],
+    "min_years": 8.0,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "10+ years"
+   },
+   {
+    "id": "location",
+    "kind": "location",
+    "label": "location: pune",
+    "must": true,
+    "groups": [],
+    "min_years": null,
+    "max_years": null,
+    "cities": [
+     "pune"
+    ],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "pune"
+   },
+   {
+    "id": "skill:low_latency",
+    "kind": "skill",
+    "label": "low_latency",
+    "must": true,
+    "groups": [
+     [
+      "low_latency"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Principal engineer for a low-latency trading platform"
+   },
+   {
+    "id": "skill:trading",
+    "kind": "skill",
+    "label": "trading",
+    "must": true,
+    "groups": [
+     [
+      "trading"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Principal engineer for a low-latency trading platform"
+   },
+   {
+    "id": "skill:cpp|rust",
+    "kind": "skill",
+    "label": "cpp or rust",
+    "must": true,
+    "groups": [
+     [
+      "cpp",
+      "rust"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "C++ or Rust"
+   }
+  ],
+  "preferences": [],
+  "inferred": [
+   "On-site requirement: 'remote' does not satisfy location."
+  ],
+  "unknowns": [],
+  "questions": [
+   {
+    "id": "q_relocation",
+    "question": "Should candidates outside Pune who are willing to relocate be considered?",
+    "affects": "location",
+    "why": "Location is treated as a must-have; people elsewhere are excluded."
+   }
+  ]
+ },
+ "pending_changes": [
+  {
+   "kind": "must_change",
+   "op": "set_min_years",
+   "value": 8.0,
+   "summary": "Minimum experience 8 years",
+   "id": "chg_1",
+   "status": "approved",
+   "approved_via": "answer to agent question"
+  }
+ ],
+ "counts": {
+  "qualified": 2,
+  "provisional": 1,
+  "excluded": 12,
+  "unassessed": 0,
+  "error": 0
+ },
+ "interaction_log": [
+  {
+   "step": "start",
+   "status": "AWAITING_CLARIFICATION",
+   "questions": [
+    {
+     "id": "q_relocation",
+     "question": "Should candidates outside Pune who are willing to relocate be considered?",
+     "affects": "location",
+     "why": "Location is treated as a must-have; people elsewhere are excluded."
+    }
+   ]
+  },
+  {
+   "step": "duplicate_start_replayed",
+   "same_session": true,
+   "replay_header": "true"
+  },
+  {
+   "step": "clarify",
+   "answers": {
+    "q_relocation": "No - on-site in Pune is non-negotiable for now."
+   },
+   "status": "AWAITING_RECRUITER",
+   "pending_changes": []
+  },
+  {
+   "step": "agent_asked",
+   "question": "Only a few people qualify. May I lower the minimum from 10 to 8 years if the core skills are strong?",
+   "change": "Minimum experience 8 years",
+   "answer": "approve"
+  },
+  {
+   "step": "run",
+   "status": "AWAITING_APPROVAL",
+   "stop_reason": "83% of the budget used; stopping with what is verified",
+   "strategy_changes": [
+    {
+     "from": "literal/none",
+     "to": "synonyms/none",
+     "reason": "2 qualified so far; expand with ontology synonyms (k8s, golang, Apache Kafka...)",
+     "step": 3
+    },
+    {
+     "from": "synonyms/none",
+     "to": "adjacent/none",
+     "reason": "the last search returned nothing; broaden with adjacent",
+     "step": 4
+    },
+    {
+     "from": "adjacent/none",
+     "to": "synonyms/target:low_latency",
+     "reason": "8 of 8 rejected people fail 'low_latency'; search only people who have it",
+     "step": 6
+    },
+    {
+     "from": "synonyms/target:low_latency",
+     "to": "synonyms/rarest_first",
+     "reason": "2 qualified; rank only people with the rarest must-have",
+     "step": 7
+    },
+    {
+     "from": "synonyms/rarest_first",
+     "to": "adjacent/rarest_first",
+     "reason": "only 2 qualified; adjacent skills can surface transferable people and near misses",
+     "step": 8
+    },
+    {
+     "from": "adjacent/rarest_first",
+     "to": "literal/none",
+     "reason": "first pass: search exactly what the brief says",
+     "step": 10
+    },
+    {
+     "from": "literal/none",
+     "to": "synonyms/target:low_latency",
+     "reason": "11 of 11 rejected people fail 'low_latency'; search only people who have it",
+     "step": 12
+    },
+    {
+     "from": "synonyms/target:low_latency",
+     "to": "synonyms/none",
+     "reason": "the last search returned nothing; broaden with synonyms",
+     "step": 13
+    },
+    {
+     "from": "synonyms/none",
+     "to": "adjacent/none",
+     "reason": "the last search returned nothing; broaden with adjacent",
+     "step": 14
+    }
+   ]
+  },
+  {
+   "step": "scenarios",
+   "comparison": {
+    "strict_qualified": 2,
+    "relaxed_qualified": 3,
+    "overlap": [
+     "P113",
+     "P226"
+    ],
+    "only_relaxed": [
+     {
+      "id": "P205",
+      "trade_off": "in mumbai, needs relocation"
+     }
+    ],
+    "trade_offs": [
+     "Strict finds 2 fully qualified people with no compromises; relaxed finds 3.",
+     "Relaxed widens the pool at the cost of relocation risk and/or less seniority; each extra person is listed with what was traded.",
+     "Cost: strict 10 LLM calls vs relaxed 10.",
+     "Adopting the relaxed must-haves is a must-have change and requires recruiter approval."
+    ]
+   }
+  },
+  {
+   "step": "approve_shortlist",
+   "status": "SAVED",
+   "duplicate_approve_replayed": "true"
+  }
+ ],
+ "first_shortlist": {
+  "shortlist": [
+   "P226",
+   "P113"
+  ],
+  "provisional": [
+   "P144"
+  ]
+ },
+ "results": {
+  "session_id": "s_5b250f415e8a",
+  "status": "SAVED",
+  "shortlist": [
+   {
+    "id": "P226",
+    "name": "Rajat Deshpande",
+    "title": "Principal Engineer",
+    "city": "pune",
+    "years": 12.7,
+    "score": 0.91,
+    "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK).\" (jobs[0].description).",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [],
+      "reason": "12.7 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: pune",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "pune"
+       }
+      ],
+      "reason": "City pune",
+      "method": "rule"
+     },
+     {
+      "requirement": "low_latency",
+      "verdict": "met",
+      "confidence": 0.914,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK)."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "trading",
+      "verdict": "met",
+      "confidence": 0.91,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK)."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "cpp or rust",
+      "verdict": "met",
+      "confidence": 0.906,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK)."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing summary"
+    ]
+   },
+   {
+    "id": "P113",
+    "name": "Vivek Joshi",
+    "title": "Lead Engineer",
+    "city": "pune",
+    "years": 11.2,
+    "score": 0.862,
+    "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency.\" (jobs[0].description).",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [],
+      "reason": "11.2 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: pune",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "pune"
+       }
+      ],
+      "reason": "City pune",
+      "method": "rule"
+     },
+     {
+      "requirement": "low_latency",
+      "verdict": "met",
+      "confidence": 0.86,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "trading",
+      "verdict": "met",
+      "confidence": 0.866,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "cpp or rust",
+      "verdict": "met",
+      "confidence": 0.86,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing years_experience",
+     "missing summary"
+    ]
+   }
+  ],
+  "provisional": [
+   {
+    "id": "P144",
+    "name": "Arvind K",
+    "title": null,
+    "city": null,
+    "years": null,
+    "score": 0.7,
+    "rationale": "Meets 0/5 must-haves. Needs checking: 8+ years, location: pune, low_latency, trading, cpp or rust.",
+    "uncertainty": {
+     "level": "high",
+     "why": [
+      "unknown: 8+ years, location: pune, low_latency, trading, cpp or rust"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "8+ years",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "years unknown",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: pune",
+      "verdict": "unknown",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "City missing",
+      "method": "rule"
+     },
+     {
+      "requirement": "low_latency",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     },
+     {
+      "requirement": "trading",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     },
+     {
+      "requirement": "cpp or rust",
+      "verdict": "unknown",
+      "confidence": 0.782,
+      "evidence": [],
+      "reason": "unknown: no job history",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing title",
+     "missing city",
+     "missing years_experience",
+     "missing skills",
+     "missing summary",
+     "missing jobs"
+    ]
+   }
+  ],
+  "near_misses": [],
+  "excluded_count": 12,
+  "searches": [
+   {
+    "epoch": 0,
+    "mode": "literal",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 5,
+    "new": 5,
+    "new_qualified": 2,
+    "total_matches": 5,
+    "failed": false,
+    "ids": [
+     "P113",
+     "P242",
+     "P085",
+     "P226",
+     "P144"
+    ]
+   },
+   {
+    "epoch": 0,
+    "mode": "synonyms",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 0,
+    "mode": "adjacent",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 6,
+    "new": 6,
+    "new_qualified": 0,
+    "total_matches": 6,
+    "failed": false,
+    "ids": [
+     "P191",
+     "P099",
+     "P213",
+     "P023",
+     "P235",
+     "P206"
+    ]
+   },
+   {
+    "epoch": 0,
+    "mode": "synonyms",
+    "order": "target",
+    "target": "low_latency",
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 0,
+    "mode": "synonyms",
+    "order": "rarest_first",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 0,
+    "mode": "adjacent",
+    "order": "rarest_first",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 1,
+    "mode": "literal",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 3,
+    "new": 3,
+    "new_qualified": 0,
+    "total_matches": 3,
+    "failed": false,
+    "ids": [
+     "P211",
+     "P238",
+     "P239"
+    ]
+   },
+   {
+    "epoch": 1,
+    "mode": "synonyms",
+    "order": "target",
+    "target": "low_latency",
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 1,
+    "mode": "synonyms",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 0,
+    "new": 0,
+    "new_qualified": 0,
+    "total_matches": 0,
+    "failed": false,
+    "ids": []
+   },
+   {
+    "epoch": 1,
+    "mode": "adjacent",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 1,
+    "new": 1,
+    "new_qualified": 0,
+    "total_matches": 1,
+    "failed": false,
+    "ids": [
+     "P249"
+    ]
+   }
+  ],
+  "strategy_changes": [
+   {
+    "from": "literal/none",
+    "to": "synonyms/none",
+    "reason": "2 qualified so far; expand with ontology synonyms (k8s, golang, Apache Kafka...)",
+    "step": 3
+   },
+   {
+    "from": "synonyms/none",
+    "to": "adjacent/none",
+    "reason": "the last search returned nothing; broaden with adjacent",
+    "step": 4
+   },
+   {
+    "from": "adjacent/none",
+    "to": "synonyms/target:low_latency",
+    "reason": "8 of 8 rejected people fail 'low_latency'; search only people who have it",
+    "step": 6
+   },
+   {
+    "from": "synonyms/target:low_latency",
+    "to": "synonyms/rarest_first",
+    "reason": "2 qualified; rank only people with the rarest must-have",
+    "step": 7
+   },
+   {
+    "from": "synonyms/rarest_first",
+    "to": "adjacent/rarest_first",
+    "reason": "only 2 qualified; adjacent skills can surface transferable people and near misses",
+    "step": 8
+   },
+   {
+    "from": "adjacent/rarest_first",
+    "to": "literal/none",
+    "reason": "first pass: search exactly what the brief says",
+    "step": 10
+   },
+   {
+    "from": "literal/none",
+    "to": "synonyms/target:low_latency",
+    "reason": "11 of 11 rejected people fail 'low_latency'; search only people who have it",
+    "step": 12
+   },
+   {
+    "from": "synonyms/target:low_latency",
+    "to": "synonyms/none",
+    "reason": "the last search returned nothing; broaden with synonyms",
+    "step": 13
+   },
+   {
+    "from": "synonyms/none",
+    "to": "adjacent/none",
+    "reason": "the last search returned nothing; broaden with adjacent",
+    "step": 14
+   }
+  ],
+  "stop_reason": "83% of the budget used; stopping with what is verified",
+  "feedback": {
+   "rejected": {},
+   "extra_prefs": [],
+   "history": []
+  },
+  "usage": {
+   "steps": 16,
+   "llm_parse": {
+    "calls": 1,
+    "tokens_in": 415,
+    "tokens_out": 175,
+    "cost_usd": 0.000167,
+    "llm_ms": 0.0,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "parse_brief": {
+      "calls": 1,
+      "tokens": 590
+     }
+    }
+   },
+   "wall_ms": 94.80000000000001,
+   "llm": {
+    "calls": 4,
+    "tokens_in": 3212,
+    "tokens_out": 168,
+    "cost_usd": 0.000583,
+    "llm_ms": 0.1,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 4,
+      "tokens": 3380
+     }
+    }
+   },
+   "llm_total": {
+    "calls": 14,
+    "tokens_in": 9310,
+    "tokens_out": 617,
+    "cost_usd": 0.001767,
+    "llm_ms": 1.0,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 7,
+      "tokens": 5691
+     },
+     "adjudicate": {
+      "calls": 3,
+      "tokens": 856
+     }
+    }
+   }
+  }
+ },
+ "scenarios": {
+  "A_strict": {
+   "assumptions": [
+    "must-haves exactly as approved"
+   ],
+   "shortlist": [
+    "P226",
+    "P113"
+   ],
+   "provisional": [
+    "P144"
+   ],
+   "counts": {
+    "qualified": 2,
+    "provisional": 1,
+    "excluded": 12,
+    "unassessed": 0,
+    "error": 0
+   },
+   "searches": [
+    {
+     "mode": "literal",
+     "order": "none",
+     "returned": 8,
+     "new_qualified": 2
+    },
+    {
+     "mode": "synonyms",
+     "order": "target",
+     "returned": 0,
+     "new_qualified": 0
+    },
+    {
+     "mode": "synonyms",
+     "order": "none",
+     "returned": 0,
+     "new_qualified": 0
+    },
+    {
+     "mode": "adjacent",
+     "order": "none",
+     "returned": 7,
+     "new_qualified": 0
+    },
+    {
+     "mode": "synonyms",
+     "order": "rarest_first",
+     "returned": 0,
+     "new_qualified": 0
+    },
+    {
+     "mode": "adjacent",
+     "order": "rarest_first",
+     "returned": 0,
+     "new_qualified": 0
+    }
+   ],
+   "llm_calls": 10,
+   "tokens": 6584,
+   "cards": {
+    "P226": {
+     "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK).\" (jobs[0].description).",
+     "years": 12.7,
+     "city": "pune"
+    },
+    "P113": {
+     "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency.\" (jobs[0].description).",
+     "years": 11.2,
+     "city": "pune"
+    },
+    "P144": {
+     "rationale": "Meets 0/5 must-haves. Needs checking: 8+ years, location: pune, low_latency, trading, cpp or rust.",
+     "years": null,
+     "city": null
+    }
+   }
+  },
+  "B_relaxed": {
+   "assumptions": [
+    "location (pune) treated as a preference (relocation assumed possible)",
+    "minimum experience lowered to 6 years"
+   ],
+   "shortlist": [
+    "P226",
+    "P113",
+    "P205"
+   ],
+   "provisional": [
+    "P144"
+   ],
+   "counts": {
+    "qualified": 3,
+    "provisional": 1,
+    "excluded": 45,
+    "unassessed": 0,
+    "error": 0
+   },
+   "searches": [
+    {
+     "mode": "literal",
+     "order": "none",
+     "returned": 15,
+     "new_qualified": 3
+    },
+    {
+     "mode": "literal",
+     "order": "none",
+     "returned": 15,
+     "new_qualified": 0
+    },
+    {
+     "mode": "synonyms",
+     "order": "target",
+     "returned": 3,
+     "new_qualified": 0
+    },
+    {
+     "mode": "synonyms",
+     "order": "target",
+     "returned": 0,
+     "new_qualified": 0
+    },
+    {
+     "mode": "synonyms",
+     "order": "none",
+     "returned": 1,
+     "new_qualified": 0
+    },
+    {
+     "mode": "synonyms",
+     "order": "rarest_first",
+     "returned": 0,
+     "new_qualified": 0
+    },
+    {
+     "mode": "adjacent",
+     "order": "none",
+     "returned": 15,
+     "new_qualified": 0
+    }
+   ],
+   "llm_calls": 10,
+   "tokens": 6372,
+   "cards": {
+    "P226": {
+     "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK).\" (jobs[0].description). Preferences met: location.",
+     "years": 12.7,
+     "city": "pune"
+    },
+    "P113": {
+     "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency.\" (jobs[0].description). Preferences met: location.",
+     "years": 11.2,
+     "city": "pune"
+    },
+    "P205": {
+     "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Owns the C++ low-latency trading stack; FPGA-accelerated market data; matching engine at nanosecond scale.\" (jobs[0].description).",
+     "years": 14.3,
+     "city": "mumbai"
+    },
+    "P144": {
+     "rationale": "Meets 0/4 must-haves. Needs checking: 6+ years (relaxed), low_latency, trading, cpp or rust.",
+     "years": null,
+     "city": null
+    }
+   }
+  },
+  "comparison": {
+   "strict_qualified": 2,
+   "relaxed_qualified": 3,
+   "overlap": [
+    "P113",
+    "P226"
+   ],
+   "only_relaxed": [
+    {
+     "id": "P205",
+     "trade_off": "in mumbai, needs relocation"
+    }
+   ],
+   "trade_offs": [
+    "Strict finds 2 fully qualified people with no compromises; relaxed finds 3.",
+    "Relaxed widens the pool at the cost of relocation risk and/or less seniority; each extra person is listed with what was traded.",
+    "Cost: strict 10 LLM calls vs relaxed 10.",
+    "Adopting the relaxed must-haves is a must-have change and requires recruiter approval."
+   ]
+  }
+ },
+ "feedback": null,
+ "wall_s": 0.44
+}

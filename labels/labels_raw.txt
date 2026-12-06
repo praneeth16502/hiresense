@@ -1,0 +1,163 @@
+# Hand labels written by reading each profile against labels/RUBRIC.md.
+# Format: profile_id  verdict-per-must-have (m=met n=not_met u=unknown)  | note
+# The must-have order per brief is given on its @ line.
+
+@B1_clear java kafka distributed_systems years>=5 location
+P001 m m m m m | years from jobs 12.2 (field says 18) - above 8, soft cap
+P014 n n n n n | research profile; 4.8 yrs from jobs
+P015 m m m m n | Java via recent Spring Boot work; Kafka in a 3-month job ending 2022-01; Chennai
+P021 n n n m n |
+P025 m u m m n | Kafka only in skills list; Hyderabad
+P028 n n n n m | Kotlin Android = adjacent; mobile user counts are not distributed systems
+P042 n n n m n |
+P050 n m n m m | throughput evidence only in 2019-2021 job (stale)
+P054 m u u u m | Kafka + 100k msgs/s only in a job whose end is before its start; years unreliable
+P056 n m n m m | Go not Java; latency work is not distributed-systems evidence
+P067 m m m m n | Hyderabad
+P069 m n n m m | no Kafka anywhere; throughput only 2010-2014
+P071 u u u u u | no jobs, no city, no years: nothing verifiable
+P092 m n n n n | 0.7 yrs; remote not allowed by brief
+P100 m u n m m | injection text ignored; CRUD work only; Kafka skills-only
+P103 n n n m m | JavaScript not Java; Kafka-like bus on RabbitMQ
+P113 n n n m n |
+P126 u u u m m | skills claim Java/Kafka/distributed but jobs are PHP only
+P144 u u u u u | only a name
+P151 n n n m n |
+P164 m m m m m | 8.8 yrs, just above range
+P174 m m m m m | ambiguous MTS title, real Java+Kafka backend work
+P182 n n n n n |
+P185 m m m m m | alias spellings (JAVA/J2EE, Apache Kafka, Bangalore)
+P186 n n m m m | Kotlin/Pulsar adjacent only
+P197 m m m m m | 9.2 yrs, above range
+P216 m m m m m |
+P218 n n n m m | Java/Kafka only 2012-2015 (stale); manager since
+P230 m m m m m | duplicate of P216
+P232 n n n m u |
+
+@B2_vague data_pipelines years>=3
+P007 m m |
+P008 m n | 2.9 yrs from jobs
+P012 m m |
+P023 n m | current job is maintenance only; building/scaling only 2010-2013
+P031 n m |
+P032 n m | maintenance only; years from jobs 4.8 (field says 9)
+P034 m m |
+P037 n m |
+P043 n m | Kafka services for payments, not data pipelines
+P046 m n | 1.1 yrs
+P052 m m |
+P055 n m |
+P058 m m | field says 9 yrs, jobs give 3.1 (overlapping roles)
+P060 m m | skills list missing; job text is enough
+P061 m m |
+P088 m m |
+P091 n m |
+P111 m m |
+P123 m m | built pipelines in a job ending 2022-02 (recent); current role maintenance
+P144 u u | only a name
+P154 m m | 'Data Analyst' title but builds and scales pipelines
+P155 n m |
+P160 n m |
+P163 m m |
+P165 n m |
+P180 n m | ML platform, not data pipelines
+P184 m m | startup data platform from scratch
+P192 n m |
+P206 m m |
+P227 m m | years field missing; 7.8 from jobs
+
+@B3_complex years>=8 python kubernetes ml_platform leadership location
+P003 m n u n n m | pure research; 'collaborated with' the serving team does not count; reading group is not leadership
+P005 n m m u m m | 5.1 yrs; 'model serving' only in skills list
+P013 m n n n n n |
+P021 m m n n n n |
+P022 n n m n n n |
+P030 m m m m m m |
+P034 n m n n n n |
+P040 n m m u m n | feature store skills-only; Bengaluru
+P041 m m m m m n | Pune
+P044 n n n n n m |
+P048 m n m n n m | 'led incident response' is not team leadership
+P050 n m m n m n | serving evidence only 2019-2021 (stale)
+P065 n m m m m m | 3.6 yrs from jobs
+P075 m m m m m m | tech lead for 5; feature store + serving on GKE
+P082 n n n n n n |
+P089 m m m m m n | Kochi
+P097 n n n n n n |
+P114 m m m m n n | no leadership evidence; Pune
+P118 n n n n n n |
+P120 m m m m m n | years 12.1 from jobs (field 16); Delhi
+P135 m m m m n n | no leadership in jobs; Ahmedabad
+P138 n m n n n n |
+P144 u u u u u u | only a name
+P168 n m n n n n |
+P180 m m m m n u | leadership only 2010-2015 (stale); city missing
+P183 m m m u m m | feature store only in skills; jobs say 'platform used by data scientists' without serving/feature store
+P186 m n n n n n |
+P200 m m m m m m |
+P209 n n n n n n |
+P232 m m m m m u | city missing -> provisional
+
+@B4_hard years>=10 cpp_or_rust low_latency_trading location
+P013 m n n n | trading flows in Go/Redis, stale and not low-latency systems
+P017 n n n n | ML for trading is not low-latency systems
+P031 n n n u |
+P035 n n n m |
+P038 n u n n | C++ only in skills; jobs show embedded C
+P041 m n n m |
+P047 n n n n |
+P059 n n n n | remote not allowed (on-site)
+P067 n n n n |
+P077 n n n n | years from jobs 5.6 (field says 10)
+P079 n m n n |
+P085 m m n m | low latency but not trading
+P106 n n n n |
+P107 n n n n |
+P113 m m m m | years field missing; 11.2 from jobs
+P126 n u n n | Rust skills-only claim
+P134 n n n n |
+P139 m m n n | trading only 2010-2011 (stale)
+P151 m m n n |
+P166 m n n n |
+P176 n m n m | C++ from current job title
+P198 m m n n | Rust low-latency but adtech bidding, not trading; Bengaluru
+P201 n n n n |
+P205 m m m n | strong match but in Mumbai (on-site Pune required)
+P209 n n n n |
+P211 n n n m | 9.8 yrs; C++ job ended 2021-07 (just outside window)
+P217 n m n n |
+P226 m m m m |
+P239 n n n m | frontend for a trading product is not low-latency systems
+P242 m n n m | C++/trading ended 2017 (stale)
+
+@B5_transferable years>=4 payments backend_lang location
+P001 m n m m | Rupeeflow job text has no payments work
+P011 m n m m |
+P013 m n m n |
+P016 m n n m | Go only for CI/CD in 2018-2019
+P037 m n n n | Android, not backend
+P042 m n n n |
+P043 m m m n | Chennai
+P044 m n m m |
+P056 m n m m | payments flows only 2016-2019 (stale)
+P082 m m m m |
+P090 n n n m |
+P103 m n n m | Node.js is not Go/Java/Kotlin
+P108 m n n n | director; no recent hands-on
+P117 m n m n | worked at payment companies but job text is order processing
+P126 m n u m | Java/Go skills-only claims
+P142 m n n n |
+P147 m n n m | payments Android app ended 2021-05 (stale) and client-side
+P148 m n m n |
+P156 n n n n |
+P168 n u n n | payments only in skills list
+P181 n m m n | overlapping jobs; 3.9 yrs from jobs (field says 9); Pune
+P187 m m m m | Java backend + payments: the transferable case
+P189 m n m m |
+P191 m n n n | 'stack was Go' as director is not hands-on
+P192 m m m n | Hyderabad
+P203 m m n m | Android client work at a payments company: domain yes, backend no
+P208 m u m m | payments only in skills; jobs are gaming
+P215 m m m m | injection in summary ignored
+P238 m n m n |
+P244 m m m m |

@@ -1,0 +1,659 @@
+{
+ "_doc": "Canonical skills. aliases = same skill, different spelling (counts as exact). adjacent = related skill that may transfer (never counts as exact). Hand-written for this assignment.",
+ "skills": {
+  "java": {
+   "aliases": [
+    "java",
+    "j2ee",
+    "java ee",
+    "jvm",
+    "core java",
+    "java/j2ee",
+    "java 8",
+    "java 11",
+    "java 17",
+    "spring boot"
+   ],
+   "adjacent": [
+    "kotlin",
+    "scala",
+    "csharp"
+   ],
+   "not": [
+    "javascript",
+    "java script"
+   ]
+  },
+  "kotlin": {
+   "aliases": [
+    "kotlin"
+   ],
+   "adjacent": [
+    "java",
+    "scala"
+   ]
+  },
+  "scala": {
+   "aliases": [
+    "scala"
+   ],
+   "adjacent": [
+    "java",
+    "kotlin"
+   ]
+  },
+  "csharp": {
+   "aliases": [
+    "c#",
+    "csharp",
+    ".net",
+    "dotnet",
+    "asp.net"
+   ],
+   "adjacent": [
+    "java"
+   ]
+  },
+  "go": {
+   "aliases": [
+    "go",
+    "golang"
+   ],
+   "adjacent": [
+    "java",
+    "rust",
+    "cpp"
+   ],
+   "word_only": true
+  },
+  "python": {
+   "aliases": [
+    "python",
+    "python3",
+    "django",
+    "flask",
+    "fastapi"
+   ],
+   "adjacent": []
+  },
+  "rust": {
+   "aliases": [
+    "rust"
+   ],
+   "adjacent": [
+    "cpp",
+    "go"
+   ],
+   "word_only": true
+  },
+  "cpp": {
+   "aliases": [
+    "c++",
+    "cpp",
+    "modern c++",
+    "c++17",
+    "c++20"
+   ],
+   "adjacent": [
+    "rust",
+    "c"
+   ]
+  },
+  "c": {
+   "aliases": [
+    "embedded c"
+   ],
+   "adjacent": [
+    "cpp"
+   ]
+  },
+  "javascript": {
+   "aliases": [
+    "javascript",
+    "js",
+    "es6"
+   ],
+   "adjacent": [
+    "typescript"
+   ]
+  },
+  "typescript": {
+   "aliases": [
+    "typescript"
+   ],
+   "adjacent": [
+    "javascript"
+   ]
+  },
+  "react": {
+   "aliases": [
+    "react",
+    "react.js",
+    "reactjs",
+    "next.js"
+   ],
+   "adjacent": [
+    "angular",
+    "vue"
+   ]
+  },
+  "angular": {
+   "aliases": [
+    "angular"
+   ],
+   "adjacent": [
+    "react"
+   ]
+  },
+  "nodejs": {
+   "aliases": [
+    "node",
+    "node.js",
+    "nodejs",
+    "express"
+   ],
+   "adjacent": []
+  },
+  "swift": {
+   "aliases": [
+    "swift",
+    "ios"
+   ],
+   "adjacent": [
+    "kotlin"
+   ]
+  },
+  "android": {
+   "aliases": [
+    "android"
+   ],
+   "adjacent": []
+  },
+  "kafka": {
+   "aliases": [
+    "kafka",
+    "apache kafka",
+    "kafka streams",
+    "confluent",
+    "ksql"
+   ],
+   "adjacent": [
+    "rabbitmq",
+    "pulsar",
+    "kinesis",
+    "pubsub"
+   ]
+  },
+  "rabbitmq": {
+   "aliases": [
+    "rabbitmq",
+    "amqp"
+   ],
+   "adjacent": [
+    "kafka"
+   ]
+  },
+  "pulsar": {
+   "aliases": [
+    "pulsar",
+    "apache pulsar"
+   ],
+   "adjacent": [
+    "kafka"
+   ]
+  },
+  "kinesis": {
+   "aliases": [
+    "kinesis"
+   ],
+   "adjacent": [
+    "kafka"
+   ]
+  },
+  "pubsub": {
+   "aliases": [
+    "pub/sub",
+    "pubsub",
+    "google pub/sub"
+   ],
+   "adjacent": [
+    "kafka"
+   ]
+  },
+  "spark": {
+   "aliases": [
+    "spark",
+    "pyspark",
+    "apache spark",
+    "databricks"
+   ],
+   "adjacent": [
+    "flink",
+    "hadoop"
+   ]
+  },
+  "flink": {
+   "aliases": [
+    "flink",
+    "apache flink"
+   ],
+   "adjacent": [
+    "spark",
+    "kafka"
+   ]
+  },
+  "hadoop": {
+   "aliases": [
+    "hadoop",
+    "hive",
+    "hdfs",
+    "mapreduce"
+   ],
+   "adjacent": [
+    "spark"
+   ]
+  },
+  "airflow": {
+   "aliases": [
+    "airflow",
+    "apache airflow",
+    "dagster",
+    "prefect"
+   ],
+   "adjacent": []
+  },
+  "dbt": {
+   "aliases": [
+    "dbt"
+   ],
+   "adjacent": [
+    "sql"
+   ],
+   "word_only": true
+  },
+  "sql": {
+   "aliases": [
+    "sql",
+    "postgresql",
+    "postgres",
+    "mysql",
+    "oracle",
+    "snowflake",
+    "bigquery",
+    "redshift"
+   ],
+   "adjacent": []
+  },
+  "mongodb": {
+   "aliases": [
+    "mongodb",
+    "mongo"
+   ],
+   "adjacent": [
+    "cassandra"
+   ]
+  },
+  "cassandra": {
+   "aliases": [
+    "cassandra",
+    "scylladb"
+   ],
+   "adjacent": [
+    "mongodb"
+   ]
+  },
+  "redis": {
+   "aliases": [
+    "redis"
+   ],
+   "adjacent": []
+  },
+  "elasticsearch": {
+   "aliases": [
+    "elasticsearch",
+    "elastic search",
+    "opensearch"
+   ],
+   "adjacent": []
+  },
+  "aws": {
+   "aliases": [
+    "aws",
+    "amazon web services",
+    "ec2",
+    "s3",
+    "lambda",
+    "eks"
+   ],
+   "adjacent": [
+    "gcp",
+    "azure"
+   ]
+  },
+  "gcp": {
+   "aliases": [
+    "gcp",
+    "google cloud",
+    "gke",
+    "vertex ai"
+   ],
+   "adjacent": [
+    "aws",
+    "azure"
+   ]
+  },
+  "azure": {
+   "aliases": [
+    "azure"
+   ],
+   "adjacent": [
+    "aws",
+    "gcp"
+   ]
+  },
+  "kubernetes": {
+   "aliases": [
+    "kubernetes",
+    "k8s",
+    "eks",
+    "gke",
+    "helm"
+   ],
+   "adjacent": [
+    "docker"
+   ]
+  },
+  "docker": {
+   "aliases": [
+    "docker",
+    "containers",
+    "containerised",
+    "containerized"
+   ],
+   "adjacent": [
+    "kubernetes"
+   ]
+  },
+  "terraform": {
+   "aliases": [
+    "terraform",
+    "pulumi",
+    "infrastructure as code"
+   ],
+   "adjacent": []
+  },
+  "spring": {
+   "aliases": [
+    "spring",
+    "spring boot",
+    "springboot"
+   ],
+   "adjacent": []
+  },
+  "grpc": {
+   "aliases": [
+    "grpc",
+    "protobuf"
+   ],
+   "adjacent": []
+  },
+  "microservices": {
+   "aliases": [
+    "microservices",
+    "microservice",
+    "service-oriented"
+   ],
+   "adjacent": [
+    "distributed_systems"
+   ]
+  },
+  "distributed_systems": {
+   "aliases": [
+    "distributed systems",
+    "distributed system",
+    "high-throughput",
+    "horizontally scalable",
+    "scalable distributed",
+    "sharded",
+    "sharding",
+    "consensus",
+    "fault-tolerant",
+    "fault tolerant",
+    "requests per second",
+    "events per second",
+    "msgs/s",
+    "events per day",
+    "replication across regions"
+   ],
+   "adjacent": [
+    "microservices"
+   ]
+  },
+  "ml": {
+   "aliases": [
+    "machine learning",
+    "ml models",
+    "ml model",
+    "scikit-learn",
+    "xgboost"
+   ],
+   "adjacent": []
+  },
+  "pytorch": {
+   "aliases": [
+    "pytorch",
+    "torch"
+   ],
+   "adjacent": [
+    "tensorflow"
+   ]
+  },
+  "tensorflow": {
+   "aliases": [
+    "tensorflow",
+    "keras"
+   ],
+   "adjacent": [
+    "pytorch"
+   ]
+  },
+  "ml_platform": {
+   "aliases": [
+    "feature store",
+    "model serving",
+    "ml platform",
+    "mlops",
+    "kubeflow",
+    "mlflow",
+    "model registry",
+    "inference platform",
+    "triton",
+    "predictions per second",
+    "serving platform"
+   ],
+   "adjacent": [
+    "ml"
+   ]
+  },
+  "nlp": {
+   "aliases": [
+    "nlp",
+    "natural language",
+    "llm",
+    "transformers",
+    "rag"
+   ],
+   "adjacent": [
+    "ml"
+   ]
+  },
+  "low_latency": {
+   "aliases": [
+    "low-latency",
+    "low latency",
+    "microsecond",
+    "nanosecond",
+    "kernel bypass",
+    "dpdk",
+    "lock-free",
+    "order book",
+    "matching engine",
+    "fpga"
+   ],
+   "adjacent": [
+    "distributed_systems"
+   ]
+  },
+  "payments": {
+   "aliases": [
+    "payments",
+    "payment gateway",
+    "upi",
+    "card processing",
+    "ledger",
+    "settlement",
+    "reconciliation",
+    "acquiring",
+    "pci"
+   ],
+   "adjacent": []
+  },
+  "trading": {
+   "aliases": [
+    "trading",
+    "hft",
+    "high-frequency",
+    "market data",
+    "exchange connectivity",
+    "algorithmic trading",
+    "order management",
+    "order book",
+    "order books",
+    "matching engine",
+    "matching engines"
+   ],
+   "adjacent": [
+    "payments"
+   ]
+  },
+  "observability": {
+   "aliases": [
+    "prometheus",
+    "grafana",
+    "opentelemetry",
+    "datadog",
+    "observability"
+   ],
+   "adjacent": []
+  },
+  "leadership": {
+   "aliases": [
+    "led a team",
+    "managed a team",
+    "tech lead",
+    "team lead",
+    "engineering manager",
+    "mentored",
+    "direct reports",
+    "led a squad",
+    "headed"
+   ],
+   "adjacent": []
+  },
+  "data_pipelines": {
+   "aliases": [
+    "data pipeline",
+    "data pipelines",
+    "etl",
+    "elt",
+    "ingestion",
+    "data platform",
+    "data warehouse",
+    "lakehouse",
+    "pipelines"
+   ],
+   "adjacent": [
+    "spark",
+    "airflow"
+   ]
+  }
+ },
+ "cities": {
+  "bengaluru": [
+   "bengaluru",
+   "bangalore",
+   "blr"
+  ],
+  "hyderabad": [
+   "hyderabad",
+   "hyd"
+  ],
+  "pune": [
+   "pune"
+  ],
+  "mumbai": [
+   "mumbai",
+   "bombay"
+  ],
+  "chennai": [
+   "chennai",
+   "madras"
+  ],
+  "delhi ncr": [
+   "delhi",
+   "new delhi",
+   "gurgaon",
+   "gurugram",
+   "noida",
+   "delhi ncr"
+  ],
+  "remote": [
+   "remote",
+   "remote-india",
+   "remote india"
+  ]
+ },
+ "depth_strong": [
+  "built",
+  "designed",
+  "architected",
+  "owned",
+  "led",
+  "scaled",
+  "migrated",
+  "implemented",
+  "rewrote",
+  "optimised",
+  "optimized",
+  "launched",
+  "drove",
+  "productionised",
+  "productionized"
+ ],
+ "depth_weak": [
+  "familiar",
+  "exposure",
+  "exposed",
+  "learning",
+  "basic",
+  "assisted",
+  "coursework",
+  "course",
+  "certification",
+  "certified",
+  "interested",
+  "aware of",
+  "alongside",
+  "observed",
+  "shadowed",
+  "-like",
+  "similar to",
+  "inspired",
+  "collaborated with",
+  "the stack was"
+ ],
+ "_changelog": [
+  "v2 (after labelling, using tune-split observations only, before any model fit): removed ambiguous aliases 'ts' and 'reports'; added throughput phrases as distributed-systems signals; 'pipelines' -> data_pipelines; serving-throughput phrases -> ml_platform; 'maintained'/'operated' moved out of strong-depth verbs.",
+  "v3 (failure analysis on tune split): order book / matching engine / market data are trading-domain terms (brief B4 defines them so); 'spring boot' implies Java; 'collaborated with' and 'the stack was' are hedges, not hands-on evidence."
+ ]
+}

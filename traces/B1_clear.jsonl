@@ -1,0 +1,39 @@
+{"t": 1796559622.314, "type": "human", "action": "start", "brief": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems."}
+{"type": "llm_call", "purpose": "parse_brief", "model": "mock", "tokens_in": 479, "tokens_out": 253, "cost_usd": 0.000224, "ms": 0.0, "ok": true, "note": ""}
+{"t": 1796559622.322, "type": "parsed", "must_haves": ["years", "location", "skill:java", "skill:kafka", "skill:distributed_systems"], "preferences": ["company:product"], "questions": ["q_years_cap", "q_relocation"], "parser": "rules"}
+{"t": 1796559622.326, "type": "human", "action": "clarify", "answers": {"q_years_cap": "No, it's soft - strong people with more experience are fine.", "q_relocation": "No, Bengaluru only."}}
+{"t": 1796559622.328, "step": 0, "type": "llm_call", "purpose": "next_action", "model": "mock", "tokens_in": 638, "tokens_out": 37, "cost_usd": 0.000118, "ms": 0.0, "ok": true, "note": ""}
+{"t": 1796559622.328, "step": 1, "type": "decision", "action": "search", "args": {"mode": "literal", "order": "none", "relax_filters": false}, "reason": "first pass: search exactly what the brief says", "decided_by": "policy (mock LLM)", "diagnosis": ["not_started"]}
+{"t": 1796559622.665, "step": 1, "type": "tool_call", "tool": "search_profiles", "args": "{\"skill_groups\": [[\"java\"], [\"kafka\"], [\"distributed_systems\"]], \"mode\": \"literal\", \"order\": null, \"cities\": [\"bengaluru\"], \"min_years\": 5.0, \"limit\": 15, \"exclude\": []}", "output": {"total_matches": 38, "filtered_out": 189, "mode": "literal", "returned": 15}, "ms": 337.5, "attempt": 1}
+{"t": 1796559622.665, "step": 2, "type": "decision", "action": "assess", "args": {"n": 12}, "reason": "15 found candidates are waiting to be judged", "decided_by": "harness (forced move)", "diagnosis": []}
+{"t": 1796559622.669, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P126\"}", "output": {"id": "P126", "flags": ["missing summary"]}, "ms": 3.7, "attempt": 1}
+{"t": 1796559622.673, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P186\"}", "output": {"id": "P186", "flags": ["missing summary"]}, "ms": 2.4, "attempt": 1}
+{"t": 1796559622.676, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P216\"}", "output": {"id": "P216", "flags": []}, "ms": 2.3, "attempt": 1}
+{"t": 1796559622.679, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P103\"}", "output": {"id": "P103", "flags": []}, "ms": 2.0, "attempt": 1}
+{"t": 1796559622.681, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P139\"}", "output": {"id": "P139", "flags": ["missing years_experience"]}, "ms": 1.8, "attempt": 1}
+{"t": 1796559622.683, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P071\"}", "output": {"id": "P071", "flags": ["missing name", "missing city", "missing years_experience", "missing summary"]}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.685, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P054\"}", "output": {"id": "P054", "flags": ["jobs[0] contradictory or missing dates (2023-05 -> 2021-02)", "missing summary"]}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.688, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P001\"}", "output": {"id": "P001", "flags": ["years_experience=18.0 disagrees with job history (12.2)"]}, "ms": 1.8, "attempt": 1}
+{"t": 1796559622.69, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P185\"}", "output": {"id": "P185", "flags": ["missing summary"]}, "ms": 1.8, "attempt": 1}
+{"t": 1796559622.692, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P155\"}", "output": {"id": "P155", "flags": ["missing city"]}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.695, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P100\"}", "output": {"id": "P100", "flags": ["prompt-injection text removed"]}, "ms": 1.9, "attempt": 1}
+{"t": 1796559622.695, "step": 2, "type": "injection_quarantined", "profile": "P100", "sentences": 3, "effect": "removed from evidence and LLM context; no rank effect"}
+{"t": 1796559622.697, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P174\"}", "output": {"id": "P174", "flags": ["missing summary"]}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.698, "step": 3, "type": "decision", "action": "assess", "args": {"n": 3}, "reason": "3 found candidates are waiting to be judged", "decided_by": "harness (forced move)", "diagnosis": ["productive", "bottleneck", "unknown_hotspot", "borderline_candidates"]}
+{"t": 1796559622.7, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P218\"}", "output": {"id": "P218", "flags": ["missing summary"]}, "ms": 2.0, "attempt": 1}
+{"t": 1796559622.703, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P164\"}", "output": {"id": "P164", "flags": []}, "ms": 1.8, "attempt": 1}
+{"t": 1796559622.705, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P197\"}", "output": {"id": "P197", "flags": []}, "ms": 1.8, "attempt": 1}
+{"t": 1796559622.706, "step": 4, "type": "decision", "action": "finish", "args": {}, "reason": "6 qualified people with confident evidence; more searching would only cost more", "decided_by": "harness (forced move)", "diagnosis": ["productive", "bottleneck", "unknown_hotspot", "borderline_candidates", "enough"]}
+{"t": 1796559622.709, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P216\"}", "output": {"id": "P216", "flags": []}, "ms": 1.9, "attempt": 1}
+{"t": 1796559622.71, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P185\"}", "output": {"id": "P185", "flags": ["missing summary"]}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.712, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P174\"}", "output": {"id": "P174", "flags": ["missing summary"]}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.714, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P001\"}", "output": {"id": "P001", "flags": ["years_experience=18.0 disagrees with job history (12.2)"]}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.715, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P164\"}", "output": {"id": "P164", "flags": []}, "ms": 1.7, "attempt": 1}
+{"t": 1796559622.716, "step": 4, "type": "audit", "checked": 5, "problems": ["none"]}
+{"t": 1796559622.716, "step": 4, "type": "stop", "reason": "6 qualified people with confident evidence; more searching would only cost more"}
+{"t": 1796559622.73, "type": "human", "action": "refine", "feedback": [{"type": "reject_candidate", "candidate_id": "P164", "reason": "too junior for this team"}, {"type": "prefer", "term": "fintech"}]}
+{"t": 1796559622.73, "type": "feedback_applied", "effect": "prefer >= 10.3 yrs (ranking only, not a must-have)"}
+{"t": 1796559622.73, "type": "feedback_applied", "effect": "new preference pref:payments|trading"}
+{"t": 1796559622.762, "type": "rerank", "before": ["P216", "P185", "P174", "P001", "P164"], "after": ["P216", "P185", "P174", "P001", "P197"], "removed": ["P164"], "added": ["P197"], "note": "session-level preference update; the scorer's weights are unchanged"}
+{"t": 1796559622.769, "type": "human", "action": "approve", "target": "shortlist", "note": ""}
+{"t": 1796559622.775, "type": "tool_call", "tool": "save_shortlist", "output": {"saved": true, "session_id": "s_b1afa8d8d296", "at": 1796559622.773192}}
