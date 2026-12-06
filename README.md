@@ -17,7 +17,10 @@ The hosted and local copies are built from the live Groq `openai/gpt-oss-120b` r
 
 ## Demo video
 
-<video src="docs/demo.mp4" controls width="720"></video>
+
+https://github.com/user-attachments/assets/b0ede777-2da6-4478-899e-526e07614cf4
+
+
 
 **[Watch the demo (`docs/demo.mp4`)](docs/demo.mp4)**: a 76-second captioned walkthrough of the console (recorded runs, shortlist evidence, trace, evaluation, and a new run with clarifying questions). It was recorded from the offline MockLLM build; the live-model results are below.
 
