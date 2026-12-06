@@ -43,7 +43,6 @@ The plan is ordered by **scoring weight × risk**. The "keep it small" advice is
 ```
 hiresense/
 ├── README.md                 # 10-minute setup, one-command test, AI-tool disclosure
-├── ASSIGNMENT.md             # plain-language brief and master checklist
 ├── PLAN.md                   # this file
 ├── NOTES.md                  # decision log
 ├── docs/ENGINEERING_NOTE.md  # final write-up (architecture, eval, scale design)
@@ -113,7 +112,7 @@ CREATED → PARSED → AWAITING_CLARIFICATION ─(clarify)→ SEARCHING ⇄ (age
 **Cut line if time runs short** (cut in this order): optional embedding reranker → polish on scenario comparison → extra tests beyond 20. Never cut: the approval gate, the evidence quotes, held-out evaluation, or the failure story.
 
 ## 5. Definition of done
-- Every box in `ASSIGNMENT.md › Master checklist` is ticked.
+- Every box in the assignment's master checklist is ticked.
 - `git clone && pip install -r requirements.txt && pytest` passes in under 10 minutes **with no API key** (MockLLM).
 - `LLM_BASE_URL=… LLM_MODEL=… LLM_API_KEY=… python scripts/run_all_briefs.py` runs on a real model, and on their unseen `profiles.json` / `briefs.json` via `--profiles/--briefs` flags.
 - Every major choice has an entry in `NOTES.md`.

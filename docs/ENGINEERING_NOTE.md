@@ -2,7 +2,7 @@
 
 **What it is.** A small Python service that works like a technical recruiter. It reads a hiring brief, asks useful questions, searches a profile pool through MCP tools, judges every must-have against quoted work evidence, and proposes up to five qualified people. Nothing is saved until a human approves it.
 
-**Run it.** `pip install -r requirements.txt && make test` runs 45 tests in about 4 s with no credentials. `make demo` runs all five briefs through HTTP and MCP. `make eval` writes the baseline-vs-improved report. Unseen data: `python scripts/run_all_briefs.py --profiles their_profiles.json --briefs their_briefs.json`.
+**Run it.** `pip install -r requirements.txt && make test` (Python 3.10+) runs 50 tests in about 12 s with no credentials. `make demo` runs all five briefs through HTTP and MCP. `make eval` writes the baseline-vs-improved report. Unseen data: `python scripts/run_all_briefs.py --profiles their_profiles.json --briefs their_briefs.json`.
 
 ---
 
@@ -132,24 +132,26 @@ The loop is **observe → diagnose → decide → validate → act → trace**. 
 
 ## 6. Evaluation (`reports/eval.md`)
 
-**Conditions.** 5 runs per brief per system; same data, labels and parse. In-process tools; CPython 3.13, 2 vCPU, no network. **LLM = MockLLM** (deterministic). Real prompts are built and metered (tokens from prompt length), so call, token and cost numbers reflect real prompt sizes. Latency here is compute only; live-model latency must be re-measured with a key (`make eval` with `LLM_*` set).
+**Conditions.** Live model: **Groq `openai/gpt-oss-120b`**, temperature 0, free tier, run on 2026-12-06. 3 runs per brief per system; same data, labels and parse. In-process tools; CPython 3.12.16 on x86_64 macOS. A frozen copy of this run (outputs, traces, report, console) is in `runs/live_groq_gpt-oss-120b_2026-12-06/`.
 
 | Metric | Baseline (fixed chain, LLM reads every profile) | Improved (adaptive + scorer) |
 |---|---|---|
 | Shortlist precision (judged) | 0.80 | **0.95** |
-| nDCG@5 (judged) | 0.89 | **0.96** |
-| Evidence accuracy, held-out labels | 0.907 | **0.992** |
-| Quoted evidence verbatim in profile | n/a | **1.00** |
+| nDCG@5 (judged) | 0.83 | **0.96** |
+| Evidence accuracy, held-out labels | 0.893 | **0.992** |
+| Evidence accuracy, all judged verdicts | 0.871 | **0.993** |
+| Quoted evidence verbatim in profile | 0.65 | **1.00** |
 | Constraint violations in shortlists | 2 | **0** |
 | Recall of labelled-qualified people | **0.97** | 0.91 |
-| LLM calls / tokens (5 briefs) | 116 / 52.3k | **32 / 22.3k** |
-| Est. cost (list price) | $0.0110 | **$0.0044 (−61%)** |
-| Median / P95 wall ms per brief (compute only) | 26 / 35 | 28 / 40 |
+| LLM calls / tokens (5 briefs) | 116 / 68.5k | **32 / 19.8k** |
+| Est. cost (list price) | $0.0208 | **$0.0036 (−83%)** |
+| Median / P95 wall per brief | 374 s / 697 s | **147 s / 244 s** |
 
-- **The 50% cost stretch goal is met (−61%) while quality rises.** A richer observation first pushed cost back to −37%. Taking forced moves in the harness (no model call) and compacting the observation brought it back, and model calls fell 72%.
-- **Latency.** Compute-only latency is tens of milliseconds and varies between runs. Improved P95 is higher because on B5 it assesses 45 candidates while it pages for Go people. With a live model, latency is dominated by LLM round-trips, and the improved system makes 62% fewer of them.
+- **The 50% cost stretch goal is met with a real model: −83% cost, −73% calls, −71% tokens, while quality rises.** Offline (MockLLM, which meters real prompt sizes) the same comparison gave −61%; the live gap is wider because real token counts moved apart: the baseline used 68.5k (52.3k metered offline) and the improved system 19.8k (22.3k metered).
+- **A real model did not rescue the fixed chain.** Offline, the baseline's "LLM" judgement was a keyword judge, and I expected a real model to raise its quality. It did not: live baseline evidence accuracy is 0.893 on held-out labels, 35% of its quotes are not verbatim in the profile, and it still shortlists 2 people who fail a must-have (B4 P242, B5 P056). The improved system's gains come from the evidence scorer and the audit, not from the model.
 - **Recall drops on B2** (0.53 vs 0.87), deliberately: the improved agent stops once it has 5 strongly qualified people instead of reading everyone. For a recruiter that is the right trade, but it is a trade.
-- **Under MockLLM, the baseline's "LLM" judgement is a keyword judge**, so its quality numbers are a floor. With a real model the baseline's quality will rise, and its cost stays 2.4× higher. Rerun `make eval` with a key to get both.
+- **Latency is dominated by free-tier rate limits.** LLM time is over 99% of wall time, and many calls waited about 11 s on 429 back-off instead of 1–3 s. The numbers compare the two systems on the same tier, not the model's speed; the improved system's advantage comes from making 73% fewer calls.
+- **Live behaviour the mock could not show.** gpt-oss-120b sometimes proposed an invalid next action (verifying an unassessed candidate, a disallowed proposal); the validator rejected it and a repair retry fixed it. On B4 (hard), 5 of 17 next-action decisions failed twice and that step fell back to the deterministic policy; the run finished, each fallback is in the trace and the audit passed. Shortlists also vary slightly between live runs at temperature 0 (B1's fifth pick was P197 in the demo run and P164 in the last eval run).
 
 **Labels.** About 30 profiles per brief (150 pairs, 630 verdicts) under `labels/RUBRIC.md`, written **before any scorer code existed**. Sampling: top keyword matches + relevant traps + random fill. A third (10 per brief) is held out, chosen by seeded shuffle before labelling. **The verdicts were AI-drafted against the rubric, then human-reviewed:** a stratified sample of 30 pairs (6 per brief, covering qualified, provisional and excluded cases and both splits; `labels/REVIEW.md`, `labels/review.csv`) was checked by hand against the full profiles, and **30/30 were confirmed with no corrections.** The remaining 120 pairs are AI-drafted and unreviewed.
 

@@ -2,7 +2,7 @@
 
 This service works like a technical recruiter. It reads a hiring brief, asks clarifying questions, searches profiles through **MCP tools** and changes search strategy when results are thin. It checks every must-have against **quoted work evidence** and recommends up to five qualified people. Nothing is saved until a human approves it.
 
-Start with **`docs/ENGINEERING_NOTE.md`**. Decision log: `NOTES.md`. Plain-language brief and checklist: `ASSIGNMENT.md`.
+Start with **`docs/ENGINEERING_NOTE.md`**. Decision log: `NOTES.md`.
 
 ## Quick look
 
