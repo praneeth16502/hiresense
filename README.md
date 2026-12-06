@@ -41,7 +41,7 @@ The improved system trades about 6 points of recall for much higher precision an
 ## Setup (about 5 minutes, no credentials)
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Python 3.10+
+python3.12 -m venv .venv && source .venv/bin/activate  # any Python 3.10+ (macOS's python3 is 3.9: use python3.12, or `uv venv --python 3.12`)
 pip install -r requirements.txt                         # mcp, scikit-learn, numpy, pytest
 make test                                               # 50 tests, about 4 s  (or: python -m pytest -q tests)
 ```
