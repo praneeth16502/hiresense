@@ -1,0 +1,464 @@
+{
+ "brief": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems.",
+ "must_haves": [
+  "5+ years",
+  "location: bengaluru",
+  "java",
+  "kafka",
+  "distributed_systems"
+ ],
+ "shortlist": [
+  {
+   "id": "P216",
+   "name": "Ritika Bansal",
+   "title": "Senior Backend Engineer",
+   "city": "bengaluru",
+   "years": 7.0,
+   "score": 1.1473,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions.\" (jobs[0].description). Preferences met: company:product, pref:payments|trading.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "5+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "7"
+      }
+     ],
+     "reason": "7.0 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "java",
+     "verdict": "met",
+     "confidence": 0.953,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Built Java Spring Boot payment services and Kafka consumers for settlement."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kafka",
+     "verdict": "met",
+     "confidence": 0.952,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Built Java Spring Boot payment services and Kafka consumers for settlement."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "distributed_systems",
+     "verdict": "met",
+     "confidence": 0.937,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed and owned the Java order pipeline on Kafka processing 40k events per second; sharded the inventory service across 3 regions."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "company:product",
+    "pref:payments|trading"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P185",
+   "name": "Mohit Arora",
+   "title": "SDE III",
+   "city": "bengaluru",
+   "years": 7.9,
+   "score": 1.0397,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s.\" (jobs[0].description). Preferences met: company:product.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "5+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "6"
+      }
+     ],
+     "reason": "7.9 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bangalore"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "java",
+     "verdict": "met",
+     "confidence": 0.939,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kafka",
+     "verdict": "met",
+     "confidence": 0.941,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "distributed_systems",
+     "verdict": "met",
+     "confidence": 0.939,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Architected horizontally scalable catalog services in Java 17 with Apache Kafka streams; led migration to k8s."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "company:product"
+   ],
+   "flags": [
+    "missing summary"
+   ]
+  },
+  {
+   "id": "P174",
+   "name": "Sahana Murthy",
+   "title": "Member of Technical Staff",
+   "city": "bengaluru",
+   "years": 6.2,
+   "score": 1.0387,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day.\" (jobs[0].description). Preferences met: company:product.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "5+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "6"
+      }
+     ],
+     "reason": "6.2 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "java",
+     "verdict": "met",
+     "confidence": 0.938,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kafka",
+     "verdict": "met",
+     "confidence": 0.938,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "distributed_systems",
+     "verdict": "met",
+     "confidence": 0.94,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Owned the Java ingestion tier; built Kafka-based replication across regions handling 2 billion events per day."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "company:product"
+   ],
+   "flags": [
+    "missing summary"
+   ]
+  },
+  {
+   "id": "P001",
+   "name": "Kavya Reddy",
+   "title": "Lead Engineer",
+   "city": "bengaluru",
+   "years": 12.2,
+   "score": 1.0347,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Migrated a monolith to Kafka microservices backed by Java.\" (jobs[0].description). Preferences met: company:product.",
+   "uncertainty": {
+    "level": "medium",
+    "why": [
+     "years_experience=18.0 disagrees with job history (12.2)"
+    ]
+   },
+   "must_haves": [
+    {
+     "requirement": "5+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "jobs[*].start/end",
+       "quote": "12.2 years from merged job dates",
+       "kind": "computed"
+      }
+     ],
+     "reason": "12.2 yrs (above the soft cap of 8); profile claims 18, job history used",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "java",
+     "verdict": "met",
+     "confidence": 0.927,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Migrated a monolith to Kafka microservices backed by Java."
+      },
+      {
+       "path": "jobs[2].description",
+       "quote": "Built Java and Kafka services handling 28k requests per second."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kafka",
+     "verdict": "met",
+     "confidence": 0.927,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Migrated a monolith to Kafka microservices backed by Java."
+      },
+      {
+       "path": "jobs[2].description",
+       "quote": "Built Java and Kafka services handling 28k requests per second."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "distributed_systems",
+     "verdict": "met",
+     "confidence": 0.86,
+     "evidence": [
+      {
+       "path": "jobs[2].description",
+       "quote": "Built Java and Kafka services handling 28k requests per second."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "company:product"
+   ],
+   "flags": [
+    "years_experience=18.0 disagrees with job history (12.2)"
+   ]
+  },
+  {
+   "id": "P197",
+   "name": "Sana Shetty",
+   "title": "Lead Engineer",
+   "city": "bengaluru",
+   "years": 9.2,
+   "score": 0.9187,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Migrated a monolith to Spring Boot microservices backed by Kafka.\" (jobs[0].description). Preferences met: company:product.",
+   "uncertainty": {
+    "level": "medium",
+    "why": [
+     "weakest must-have confidence 0.78"
+    ]
+   },
+   "must_haves": [
+    {
+     "requirement": "5+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "9"
+      }
+     ],
+     "reason": "9.2 yrs (above the soft cap of 8)",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "java",
+     "verdict": "met",
+     "confidence": 0.952,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Migrated a monolith to Spring Boot microservices backed by Kafka."
+      },
+      {
+       "path": "jobs[2].description",
+       "quote": "Owned the Spring Boot microservices for checkout and scaled them to 11 million users."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kafka",
+     "verdict": "met",
+     "confidence": 0.873,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Migrated a monolith to Spring Boot microservices backed by Kafka."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "distributed_systems",
+     "verdict": "met",
+     "confidence": 0.781,
+     "evidence": [
+      {
+       "path": "jobs[2].description",
+       "quote": "Built Redis and Java services handling 52k requests per second."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "company:product"
+   ],
+   "flags": []
+  }
+ ]
+}

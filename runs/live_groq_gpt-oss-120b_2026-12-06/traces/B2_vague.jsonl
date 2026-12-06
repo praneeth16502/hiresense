@@ -1,0 +1,43 @@
+{"t": 1796563005.4, "type": "human", "action": "start", "brief": "We need a strong data person who can help us scale our pipelines. Startup experience is a plus."}
+{"type": "llm_call", "purpose": "parse_brief", "model": "openai-compatible:openai/gpt-oss-120b", "tokens_in": 560, "tokens_out": 451, "cost_usd": 0.000355, "ms": 1640.0, "ok": true, "note": ""}
+{"t": 1796563007.045, "type": "parsed", "must_haves": ["skill:data_pipelines"], "preferences": ["company:startup"], "questions": ["q_seniority", "q_stack", "q_location"], "parser": "llm+ontology"}
+{"t": 1796563007.052, "type": "human", "action": "clarify", "answers": {"q_seniority": "At least 4 years; Spark or Airflow experience preferred.", "q_stack": "Spark, Airflow or Kafka are all fine.", "q_location": "Anywhere in India is fine."}}
+{"t": 1796563007.053, "type": "must_have_change_proposed", "change": "chg_1", "summary": "Minimum experience 4 years", "note": "requires human approval before it takes effect"}
+{"t": 1796563007.053, "type": "preference_added", "from": "q_seniority", "pref": "pref:spark"}
+{"t": 1796563007.053, "type": "preference_added", "from": "q_seniority", "pref": "pref:airflow"}
+{"t": 1796563007.054, "type": "preference_added", "from": "q_stack", "pref": "pref:kafka"}
+{"t": 1796563007.061, "type": "human", "action": "approve", "target": "chg_1", "note": ""}
+{"t": 1796563007.061, "type": "must_have_changed", "change": "chg_1", "summary": "Minimum experience 4 years", "mode": "incremental", "kept_candidates": 0, "rejudged": 0}
+{"t": 1796563007.614, "step": 0, "type": "llm_call", "purpose": "next_action", "model": "openai-compatible:openai/gpt-oss-120b", "tokens_in": 623, "tokens_out": 136, "cost_usd": 0.000175, "ms": 548.2, "ok": true, "note": ""}
+{"t": 1796563007.614, "step": 1, "type": "decision", "action": "search", "args": {"mode": "literal", "order": "target", "target": "data_pipelines", "relax_filters": false}, "reason": "not_started", "decided_by": "llm", "diagnosis": ["not_started"]}
+{"t": 1796563007.618, "step": 1, "type": "tool_call", "tool": "search_profiles", "args": "{\"skill_groups\": [[\"data_pipelines\"]], \"mode\": \"literal\", \"order\": [\"data_pipelines\"], \"cities\": null, \"min_years\": null, \"limit\": 15, \"exclude\": []}", "output": {"total_matches": 48, "filtered_out": 0, "mode": "literal", "returned": 15}, "ms": 4.6, "attempt": 1}
+{"t": 1796563007.618, "step": 2, "type": "decision", "action": "assess", "args": {"n": 12}, "reason": "15 found candidates are waiting to be judged", "decided_by": "harness (forced move)", "diagnosis": []}
+{"t": 1796563007.622, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P137\"}", "output": {"id": "P137", "flags": []}, "ms": 3.2, "attempt": 1}
+{"t": 1796563007.627, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P128\"}", "output": {"id": "P128", "flags": []}, "ms": 3.0, "attempt": 1}
+{"t": 1796563007.632, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P096\"}", "output": {"id": "P096", "flags": []}, "ms": 2.9, "attempt": 1}
+{"t": 1796563007.637, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P058\"}", "output": {"id": "P058", "flags": ["years_experience=9.0 disagrees with job history (3.1)"]}, "ms": 2.6, "attempt": 1}
+{"t": 1796563007.641, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P061\"}", "output": {"id": "P061", "flags": []}, "ms": 2.8, "attempt": 1}
+{"t": 1796563007.646, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P111\"}", "output": {"id": "P111", "flags": []}, "ms": 2.9, "attempt": 1}
+{"t": 1796563007.65, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P107\"}", "output": {"id": "P107", "flags": []}, "ms": 2.8, "attempt": 1}
+{"t": 1796563007.654, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P154\"}", "output": {"id": "P154", "flags": ["missing summary"]}, "ms": 2.6, "attempt": 1}
+{"t": 1796563007.658, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P225\"}", "output": {"id": "P225", "flags": ["missing summary"]}, "ms": 2.8, "attempt": 1}
+{"t": 1796563007.662, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P052\"}", "output": {"id": "P052", "flags": []}, "ms": 2.5, "attempt": 1}
+{"t": 1796563007.666, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P138\"}", "output": {"id": "P138", "flags": []}, "ms": 2.4, "attempt": 1}
+{"t": 1796563007.671, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P088\"}", "output": {"id": "P088", "flags": []}, "ms": 2.5, "attempt": 1}
+{"t": 1796563007.673, "step": 3, "type": "decision", "action": "assess", "args": {"n": 3}, "reason": "3 found candidates are waiting to be judged", "decided_by": "harness (forced move)", "diagnosis": ["productive", "enough"]}
+{"t": 1796563007.675, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P007\"}", "output": {"id": "P007", "flags": []}, "ms": 2.4, "attempt": 1}
+{"t": 1796563007.679, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P068\"}", "output": {"id": "P068", "flags": []}, "ms": 2.4, "attempt": 1}
+{"t": 1796563007.683, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P163\"}", "output": {"id": "P163", "flags": []}, "ms": 2.3, "attempt": 1}
+{"t": 1796563007.685, "step": 4, "type": "decision", "action": "finish", "args": {}, "reason": "15 qualified people with confident evidence; more searching would only cost more", "decided_by": "harness (forced move)", "diagnosis": ["productive", "enough"]}
+{"t": 1796563007.688, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P163\"}", "output": {"id": "P163", "flags": []}, "ms": 2.2, "attempt": 1}
+{"t": 1796563007.69, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P052\"}", "output": {"id": "P052", "flags": []}, "ms": 2.1, "attempt": 1}
+{"t": 1796563007.692, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P111\"}", "output": {"id": "P111", "flags": []}, "ms": 2.1, "attempt": 1}
+{"t": 1796563007.694, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P138\"}", "output": {"id": "P138", "flags": []}, "ms": 2.0, "attempt": 1}
+{"t": 1796563007.696, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P061\"}", "output": {"id": "P061", "flags": []}, "ms": 2.1, "attempt": 1}
+{"t": 1796563007.696, "step": 4, "type": "audit", "checked": 5, "problems": ["none"]}
+{"t": 1796563007.696, "step": 4, "type": "stop", "reason": "15 qualified people with confident evidence; more searching would only cost more"}
+{"t": 1796563007.709, "type": "human", "action": "refine", "feedback": [{"type": "prefer", "term": "Kafka"}]}
+{"t": 1796563007.71, "type": "feedback_applied", "effect": "new preference pref:kafka"}
+{"t": 1796563007.71, "type": "rerank", "before": ["P163", "P052", "P111", "P138", "P061"], "after": ["P163", "P052", "P111", "P138", "P061"], "removed": [], "added": [], "note": "session-level preference update; the scorer's weights are unchanged"}
+{"t": 1796563007.717, "type": "human", "action": "approve", "target": "shortlist", "note": ""}
+{"t": 1796563007.723, "type": "tool_call", "tool": "save_shortlist", "output": {"saved": true, "session_id": "s_1cb9a15f87e5", "at": 1796563007.7215118}}

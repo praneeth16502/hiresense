@@ -1,0 +1,192 @@
+{
+ "brief": "We need a strong data person who can help us scale our pipelines. Startup experience is a plus.",
+ "must_haves": [
+  "data_pipelines"
+ ],
+ "shortlist": [
+  {
+   "id": "P163",
+   "name": "Riya Hegde",
+   "title": "Analytics Engineer",
+   "city": "pune",
+   "years": 7.1,
+   "score": 1.097,
+   "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 56%.\" (jobs[0].description). Preferences met: pref:spark, pref:airflow, pref:kafka.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "data_pipelines",
+     "verdict": "met",
+     "confidence": 0.947,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Scaled ingestion pipelines on Python; reduced pipeline failures by 56%."
+      },
+      {
+       "path": "jobs[0].description",
+       "quote": "Maintained ETL jobs in SQL and Python for reporting teams."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "pref:spark",
+    "pref:airflow",
+    "pref:kafka"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P052",
+   "name": "Aman Bose",
+   "title": "Big Data Engineer",
+   "city": "chennai",
+   "years": 6.3,
+   "score": 1.031,
+   "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Python and SQL processing 22 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:spark.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "data_pipelines",
+     "verdict": "met",
+     "confidence": 0.931,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built batch and streaming data pipelines with Python and SQL processing 22 TB per day."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Built batch and streaming data pipelines with Python and Spark processing 5 TB per day."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "company:startup",
+    "pref:spark"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P111",
+   "name": "Daniel Rao",
+   "title": "Lead Data Engineer",
+   "city": "delhi ncr",
+   "years": 9.2,
+   "score": 1.012,
+   "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Kafka and SQL processing 29 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:kafka.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "data_pipelines",
+     "verdict": "met",
+     "confidence": 0.912,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built batch and streaming data pipelines with Kafka and SQL processing 29 TB per day."
+      },
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed the gaming data warehouse on Snowflake and orchestrated jobs with Kafka."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "company:startup",
+    "pref:kafka"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P138",
+   "name": "Fatima Ansari",
+   "title": "Big Data Engineer",
+   "city": "pune",
+   "years": 7.6,
+   "score": 0.983,
+   "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Spark; reduced pipeline failures by 36%.\" (jobs[0].description). Preferences met: pref:spark.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "data_pipelines",
+     "verdict": "met",
+     "confidence": 0.933,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Scaled ingestion pipelines on Spark; reduced pipeline failures by 36%."
+      },
+      {
+       "path": "jobs[0].description",
+       "quote": "Maintained ETL jobs in dbt and Snowflake for reporting teams."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "pref:spark"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P061",
+   "name": "Pranav Varghese",
+   "title": "Big Data Engineer",
+   "city": "delhi ncr",
+   "years": 4.9,
+   "score": 0.982,
+   "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 22%.\" (jobs[0].description). Preferences met: pref:airflow.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "data_pipelines",
+     "verdict": "met",
+     "confidence": 0.932,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Scaled ingestion pipelines on Python; reduced pipeline failures by 22%."
+      },
+      {
+       "path": "jobs[0].description",
+       "quote": "Built batch and streaming data pipelines with AWS and Python processing 50 TB per day."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "pref:airflow"
+   ],
+   "flags": []
+  }
+ ]
+}

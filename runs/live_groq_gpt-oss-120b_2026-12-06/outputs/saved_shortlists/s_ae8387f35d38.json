@@ -1,0 +1,385 @@
+{
+ "brief": "Backend engineer for our payments platform, written in Go. 4+ years. Payments domain experience is required. Go is preferred, but strong Java or Kotlin backend engineers who can switch to Go are welcome. Bengaluru or remote.",
+ "must_haves": [
+  "4+ years",
+  "location: bengaluru or remote",
+  "payments",
+  "go or java or kotlin"
+ ],
+ "shortlist": [
+  {
+   "id": "P215",
+   "name": "Hemant Chauhan",
+   "title": "Backend Engineer",
+   "city": "bengaluru",
+   "years": 5.1,
+   "score": 1.1095,
+   "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Built settlement and reconciliation services in Go for card acquiring.\" (jobs[0].description). Preferences met: skill:go, pref:go.",
+   "uncertainty": {
+    "level": "medium",
+    "why": [
+     "prompt-injection text removed"
+    ]
+   },
+   "must_haves": [
+    {
+     "requirement": "4+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "5"
+      }
+     ],
+     "reason": "5.1 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru or remote",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "payments",
+     "verdict": "met",
+     "confidence": 0.915,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built settlement and reconciliation services in Go for card acquiring."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "go or java or kotlin",
+     "verdict": "met",
+     "confidence": 0.904,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built settlement and reconciliation services in Go for card acquiring."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "skill:go",
+    "pref:go"
+   ],
+   "flags": [
+    "prompt-injection text removed"
+   ]
+  },
+  {
+   "id": "P082",
+   "name": "Suresh Bhat",
+   "title": null,
+   "city": "bengaluru",
+   "years": 5.3,
+   "score": 1.08,
+   "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Built Go services for the payments platform using Redis.\" (jobs[0].description). Preferences met: skill:go, pref:go.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "4+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "5"
+      }
+     ],
+     "reason": "5.3 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru or remote",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "payments",
+     "verdict": "met",
+     "confidence": 0.834,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built Go services for the payments platform using Redis."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "go or java or kotlin",
+     "verdict": "met",
+     "confidence": 0.926,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built Go services for the payments platform using Redis."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Rewrote latency-sensitive endpoints in Go, cutting p99 by 8%."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "skill:go",
+    "pref:go"
+   ],
+   "flags": [
+    "missing title"
+   ]
+  },
+  {
+   "id": "P056",
+   "name": "Sana Sharma",
+   "title": "SDE II",
+   "city": "bengaluru",
+   "years": 12.4,
+   "score": 0.953,
+   "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Owned microservices APIs and PostgreSQL infrastructure for core payments flows.\" (jobs[1].description). Preferences met: skill:go, pref:go.",
+   "uncertainty": {
+    "level": "medium",
+    "why": [
+     "weakest must-have confidence 0.60"
+    ]
+   },
+   "must_haves": [
+    {
+     "requirement": "4+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "12"
+      }
+     ],
+     "reason": "12.4 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru or remote",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "payments",
+     "verdict": "met",
+     "confidence": 0.6,
+     "evidence": [
+      {
+       "path": "jobs[1].description",
+       "quote": "Owned microservices APIs and PostgreSQL infrastructure for core payments flows."
+      }
+     ],
+     "reason": "adjudicated: Recent role explicitly involves hands\u2011on ownership of core payments flows",
+     "method": "llm-adjudicated"
+    },
+    {
+     "requirement": "go or java or kotlin",
+     "verdict": "met",
+     "confidence": 0.906,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Owned Kafka APIs and Go infrastructure for core insurance flows."
+      },
+      {
+       "path": "jobs[0].description",
+       "quote": "Rewrote latency-sensitive endpoints in Go, cutting p99 by 49%."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "skill:go",
+    "pref:go"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P187",
+   "name": "Joel Fernandes",
+   "title": "Senior Software Engineer",
+   "city": "remote",
+   "years": 8.8,
+   "score": 0.94,
+   "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Designed the double-entry ledger and card processing services in Java; led PCI compliance work.\" (jobs[0].description).",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "4+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "7"
+      }
+     ],
+     "reason": "8.8 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru or remote",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Remote"
+      }
+     ],
+     "reason": "City remote",
+     "method": "rule"
+    },
+    {
+     "requirement": "payments",
+     "verdict": "met",
+     "confidence": 0.942,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed the double-entry ledger and card processing services in Java; led PCI compliance work."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "go or java or kotlin",
+     "verdict": "met",
+     "confidence": 0.938,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed the double-entry ledger and card processing services in Java; led PCI compliance work."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [],
+   "flags": [
+    "missing summary"
+   ]
+  },
+  {
+   "id": "P203",
+   "name": "Zoya Ansari",
+   "title": "Senior Android Engineer",
+   "city": "bengaluru",
+   "years": 6.6,
+   "score": 0.86,
+   "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Built the Android payments app in Kotlin; integrated UPI intent flows on the client.\" (jobs[0].description).",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "4+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "years_experience",
+       "quote": "6"
+      }
+     ],
+     "reason": "6.6 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: bengaluru or remote",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "Bengaluru"
+      }
+     ],
+     "reason": "City bengaluru",
+     "method": "rule"
+    },
+    {
+     "requirement": "payments",
+     "verdict": "met",
+     "confidence": 0.862,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built the Android payments app in Kotlin; integrated UPI intent flows on the client."
+      }
+     ],
+     "reason": "met: used in a recent job; client-side/mobile context",
+     "method": "model"
+    },
+    {
+     "requirement": "go or java or kotlin",
+     "verdict": "met",
+     "confidence": 0.858,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built the Android payments app in Kotlin; integrated UPI intent flows on the client."
+      }
+     ],
+     "reason": "met: used in a recent job; client-side/mobile context",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [],
+   "flags": [
+    "missing summary"
+   ]
+  }
+ ]
+}

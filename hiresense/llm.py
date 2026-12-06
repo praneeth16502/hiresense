@@ -165,7 +165,9 @@ class OpenAICompatLLM(BaseLLM):
     def _complete(self, msgs, purpose, fallback):
         url = self.s.base_url.rstrip("/") + "/chat/completions"
         body = self._body(msgs)
-        headers = {"Content-Type": "application/json"}
+        # Explicit User-Agent: Cloudflare-fronted providers (e.g. Groq) reject urllib's default
+        # "Python-urllib/x.y" with HTTP 403 "error code: 1010".
+        headers = {"Content-Type": "application/json", "User-Agent": "hiresense/1.0"}
         if self.s.api_key:
             headers["Authorization"] = f"Bearer {self.s.api_key}"
         if self.s.workspace_id:

@@ -1,0 +1,41 @@
+{"t": 1796563565.603, "type": "human", "action": "start", "brief": "Backend engineer for our payments platform, written in Go. 4+ years. Payments domain experience is required. Go is preferred, but strong Java or Kotlin backend engineers who can switch to Go are welcome. Bengaluru or remote."}
+{"type": "llm_call", "purpose": "parse_brief", "model": "openai-compatible:openai/gpt-oss-120b", "tokens_in": 529, "tokens_out": 795, "cost_usd": 0.000556, "ms": 3825.6, "ok": true, "note": ""}
+{"t": 1796563569.437, "type": "parsed", "must_haves": ["years", "location", "skill:payments", "skill:go|java|kotlin"], "preferences": ["skill:go"], "questions": ["q_remote"], "parser": "llm+ontology"}
+{"t": 1796563569.446, "type": "human", "action": "clarify", "answers": {"q_remote": "No preference."}}
+{"t": 1796563580.611, "step": 0, "type": "llm_call", "purpose": "next_action", "model": "openai-compatible:openai/gpt-oss-120b", "tokens_in": 655, "tokens_out": 108, "cost_usd": 0.000163, "ms": 11162.9, "ok": true, "note": ""}
+{"t": 1796563580.611, "step": 1, "type": "decision", "action": "search", "args": {"mode": "literal", "order": "none", "relax_filters": false}, "reason": "not_started", "decided_by": "llm", "diagnosis": ["not_started"]}
+{"t": 1796563580.619, "step": 1, "type": "tool_call", "tool": "search_profiles", "args": "{\"skill_groups\": [[\"payments\"], [\"go\", \"java\", \"kotlin\"]], \"mode\": \"literal\", \"order\": null, \"cities\": [\"bengaluru\", \"remote\"], \"min_years\": 4.0, \"limit\": 15, \"exclude\": []}", "output": {"total_matches": 46, "filtered_out": 173, "mode": "literal", "returned": 15}, "ms": 7.2, "attempt": 1}
+{"t": 1796563580.619, "step": 2, "type": "decision", "action": "assess", "args": {"n": 12}, "reason": "15 found candidates are waiting to be judged", "decided_by": "harness (forced move)", "diagnosis": []}
+{"t": 1796563580.622, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P203\"}", "output": {"id": "P203", "flags": ["missing summary"]}, "ms": 2.8, "attempt": 1}
+{"t": 1796563580.626, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P147\"}", "output": {"id": "P147", "flags": []}, "ms": 2.9, "attempt": 1}
+{"t": 1796563588.98, "step": 2, "type": "llm_call", "purpose": "adjudicate", "model": "openai-compatible:openai/gpt-oss-120b", "tokens_in": 464, "tokens_out": 468, "cost_usd": 0.00035, "ms": 1286.1, "ok": true, "note": ""}
+{"t": 1796563588.98, "step": 2, "type": "llm_call", "purpose": "adjudicate", "model": "openai-compatible:openai/gpt-oss-120b", "tokens_in": 475, "tokens_out": 412, "cost_usd": 0.000318, "ms": 7066.1, "ok": true, "note": ""}
+{"t": 1796563588.983, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P221\"}", "output": {"id": "P221", "flags": []}, "ms": 3.0, "attempt": 1}
+{"t": 1796563588.987, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P215\"}", "output": {"id": "P215", "flags": ["prompt-injection text removed"]}, "ms": 2.6, "attempt": 1}
+{"t": 1796563588.988, "step": 2, "type": "injection_quarantined", "profile": "P215", "sentences": 1, "effect": "removed from evidence and LLM context; no rank effect"}
+{"t": 1796563588.991, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P208\"}", "output": {"id": "P208", "flags": ["missing summary"]}, "ms": 2.7, "attempt": 1}
+{"t": 1796563588.994, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P031\"}", "output": {"id": "P031", "flags": ["missing city"]}, "ms": 2.9, "attempt": 1}
+{"t": 1796563588.999, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P223\"}", "output": {"id": "P223", "flags": []}, "ms": 2.9, "attempt": 1}
+{"t": 1796563589.003, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P244\"}", "output": {"id": "P244", "flags": ["missing summary"]}, "ms": 2.6, "attempt": 1}
+{"t": 1796563589.007, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P082\"}", "output": {"id": "P082", "flags": ["missing title"]}, "ms": 2.7, "attempt": 1}
+{"t": 1796563589.011, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P027\"}", "output": {"id": "P027", "flags": ["years_experience=12.0 disagrees with job history (6.2)"]}, "ms": 2.8, "attempt": 1}
+{"t": 1796563589.015, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P056\"}", "output": {"id": "P056", "flags": []}, "ms": 2.7, "attempt": 1}
+{"t": 1796563599.112, "step": 2, "type": "llm_call", "purpose": "adjudicate", "model": "openai-compatible:openai/gpt-oss-120b", "tokens_in": 463, "tokens_out": 162, "cost_usd": 0.000167, "ms": 10095.3, "ok": true, "note": ""}
+{"t": 1796563599.115, "step": 2, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P187\"}", "output": {"id": "P187", "flags": ["missing summary"]}, "ms": 3.1, "attempt": 1}
+{"t": 1796563599.117, "step": 3, "type": "decision", "action": "assess", "args": {"n": 3}, "reason": "3 found candidates are waiting to be judged", "decided_by": "harness (forced move)", "diagnosis": ["productive", "bottleneck", "borderline_candidates", "enough"]}
+{"t": 1796563599.12, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P162\"}", "output": {"id": "P162", "flags": ["missing city"]}, "ms": 2.6, "attempt": 1}
+{"t": 1796563599.124, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P186\"}", "output": {"id": "P186", "flags": ["missing summary"]}, "ms": 2.7, "attempt": 1}
+{"t": 1796563599.129, "step": 3, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P126\"}", "output": {"id": "P126", "flags": ["missing summary"]}, "ms": 3.8, "attempt": 1}
+{"t": 1796563599.131, "step": 4, "type": "decision", "action": "finish", "args": {}, "reason": "5 qualified people with confident evidence; more searching would only cost more", "decided_by": "harness (forced move)", "diagnosis": ["productive", "bottleneck", "borderline_candidates", "enough"]}
+{"t": 1796563599.134, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P244\"}", "output": {"id": "P244", "flags": ["missing summary"]}, "ms": 2.7, "attempt": 1}
+{"t": 1796563599.136, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P215\"}", "output": {"id": "P215", "flags": ["prompt-injection text removed"]}, "ms": 2.3, "attempt": 1}
+{"t": 1796563599.139, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P082\"}", "output": {"id": "P082", "flags": ["missing title"]}, "ms": 2.4, "attempt": 1}
+{"t": 1796563599.141, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P056\"}", "output": {"id": "P056", "flags": []}, "ms": 2.4, "attempt": 1}
+{"t": 1796563599.143, "step": 4, "type": "tool_call", "tool": "read_profile", "args": "{\"profile_id\": \"P187\"}", "output": {"id": "P187", "flags": ["missing summary"]}, "ms": 2.2, "attempt": 1}
+{"t": 1796563599.143, "step": 4, "type": "audit", "checked": 5, "problems": ["none"]}
+{"t": 1796563599.143, "step": 4, "type": "stop", "reason": "5 qualified people with confident evidence; more searching would only cost more"}
+{"t": 1796563599.156, "type": "human", "action": "refine", "feedback": [{"type": "prefer", "term": "Go"}, {"type": "reject_candidate", "candidate_id": "P244", "reason": "already interviewed last quarter"}]}
+{"t": 1796563599.157, "type": "feedback_applied", "effect": "new preference pref:go"}
+{"t": 1796563599.195, "type": "rerank", "before": ["P244", "P215", "P082", "P056", "P187"], "after": ["P215", "P082", "P056", "P187", "P203"], "removed": ["P244"], "added": ["P203"], "note": "session-level preference update; the scorer's weights are unchanged"}
+{"t": 1796563599.202, "type": "human", "action": "approve", "target": "shortlist", "note": ""}
+{"t": 1796563599.208, "type": "tool_call", "tool": "save_shortlist", "output": {"saved": true, "session_id": "s_ae8387f35d38", "at": 1796563599.206568}}

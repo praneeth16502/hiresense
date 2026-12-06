@@ -1,0 +1,592 @@
+{
+ "brief": {
+  "id": "B2_vague",
+  "text": "We need a strong data person who can help us scale our pipelines. Startup experience is a plus."
+ },
+ "session_id": "s_1cb9a15f87e5",
+ "parsed": {
+  "text": "We need a strong data person who can help us scale our pipelines. Startup experience is a plus.",
+  "parser": "llm+ontology",
+  "must_haves": [
+   {
+    "id": "skill:data_pipelines",
+    "kind": "skill",
+    "label": "data_pipelines",
+    "must": true,
+    "groups": [
+     [
+      "data_pipelines"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "scale_data_pipelines"
+   }
+  ],
+  "preferences": [
+   {
+    "id": "company:startup",
+    "kind": "company_kind",
+    "label": "startup experience",
+    "must": false,
+    "groups": [],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": "startup",
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": ""
+   }
+  ],
+  "inferred": [
+   "'Strong' suggests more than entry\u2011level experience, likely 2\u20114 years, but not a strict requirement"
+  ],
+  "unknowns": [
+   "Specific tools/tech stack for pipelines",
+   "Location or remote work policy"
+  ],
+  "questions": [
+   {
+    "id": "q_seniority",
+    "question": "What level of seniority does 'strong' imply (e.g., years of experience, proven impact)?",
+    "affects": "years",
+    "why": "Clarifies experience expectations"
+   },
+   {
+    "id": "q_stack",
+    "question": "Which pipeline technologies are preferred (e.g., Airflow, dbt, Spark, Kafka)?",
+    "affects": "skills",
+    "why": "Defines concrete skill requirements"
+   },
+   {
+    "id": "q_location",
+    "question": "Is there a location requirement or is remote work acceptable?",
+    "affects": "location",
+    "why": "Location impacts candidate pool"
+   }
+  ]
+ },
+ "pending_changes": [
+  {
+   "kind": "must_change",
+   "op": "set_min_years",
+   "value": 4.0,
+   "summary": "Minimum experience 4 years",
+   "target": "years",
+   "id": "chg_1",
+   "status": "approved"
+  }
+ ],
+ "counts": {
+  "qualified": 15,
+  "provisional": 0,
+  "excluded": 0,
+  "unassessed": 0,
+  "error": 0
+ },
+ "interaction_log": [
+  {
+   "step": "start",
+   "status": "AWAITING_CLARIFICATION",
+   "questions": [
+    {
+     "id": "q_seniority",
+     "question": "What level of seniority does 'strong' imply (e.g., years of experience, proven impact)?",
+     "affects": "years",
+     "why": "Clarifies experience expectations"
+    },
+    {
+     "id": "q_stack",
+     "question": "Which pipeline technologies are preferred (e.g., Airflow, dbt, Spark, Kafka)?",
+     "affects": "skills",
+     "why": "Defines concrete skill requirements"
+    },
+    {
+     "id": "q_location",
+     "question": "Is there a location requirement or is remote work acceptable?",
+     "affects": "location",
+     "why": "Location impacts candidate pool"
+    }
+   ]
+  },
+  {
+   "step": "duplicate_start_replayed",
+   "same_session": true,
+   "replay_header": "true"
+  },
+  {
+   "step": "clarify",
+   "answers": {
+    "q_seniority": "At least 4 years; Spark or Airflow experience preferred.",
+    "q_stack": "Spark, Airflow or Kafka are all fine.",
+    "q_location": "Anywhere in India is fine."
+   },
+   "status": "PENDING_REQUIREMENT_CHANGE",
+   "pending_changes": [
+    {
+     "kind": "must_change",
+     "op": "set_min_years",
+     "value": 4.0,
+     "summary": "Minimum experience 4 years",
+     "target": "years",
+     "id": "chg_1",
+     "status": "pending"
+    }
+   ]
+  },
+  {
+   "step": "run_blocked_until_approval",
+   "http": 409,
+   "error": "a must-have change is awaiting approval; approve or reject it first"
+  },
+  {
+   "step": "approve_change",
+   "change": "Minimum experience 4 years",
+   "status": "READY"
+  },
+  {
+   "step": "run",
+   "status": "AWAITING_APPROVAL",
+   "stop_reason": "15 qualified people with confident evidence; more searching would only cost more",
+   "strategy_changes": []
+  },
+  {
+   "step": "refine",
+   "feedback": [
+    {
+     "type": "prefer",
+     "term": "Kafka"
+    }
+   ],
+   "diff": {
+    "before": [
+     "P163",
+     "P052",
+     "P111",
+     "P138",
+     "P061"
+    ],
+    "after": [
+     "P163",
+     "P052",
+     "P111",
+     "P138",
+     "P061"
+    ],
+    "removed": [],
+    "added": []
+   }
+  },
+  {
+   "step": "approve_shortlist",
+   "status": "SAVED",
+   "duplicate_approve_replayed": "true"
+  }
+ ],
+ "first_shortlist": {
+  "shortlist": [
+   "P163",
+   "P052",
+   "P111",
+   "P138",
+   "P061"
+  ],
+  "provisional": []
+ },
+ "results": {
+  "session_id": "s_1cb9a15f87e5",
+  "status": "SAVED",
+  "shortlist": [
+   {
+    "id": "P163",
+    "name": "Riya Hegde",
+    "title": "Analytics Engineer",
+    "city": "pune",
+    "years": 7.1,
+    "score": 1.097,
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 56%.\" (jobs[0].description). Preferences met: pref:spark, pref:airflow, pref:kafka.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "data_pipelines",
+      "verdict": "met",
+      "confidence": 0.947,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Scaled ingestion pipelines on Python; reduced pipeline failures by 56%."
+       },
+       {
+        "path": "jobs[0].description",
+        "quote": "Maintained ETL jobs in SQL and Python for reporting teams."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "pref:spark",
+     "pref:airflow",
+     "pref:kafka"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P052",
+    "name": "Aman Bose",
+    "title": "Big Data Engineer",
+    "city": "chennai",
+    "years": 6.3,
+    "score": 1.031,
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Python and SQL processing 22 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:spark.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "data_pipelines",
+      "verdict": "met",
+      "confidence": 0.931,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built batch and streaming data pipelines with Python and SQL processing 22 TB per day."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Built batch and streaming data pipelines with Python and Spark processing 5 TB per day."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:startup",
+     "pref:spark"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P111",
+    "name": "Daniel Rao",
+    "title": "Lead Data Engineer",
+    "city": "delhi ncr",
+    "years": 9.2,
+    "score": 1.012,
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Kafka and SQL processing 29 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:kafka.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "data_pipelines",
+      "verdict": "met",
+      "confidence": 0.912,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built batch and streaming data pipelines with Kafka and SQL processing 29 TB per day."
+       },
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed the gaming data warehouse on Snowflake and orchestrated jobs with Kafka."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "company:startup",
+     "pref:kafka"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P138",
+    "name": "Fatima Ansari",
+    "title": "Big Data Engineer",
+    "city": "pune",
+    "years": 7.6,
+    "score": 0.983,
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Spark; reduced pipeline failures by 36%.\" (jobs[0].description). Preferences met: pref:spark.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "data_pipelines",
+      "verdict": "met",
+      "confidence": 0.933,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Scaled ingestion pipelines on Spark; reduced pipeline failures by 36%."
+       },
+       {
+        "path": "jobs[0].description",
+        "quote": "Maintained ETL jobs in dbt and Snowflake for reporting teams."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "pref:spark"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P061",
+    "name": "Pranav Varghese",
+    "title": "Big Data Engineer",
+    "city": "delhi ncr",
+    "years": 4.9,
+    "score": 0.982,
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 22%.\" (jobs[0].description). Preferences met: pref:airflow.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "data_pipelines",
+      "verdict": "met",
+      "confidence": 0.932,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Scaled ingestion pipelines on Python; reduced pipeline failures by 22%."
+       },
+       {
+        "path": "jobs[0].description",
+        "quote": "Built batch and streaming data pipelines with AWS and Python processing 50 TB per day."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "pref:airflow"
+    ],
+    "flags": []
+   }
+  ],
+  "provisional": [],
+  "near_misses": [],
+  "excluded_count": 0,
+  "searches": [
+   {
+    "epoch": 1,
+    "mode": "literal",
+    "order": "target",
+    "target": "data_pipelines",
+    "relax_filters": false,
+    "returned": 15,
+    "new": 15,
+    "new_qualified": 15,
+    "total_matches": 48,
+    "failed": false,
+    "ids": [
+     "P137",
+     "P128",
+     "P096",
+     "P058",
+     "P061",
+     "P111",
+     "P107",
+     "P154",
+     "P225",
+     "P052",
+     "P138",
+     "P088",
+     "P007",
+     "P068",
+     "P163"
+    ]
+   }
+  ],
+  "strategy_changes": [],
+  "stop_reason": "15 qualified people with confident evidence; more searching would only cost more",
+  "feedback": {
+   "rejected": {},
+   "extra_prefs": [
+    {
+     "id": "pref:spark",
+     "kind": "skill",
+     "label": "spark",
+     "must": false,
+     "groups": [
+      [
+       "spark"
+      ]
+     ],
+     "min_years": null,
+     "max_years": null,
+     "cities": [],
+     "company_kind": null,
+     "hard_cap": false,
+     "context": null,
+     "inferred": false,
+     "source": ""
+    },
+    {
+     "id": "pref:airflow",
+     "kind": "skill",
+     "label": "airflow",
+     "must": false,
+     "groups": [
+      [
+       "airflow"
+      ]
+     ],
+     "min_years": null,
+     "max_years": null,
+     "cities": [],
+     "company_kind": null,
+     "hard_cap": false,
+     "context": null,
+     "inferred": false,
+     "source": ""
+    },
+    {
+     "id": "pref:kafka",
+     "kind": "skill",
+     "label": "kafka",
+     "must": false,
+     "groups": [
+      [
+       "kafka"
+      ]
+     ],
+     "min_years": null,
+     "max_years": null,
+     "cities": [],
+     "company_kind": null,
+     "hard_cap": false,
+     "context": null,
+     "inferred": false,
+     "source": ""
+    }
+   ],
+   "history": [
+    {
+     "type": "prefer",
+     "term": "Kafka"
+    }
+   ],
+   "last_diff": {
+    "before": [
+     "P163",
+     "P052",
+     "P111",
+     "P138",
+     "P061"
+    ],
+    "after": [
+     "P163",
+     "P052",
+     "P111",
+     "P138",
+     "P061"
+    ],
+    "removed": [],
+    "added": []
+   }
+  },
+  "usage": {
+   "steps": 4,
+   "llm_parse": {
+    "calls": 1,
+    "tokens_in": 560,
+    "tokens_out": 451,
+    "cost_usd": 0.000355,
+    "llm_ms": 1640.0,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "parse_brief": {
+      "calls": 1,
+      "tokens": 1011
+     }
+    }
+   },
+   "wall_ms": 631.0,
+   "llm": {
+    "calls": 1,
+    "tokens_in": 623,
+    "tokens_out": 136,
+    "cost_usd": 0.000175,
+    "llm_ms": 548.2,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 1,
+      "tokens": 759
+     }
+    }
+   },
+   "llm_total": {
+    "calls": 1,
+    "tokens_in": 623,
+    "tokens_out": 136,
+    "cost_usd": 0.000175,
+    "llm_ms": 548.2,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 1,
+      "tokens": 759
+     }
+    }
+   }
+  }
+ },
+ "scenarios": null,
+ "feedback": {
+  "feedback": [
+   {
+    "type": "prefer",
+    "term": "Kafka"
+   }
+  ],
+  "diff": {
+   "before": [
+    "P163",
+    "P052",
+    "P111",
+    "P138",
+    "P061"
+   ],
+   "after": [
+    "P163",
+    "P052",
+    "P111",
+    "P138",
+    "P061"
+   ],
+   "removed": [],
+   "added": []
+  }
+ },
+ "wall_s": 2.33
+}

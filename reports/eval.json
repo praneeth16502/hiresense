@@ -1,15 +1,15 @@
 {
- "conditions": "5 runs per brief per system, 5 briefs, same labels and data; LLM = mock; CPython 3.13.18 on x86_64 (2 CPU), in-process tools, no network.",
+ "conditions": "3 runs per brief per system, 5 briefs, same labels and data; LLM = openai-compatible:openai/gpt-oss-120b; CPython 3.12.16 on x86_64 (12 CPU), in-process tools, no network.",
  "results": {
   "baseline": {
    "by_purpose": {
     "assess_full": {
-     "calls": 111.00000000000001,
-     "tokens": 48909.00000000002
+     "calls": 111.0,
+     "tokens": 65438.66666666666
     },
     "parse_brief": {
-     "calls": 5.000000000000002,
-     "tokens": 3379.9999999999995
+     "calls": 4.999999999999999,
+     "tokens": 3071.6666666666674
     }
    },
    "per_brief": {
@@ -17,27 +17,23 @@
      "recall_qualified": 1.0,
      "precision_at_5_judged": 1.0,
      "unjudged_in_shortlist": 0,
-     "ndcg5": 1.0,
+     "ndcg5": 0.7227265726449518,
      "violations": 0,
      "violation_ids": [],
-     "evidence_acc": 0.84,
-     "evidence_n": 75,
-     "evidence_acc_heldout": 0.8666666666666667,
-     "quote_valid": null,
+     "evidence_acc": 0.7571428571428571,
+     "evidence_n": 70,
+     "evidence_acc_heldout": 0.8,
+     "quote_valid": 0.25892857142857145,
      "assessed": 30,
      "steps": 6,
      "strategy_changes": 0,
      "shortlist": [
-      "P174",
-      "P185",
-      "P216",
-      "P001",
-      "P164"
+      "P197"
      ],
      "calls": 31,
-     "tokens": 14825,
-     "cost": 0.0032219999999999996,
-     "wall_ms_median": 45.00427899999693
+     "tokens": 36698,
+     "cost": 0.015183,
+     "wall_ms_median": 251853.38130799937
     },
     "B2_vague": {
      "recall_qualified": 0.8666666666666667,
@@ -49,7 +45,7 @@
      "evidence_acc": 0.9642857142857143,
      "evidence_n": 28,
      "evidence_acc_heldout": 0.875,
-     "quote_valid": null,
+     "quote_valid": 1.0,
      "assessed": 30,
      "steps": 6,
      "strategy_changes": 0,
@@ -61,9 +57,9 @@
       "P116"
      ],
      "calls": 31,
-     "tokens": 12772,
-     "cost": 0.002418,
-     "wall_ms_median": 25.738766000003466
+     "tokens": 11527,
+     "cost": 0.002153,
+     "wall_ms_median": 663511.6029829951
     },
     "B3_complex": {
      "recall_qualified": 1.0,
@@ -75,7 +71,7 @@
      "evidence_acc": 0.9074074074074074,
      "evidence_n": 54,
      "evidence_acc_heldout": 0.9166666666666666,
-     "quote_valid": null,
+     "quote_valid": 1.0,
      "assessed": 16,
      "steps": 5,
      "strategy_changes": 0,
@@ -86,9 +82,9 @@
       "P200"
      ],
      "calls": 17,
-     "tokens": 9091,
-     "cost": 0.002021,
-     "wall_ms_median": 34.97031700000264
+     "tokens": 7596,
+     "cost": 0.001493,
+     "wall_ms_median": 375078.4935610136
     },
     "B4_hard": {
      "recall_qualified": 1.0,
@@ -102,7 +98,7 @@
      "evidence_acc": 0.85,
      "evidence_n": 20,
      "evidence_acc_heldout": 1.0,
-     "quote_valid": null,
+     "quote_valid": 0.0,
      "assessed": 5,
      "steps": 3,
      "strategy_changes": 0,
@@ -112,9 +108,9 @@
       "P242"
      ],
      "calls": 6,
-     "tokens": 2572,
-     "cost": 0.000611,
-     "wall_ms_median": 11.725778000013065
+     "tokens": 2263,
+     "cost": 0.000488,
+     "wall_ms_median": 138581.99508598773
     },
     "B5_transferable": {
      "recall_qualified": 1.0,
@@ -128,7 +124,7 @@
      "evidence_acc": 0.875,
      "evidence_n": 48,
      "evidence_acc_heldout": 0.875,
-     "quote_valid": null,
+     "quote_valid": 1.0,
      "assessed": 30,
      "steps": 6,
      "strategy_changes": 0,
@@ -140,32 +136,32 @@
       "P244"
      ],
      "calls": 31,
-     "tokens": 13029,
-     "cost": 0.002761,
-     "wall_ms_median": 28.707820000008155
+     "tokens": 10425,
+     "cost": 0.0018189999999999999,
+     "wall_ms_median": 684846.3528089924
     }
    },
-   "wall_ms_p50": 30.312533999989455,
-   "wall_ms_p95": 47.29589419999627,
-   "llm_ms_p50": 1.4,
-   "llm_ms_p95": 1.8799999999999997,
+   "wall_ms_p50": 373972.6941169938,
+   "wall_ms_p95": 697383.0609227909,
+   "llm_ms_p50": 373897.0,
+   "llm_ms_p95": 697296.6799999999,
    "calls": 116.0,
-   "tokens": 52289.0,
-   "cost": 0.011033
+   "tokens": 68510.33333333334,
+   "cost": 0.020817000000000002
   },
   "improved": {
    "by_purpose": {
     "next_action": {
-     "calls": 21.000000000000004,
-     "tokens": 16884.0
+     "calls": 20.999999999999996,
+     "tokens": 14413.999999999998
     },
     "parse_brief": {
-     "calls": 5.000000000000002,
-     "tokens": 3379.9999999999995
+     "calls": 4.999999999999999,
+     "tokens": 3470.0
     },
     "adjudicate": {
-     "calls": 6.000000000000002,
-     "tokens": 2047.0000000000005
+     "calls": 5.666666666666667,
+     "tokens": 1933.3333333333333
     }
    },
    "per_brief": {
@@ -191,9 +187,9 @@
       "P164"
      ],
      "calls": 2,
-     "tokens": 1399,
-     "cost": 0.000341,
-     "wall_ms_median": 21.084524000002602
+     "tokens": 1007,
+     "cost": 0.00015099999999999998,
+     "wall_ms_median": 46534.80344999116
     },
     "B2_vague": {
      "recall_qualified": 0.5333333333333333,
@@ -217,9 +213,9 @@
       "P096"
      ],
      "calls": 2,
-     "tokens": 1385,
-     "cost": 0.000348,
-     "wall_ms_median": 17.484072000002016
+     "tokens": 980,
+     "cost": 0.000147,
+     "wall_ms_median": 46371.836297999835
     },
     "B3_complex": {
      "recall_qualified": 1.0,
@@ -242,9 +238,9 @@
       "P200"
      ],
      "calls": 10,
-     "tokens": 8015,
-     "cost": 0.001449,
-     "wall_ms_median": 40.84822400000121
+     "tokens": 6766,
+     "cost": 0.001015,
+     "wall_ms_median": 232553.64574299892
     },
     "B4_hard": {
      "recall_qualified": 1.0,
@@ -265,9 +261,9 @@
       "P113"
      ],
      "calls": 11,
-     "tokens": 7112,
-     "cost": 0.0013490000000000002,
-     "wall_ms_median": 29.067704999988564
+     "tokens": 6953,
+     "cost": 0.001479,
+     "wall_ms_median": 236969.20936799143
     },
     "B5_transferable": {
      "recall_qualified": 1.0,
@@ -291,18 +287,18 @@
       "P216"
      ],
      "calls": 7,
-     "tokens": 4400,
-     "cost": 0.000858,
-     "wall_ms_median": 46.052681000006146
+     "tokens": 4070,
+     "cost": 0.000772,
+     "wall_ms_median": 147487.1048439818
     }
    },
-   "wall_ms_p50": 29.067704999988564,
-   "wall_ms_p95": 47.72444139999265,
-   "llm_ms_p50": 0.3,
-   "llm_ms_p95": 0.7,
-   "calls": 32.0,
-   "tokens": 22311.0,
-   "cost": 0.004345000000000001
+   "wall_ms_p50": 147487.1048439818,
+   "wall_ms_p95": 243735.47614589913,
+   "llm_ms_p50": 147365.0,
+   "llm_ms_p95": 243611.37,
+   "calls": 31.666666666666664,
+   "tokens": 19817.333333333332,
+   "cost": 0.003641
   }
  }
 }

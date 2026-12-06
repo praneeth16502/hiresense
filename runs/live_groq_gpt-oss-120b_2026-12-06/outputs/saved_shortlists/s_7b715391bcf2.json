@@ -1,0 +1,480 @@
+{
+ "brief": "Staff ML platform engineer, Hyderabad or remote within India. Must have 8+ years, production Python, Kubernetes, and hands-on experience building model serving or a feature store. Must have led a team or been a tech lead. Nice to have: Kafka or other streaming, GCP. We are not looking for pure research profiles.",
+ "must_haves": [
+  "8+ years",
+  "python",
+  "kubernetes",
+  "ml_platform",
+  "leadership"
+ ],
+ "shortlist": [
+  {
+   "id": "P075",
+   "name": "Lavanya Rao",
+   "title": "Staff ML Platform Engineer",
+   "city": "hyderabad",
+   "years": 10.2,
+   "score": 1.108,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka.\" (jobs[0].description). Preferences met: skill:kafka, skill:gcp, location, pref:gcp.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "8+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [],
+     "reason": "10.2 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "python",
+     "verdict": "met",
+     "confidence": 0.905,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kubernetes",
+     "verdict": "met",
+     "confidence": 0.909,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "ml_platform",
+     "verdict": "met",
+     "confidence": 0.911,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+      },
+      {
+       "path": "jobs[0].title",
+       "quote": "Staff ML Platform Engineer"
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "leadership",
+     "verdict": "met",
+     "confidence": 0.907,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Tech lead for 5 engineers; built the feature store and real-time model serving on Kubernetes (GKE) with Python; streaming features from Kafka."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "skill:kafka",
+    "skill:gcp",
+    "location",
+    "pref:gcp"
+   ],
+   "flags": [
+    "missing summary"
+   ]
+  },
+  {
+   "id": "P183",
+   "name": "Sneha Bhat",
+   "title": "Staff ML Engineer",
+   "city": "remote",
+   "years": 9.6,
+   "score": 1.0817,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Led a team of 11 engineers building GCP on Python.\" (jobs[0].description). Preferences met: skill:gcp, location, pref:gcp.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "8+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [],
+     "reason": "9.6 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "python",
+     "verdict": "met",
+     "confidence": 0.918,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Led a team of 11 engineers building GCP on Python."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 11 engineers building Python on Kubernetes."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kubernetes",
+     "verdict": "met",
+     "confidence": 0.938,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Productionised ML models with GCP and Kubernetes."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 11 engineers building Python on Kubernetes."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "ml_platform",
+     "verdict": "met",
+     "confidence": 0.93,
+     "evidence": [
+      {
+       "path": "jobs[3].description",
+       "quote": "Led a team of 3 engineers building MLflow on PyTorch."
+      },
+      {
+       "path": "jobs[1].title",
+       "quote": "ML Platform Engineer"
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "leadership",
+     "verdict": "met",
+     "confidence": 0.941,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Led a team of 11 engineers building GCP on Python."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 11 engineers building Python on Kubernetes."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "skill:gcp",
+    "location",
+    "pref:gcp"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P030",
+   "name": "Kavya Sharma",
+   "title": "Staff ML Engineer",
+   "city": "hyderabad",
+   "years": 11.2,
+   "score": 1.0305,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Designed real-time Kubernetes on Python serving 15k predictions per second.\" (jobs[1].description). Preferences met: skill:kafka, location.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "8+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [],
+     "reason": "11.2 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "python",
+     "verdict": "met",
+     "confidence": 0.92,
+     "evidence": [
+      {
+       "path": "jobs[1].description",
+       "quote": "Designed real-time Kubernetes on Python serving 15k predictions per second."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 3 engineers building feature store on Python."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kubernetes",
+     "verdict": "met",
+     "confidence": 0.942,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built the Kubernetes platform on Spark used by 9 data scientists."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Designed real-time Kubernetes on Python serving 15k predictions per second."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "ml_platform",
+     "verdict": "met",
+     "confidence": 0.94,
+     "evidence": [
+      {
+       "path": "jobs[1].description",
+       "quote": "Designed real-time Kubernetes on Python serving 15k predictions per second."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 3 engineers building feature store on Python."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "leadership",
+     "verdict": "met",
+     "confidence": 0.92,
+     "evidence": [
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 3 engineers building feature store on Python."
+      },
+      {
+       "path": "jobs[3].description",
+       "quote": "Led a team of 5 engineers building Python on feature store."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "skill:kafka",
+    "location"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P200",
+   "name": "Aditya Bose",
+   "title": "MLOps Engineer",
+   "city": "hyderabad",
+   "years": 8.4,
+   "score": 0.9683,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Designed real-time Python on PyTorch serving 18k predictions per second.\" (jobs[0].description). Preferences met: location.",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "8+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [],
+     "reason": "8.4 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "python",
+     "verdict": "met",
+     "confidence": 0.927,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed real-time Python on PyTorch serving 18k predictions per second."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 3 engineers building Kubeflow on Python."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kubernetes",
+     "verdict": "met",
+     "confidence": 0.926,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Productionised ML models with PyTorch and Kubernetes."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Built the Kubernetes platform on model serving used by 57 data scientists."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "ml_platform",
+     "verdict": "met",
+     "confidence": 0.932,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed real-time Python on PyTorch serving 18k predictions per second."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 3 engineers building Kubeflow on Python."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "leadership",
+     "verdict": "met",
+     "confidence": 0.888,
+     "evidence": [
+      {
+       "path": "jobs[1].description",
+       "quote": "Led a team of 3 engineers building Kubeflow on Python."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [
+    "location"
+   ],
+   "flags": []
+  },
+  {
+   "id": "P180",
+   "name": "Yash Joshi",
+   "title": "Staff ML Engineer",
+   "city": null,
+   "years": 16.2,
+   "score": 0.9577,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Built the Python platform on AWS used by 44 data scientists.\" (jobs[0].description). Preferences met: skill:gcp, pref:gcp.",
+   "uncertainty": {
+    "level": "medium",
+    "why": [
+     "weakest must-have confidence 0.60"
+    ]
+   },
+   "must_haves": [
+    {
+     "requirement": "8+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [],
+     "reason": "16.2 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "python",
+     "verdict": "met",
+     "confidence": 0.942,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Built the Python platform on AWS used by 44 data scientists."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Productionised ML models with model serving and Python."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "kubernetes",
+     "verdict": "met",
+     "confidence": 0.942,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed real-time Kubernetes on AWS serving 20k predictions per second."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Designed real-time GCP on Kubernetes serving 4k predictions per second."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "ml_platform",
+     "verdict": "met",
+     "confidence": 0.947,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Designed real-time Kubernetes on AWS serving 20k predictions per second."
+      },
+      {
+       "path": "jobs[1].description",
+       "quote": "Designed real-time GCP on Kubernetes serving 4k predictions per second."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "leadership",
+     "verdict": "met",
+     "confidence": 0.6,
+     "evidence": [
+      {
+       "path": "jobs[3].description",
+       "quote": "Led a team of 9 engineers building Python on MLflow."
+      }
+     ],
+     "reason": "adjudicated: Explicitly states leading a team, satisfying the leadership requirement.",
+     "method": "llm-adjudicated"
+    }
+   ],
+   "preferences_met": [
+    "skill:gcp",
+    "pref:gcp"
+   ],
+   "flags": [
+    "missing city"
+   ]
+  }
+ ]
+}

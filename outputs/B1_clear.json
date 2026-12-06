@@ -3,15 +3,15 @@
   "id": "B1_clear",
   "text": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems."
  },
- "session_id": "s_b1afa8d8d296",
+ "session_id": "s_3edaecd5ba35",
  "parsed": {
   "text": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems.",
-  "parser": "rules",
+  "parser": "llm+ontology",
   "must_haves": [
    {
     "id": "years",
     "kind": "years",
-    "label": "5+ years (soft cap 8)",
+    "label": "5+ years",
     "must": true,
     "groups": [],
     "min_years": 5.0,
@@ -21,7 +21,7 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "5-8 years"
+    "source": ""
    },
    {
     "id": "location",
@@ -38,7 +38,7 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "bengaluru"
+    "source": ""
    },
    {
     "id": "skill:java",
@@ -57,7 +57,7 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "strong Java and Kafka"
+    "source": "Java"
    },
    {
     "id": "skill:kafka",
@@ -76,7 +76,7 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "strong Java and Kafka"
+    "source": "Kafka"
    },
    {
     "id": "skill:distributed_systems",
@@ -95,14 +95,14 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "with experience building scalable distributed systems."
+    "source": "Distributed Systems"
    }
   ],
   "preferences": [
    {
     "id": "company:product",
     "kind": "company_kind",
-    "label": "product-company experience",
+    "label": "product experience",
     "must": false,
     "groups": [],
     "min_years": null,
@@ -112,23 +112,19 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "product engineering"
+    "source": ""
    }
   ],
-  "inferred": [],
+  "inferred": [
+   "Senior level interpreted as 5-8 years of experience"
+  ],
   "unknowns": [],
   "questions": [
    {
     "id": "q_years_cap",
-    "question": "Is 8 years a hard upper limit, or can strong people with more experience be considered?",
+    "question": "Is 8 years a hard upper limit, or can candidates with more experience be considered?",
     "affects": "years",
-    "why": "Brief gives a range; we treat the upper bound as soft so experienced people aren't silently dropped."
-   },
-   {
-    "id": "q_relocation",
-    "question": "Should candidates outside Bengaluru who are willing to relocate be considered?",
-    "affects": "location",
-    "why": "Location is treated as a must-have; people elsewhere are excluded."
+    "why": "Brief gives a range; we treat the upper bound as soft to avoid excluding strong candidates."
    }
   ]
  },
@@ -147,15 +143,9 @@
    "questions": [
     {
      "id": "q_years_cap",
-     "question": "Is 8 years a hard upper limit, or can strong people with more experience be considered?",
+     "question": "Is 8 years a hard upper limit, or can candidates with more experience be considered?",
      "affects": "years",
-     "why": "Brief gives a range; we treat the upper bound as soft so experienced people aren't silently dropped."
-    },
-    {
-     "id": "q_relocation",
-     "question": "Should candidates outside Bengaluru who are willing to relocate be considered?",
-     "affects": "location",
-     "why": "Location is treated as a must-have; people elsewhere are excluded."
+     "why": "Brief gives a range; we treat the upper bound as soft to avoid excluding strong candidates."
     }
    ]
   },
@@ -167,8 +157,7 @@
   {
    "step": "clarify",
    "answers": {
-    "q_years_cap": "No, it's soft - strong people with more experience are fine.",
-    "q_relocation": "No, Bengaluru only."
+    "q_years_cap": "No, it's soft - strong people with more experience are fine."
    },
    "status": "AWAITING_APPROVAL",
    "pending_changes": []
@@ -236,7 +225,7 @@
   ]
  },
  "results": {
-  "session_id": "s_b1afa8d8d296",
+  "session_id": "s_3edaecd5ba35",
   "status": "SAVED",
   "shortlist": [
    {
@@ -253,7 +242,7 @@
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "met",
       "confidence": 0.95,
       "evidence": [
@@ -346,7 +335,7 @@
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "met",
       "confidence": 0.95,
       "evidence": [
@@ -432,7 +421,7 @@
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "met",
       "confidence": 0.95,
       "evidence": [
@@ -520,7 +509,7 @@
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "met",
       "confidence": 0.95,
       "evidence": [
@@ -617,7 +606,7 @@
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "met",
       "confidence": 0.95,
       "evidence": [
@@ -700,18 +689,18 @@
     "city": "bengaluru",
     "years": null,
     "score": 0.823,
-    "rationale": "Meets 2/5 must-haves. Strongest evidence: \"Java microservices for the analytics API.\" (jobs[1].description). Needs checking: 5+ years (soft cap 8), kafka, distributed_systems. Preferences met: company:product.",
+    "rationale": "Meets 2/5 must-haves. Strongest evidence: \"Java microservices for the analytics API.\" (jobs[1].description). Needs checking: 5+ years, kafka, distributed_systems. Preferences met: company:product.",
     "uncertainty": {
      "level": "high",
      "why": [
-      "unknown: 5+ years (soft cap 8), kafka, distributed_systems",
+      "unknown: 5+ years, kafka, distributed_systems",
       "weakest must-have confidence 0.72",
       "jobs[0] contradictory or missing dates (2023-05 -> 2021-02)"
      ]
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "unknown",
       "confidence": 0.9,
       "evidence": [],
@@ -786,16 +775,16 @@
     "city": null,
     "years": null,
     "score": 0.7,
-    "rationale": "Meets 0/5 must-haves. Needs checking: 5+ years (soft cap 8), location: bengaluru, java, kafka, distributed_systems.",
+    "rationale": "Meets 0/5 must-haves. Needs checking: 5+ years, location: bengaluru, java, kafka, distributed_systems.",
     "uncertainty": {
      "level": "high",
      "why": [
-      "unknown: 5+ years (soft cap 8), location: bengaluru, java, kafka, distributed_systems"
+      "unknown: 5+ years, location: bengaluru, java, kafka, distributed_systems"
      ]
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "unknown",
       "confidence": 0.9,
       "evidence": [],
@@ -877,7 +866,7 @@
     },
     "must_haves": [
      {
-      "requirement": "5+ years (soft cap 8)",
+      "requirement": "5+ years",
       "verdict": "met",
       "confidence": 0.95,
       "evidence": [
@@ -1066,47 +1055,47 @@
    "steps": 4,
    "llm_parse": {
     "calls": 1,
-    "tokens_in": 479,
-    "tokens_out": 253,
-    "cost_usd": 0.000224,
-    "llm_ms": 0.0,
+    "tokens_in": 555,
+    "tokens_out": 666,
+    "cost_usd": 0.000483,
+    "llm_ms": 1822.8,
     "repairs": 0,
     "failures": 0,
     "by_purpose": {
      "parse_brief": {
       "calls": 1,
-      "tokens": 732
+      "tokens": 1221
      }
     }
    },
-   "wall_ms": 388.0,
+   "wall_ms": 1430.8,
    "llm": {
     "calls": 1,
-    "tokens_in": 638,
-    "tokens_out": 37,
-    "cost_usd": 0.000118,
-    "llm_ms": 0.0,
+    "tokens_in": 661,
+    "tokens_out": 100,
+    "cost_usd": 0.000159,
+    "llm_ms": 499.2,
     "repairs": 0,
     "failures": 0,
     "by_purpose": {
      "next_action": {
       "calls": 1,
-      "tokens": 675
+      "tokens": 761
      }
     }
    },
    "llm_total": {
     "calls": 1,
-    "tokens_in": 638,
-    "tokens_out": 37,
-    "cost_usd": 0.000118,
-    "llm_ms": 0.0,
+    "tokens_in": 661,
+    "tokens_out": 100,
+    "cost_usd": 0.000159,
+    "llm_ms": 499.2,
     "repairs": 0,
     "failures": 0,
     "by_purpose": {
      "next_action": {
       "calls": 1,
-      "tokens": 675
+      "tokens": 761
      }
     }
    }
@@ -1148,5 +1137,5 @@
    ]
   }
  },
- "wall_s": 0.48
+ "wall_s": 3.38
 }

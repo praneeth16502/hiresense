@@ -1,0 +1,171 @@
+{
+ "brief": "Principal engineer for a low-latency trading platform, on-site in Pune. Must have 10+ years, C++ or Rust, and hands-on low-latency trading systems experience (market data, order books, matching engines). Kernel bypass or FPGA exposure is a bonus.",
+ "must_haves": [
+  "8+ years",
+  "location: pune",
+  "cpp or rust",
+  "trading",
+  "low_latency"
+ ],
+ "shortlist": [
+  {
+   "id": "P226",
+   "name": "Rajat Deshpande",
+   "title": "Principal Engineer",
+   "city": "pune",
+   "years": 12.7,
+   "score": 0.91,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK).\" (jobs[0].description).",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "8+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [],
+     "reason": "12.7 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: pune",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "pune"
+      }
+     ],
+     "reason": "City pune",
+     "method": "rule"
+    },
+    {
+     "requirement": "cpp or rust",
+     "verdict": "met",
+     "confidence": 0.906,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK)."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "trading",
+     "verdict": "met",
+     "confidence": 0.91,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK)."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "low_latency",
+     "verdict": "met",
+     "confidence": 0.914,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Architected the C++20 matching engine and order book with sub-5 microsecond latency; introduced kernel bypass (DPDK)."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [],
+   "flags": [
+    "missing summary"
+   ]
+  },
+  {
+   "id": "P113",
+   "name": "Vivek Joshi",
+   "title": "Lead Engineer",
+   "city": "pune",
+   "years": 11.2,
+   "score": 0.862,
+   "rationale": "Meets 5/5 must-haves. Strongest evidence: \"Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency.\" (jobs[0].description).",
+   "uncertainty": {
+    "level": "low",
+    "why": []
+   },
+   "must_haves": [
+    {
+     "requirement": "8+ years",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [],
+     "reason": "11.2 yrs",
+     "method": "rule"
+    },
+    {
+     "requirement": "location: pune",
+     "verdict": "met",
+     "confidence": 0.95,
+     "evidence": [
+      {
+       "path": "city",
+       "quote": "pune"
+      }
+     ],
+     "reason": "City pune",
+     "method": "rule"
+    },
+    {
+     "requirement": "cpp or rust",
+     "verdict": "met",
+     "confidence": 0.86,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "trading",
+     "verdict": "met",
+     "confidence": 0.866,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    },
+    {
+     "requirement": "low_latency",
+     "verdict": "met",
+     "confidence": 0.86,
+     "evidence": [
+      {
+       "path": "jobs[0].description",
+       "quote": "Leads the Rust order management and exchange connectivity layer; market data normalisation at microsecond latency."
+      }
+     ],
+     "reason": "met: used in a recent job",
+     "method": "model"
+    }
+   ],
+   "preferences_met": [],
+   "flags": [
+    "missing years_experience",
+    "missing summary"
+   ]
+  }
+ ]
+}

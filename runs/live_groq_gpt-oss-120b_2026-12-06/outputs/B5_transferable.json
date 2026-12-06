@@ -1,0 +1,896 @@
+{
+ "brief": {
+  "id": "B5_transferable",
+  "text": "Backend engineer for our payments platform, written in Go. 4+ years. Payments domain experience is required. Go is preferred, but strong Java or Kotlin backend engineers who can switch to Go are welcome. Bengaluru or remote."
+ },
+ "session_id": "s_ae8387f35d38",
+ "parsed": {
+  "text": "Backend engineer for our payments platform, written in Go. 4+ years. Payments domain experience is required. Go is preferred, but strong Java or Kotlin backend engineers who can switch to Go are welcome. Bengaluru or remote.",
+  "parser": "llm+ontology",
+  "must_haves": [
+   {
+    "id": "years",
+    "kind": "years",
+    "label": "4+ years",
+    "must": true,
+    "groups": [],
+    "min_years": 4.0,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": ""
+   },
+   {
+    "id": "location",
+    "kind": "location",
+    "label": "location: bengaluru or remote",
+    "must": true,
+    "groups": [],
+    "min_years": null,
+    "max_years": null,
+    "cities": [
+     "bengaluru",
+     "remote"
+    ],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": ""
+   },
+   {
+    "id": "skill:payments",
+    "kind": "skill",
+    "label": "payments",
+    "must": true,
+    "groups": [
+     [
+      "payments"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Payments domain experience"
+   },
+   {
+    "id": "skill:go|java|kotlin",
+    "kind": "skill",
+    "label": "go or java or kotlin",
+    "must": true,
+    "groups": [
+     [
+      "go",
+      "java",
+      "kotlin"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Backend language (Go, Java, Kotlin)"
+   }
+  ],
+  "preferences": [
+   {
+    "id": "skill:go",
+    "kind": "skill",
+    "label": "go",
+    "must": false,
+    "groups": [
+     [
+      "go"
+     ]
+    ],
+    "min_years": null,
+    "max_years": null,
+    "cities": [],
+    "company_kind": null,
+    "hard_cap": false,
+    "context": null,
+    "inferred": false,
+    "source": "Go"
+   }
+  ],
+  "inferred": [
+   "Java/Kotlin candidates are acceptable because the brief says they are welcome to switch to Go"
+  ],
+  "unknowns": [],
+  "questions": [
+   {
+    "id": "q_remote",
+    "question": "Is fully remote work allowed for any location, or only for candidates based in India?",
+    "affects": "location",
+    "why": "Clarifies remote eligibility and any geographic constraints"
+   }
+  ]
+ },
+ "pending_changes": [],
+ "counts": {
+  "qualified": 6,
+  "provisional": 1,
+  "excluded": 8,
+  "unassessed": 0,
+  "error": 0
+ },
+ "interaction_log": [
+  {
+   "step": "start",
+   "status": "AWAITING_CLARIFICATION",
+   "questions": [
+    {
+     "id": "q_remote",
+     "question": "Is fully remote work allowed for any location, or only for candidates based in India?",
+     "affects": "location",
+     "why": "Clarifies remote eligibility and any geographic constraints"
+    }
+   ]
+  },
+  {
+   "step": "duplicate_start_replayed",
+   "same_session": true,
+   "replay_header": "true"
+  },
+  {
+   "step": "clarify",
+   "answers": {
+    "q_remote": "No preference."
+   },
+   "status": "AWAITING_APPROVAL",
+   "pending_changes": []
+  },
+  {
+   "step": "run",
+   "status": "AWAITING_APPROVAL",
+   "stop_reason": "5 qualified people with confident evidence; more searching would only cost more",
+   "strategy_changes": []
+  },
+  {
+   "step": "refine",
+   "feedback": [
+    {
+     "type": "prefer",
+     "term": "Go"
+    },
+    {
+     "type": "reject_candidate",
+     "candidate_id": "P244",
+     "reason": "already interviewed last quarter"
+    }
+   ],
+   "diff": {
+    "before": [
+     "P244",
+     "P215",
+     "P082",
+     "P056",
+     "P187"
+    ],
+    "after": [
+     "P215",
+     "P082",
+     "P056",
+     "P187",
+     "P203"
+    ],
+    "removed": [
+     "P244"
+    ],
+    "added": [
+     "P203"
+    ]
+   }
+  },
+  {
+   "step": "approve_shortlist",
+   "status": "SAVED",
+   "duplicate_approve_replayed": "true"
+  }
+ ],
+ "first_shortlist": {
+  "shortlist": [
+   "P244",
+   "P215",
+   "P082",
+   "P056",
+   "P187"
+  ],
+  "provisional": [
+   "P208"
+  ]
+ },
+ "results": {
+  "session_id": "s_ae8387f35d38",
+  "status": "SAVED",
+  "shortlist": [
+   {
+    "id": "P215",
+    "name": "Hemant Chauhan",
+    "title": "Backend Engineer",
+    "city": "bengaluru",
+    "years": 5.1,
+    "score": 1.1095,
+    "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Built settlement and reconciliation services in Go for card acquiring.\" (jobs[0].description). Preferences met: skill:go, pref:go.",
+    "uncertainty": {
+     "level": "medium",
+     "why": [
+      "prompt-injection text removed"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "4+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "5"
+       }
+      ],
+      "reason": "5.1 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "payments",
+      "verdict": "met",
+      "confidence": 0.915,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built settlement and reconciliation services in Go for card acquiring."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "go or java or kotlin",
+      "verdict": "met",
+      "confidence": 0.904,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built settlement and reconciliation services in Go for card acquiring."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "skill:go",
+     "pref:go"
+    ],
+    "flags": [
+     "prompt-injection text removed"
+    ]
+   },
+   {
+    "id": "P082",
+    "name": "Suresh Bhat",
+    "title": null,
+    "city": "bengaluru",
+    "years": 5.3,
+    "score": 1.08,
+    "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Built Go services for the payments platform using Redis.\" (jobs[0].description). Preferences met: skill:go, pref:go.",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "4+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "5"
+       }
+      ],
+      "reason": "5.3 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "payments",
+      "verdict": "met",
+      "confidence": 0.834,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built Go services for the payments platform using Redis."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "go or java or kotlin",
+      "verdict": "met",
+      "confidence": 0.926,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built Go services for the payments platform using Redis."
+       },
+       {
+        "path": "jobs[1].description",
+        "quote": "Rewrote latency-sensitive endpoints in Go, cutting p99 by 8%."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "skill:go",
+     "pref:go"
+    ],
+    "flags": [
+     "missing title"
+    ]
+   },
+   {
+    "id": "P056",
+    "name": "Sana Sharma",
+    "title": "SDE II",
+    "city": "bengaluru",
+    "years": 12.4,
+    "score": 0.953,
+    "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Owned microservices APIs and PostgreSQL infrastructure for core payments flows.\" (jobs[1].description). Preferences met: skill:go, pref:go.",
+    "uncertainty": {
+     "level": "medium",
+     "why": [
+      "weakest must-have confidence 0.60"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "4+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "12"
+       }
+      ],
+      "reason": "12.4 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "payments",
+      "verdict": "met",
+      "confidence": 0.6,
+      "evidence": [
+       {
+        "path": "jobs[1].description",
+        "quote": "Owned microservices APIs and PostgreSQL infrastructure for core payments flows."
+       }
+      ],
+      "reason": "adjudicated: Recent role explicitly involves hands\u2011on ownership of core payments flows",
+      "method": "llm-adjudicated"
+     },
+     {
+      "requirement": "go or java or kotlin",
+      "verdict": "met",
+      "confidence": 0.906,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Owned Kafka APIs and Go infrastructure for core insurance flows."
+       },
+       {
+        "path": "jobs[0].description",
+        "quote": "Rewrote latency-sensitive endpoints in Go, cutting p99 by 49%."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "skill:go",
+     "pref:go"
+    ],
+    "flags": []
+   },
+   {
+    "id": "P187",
+    "name": "Joel Fernandes",
+    "title": "Senior Software Engineer",
+    "city": "remote",
+    "years": 8.8,
+    "score": 0.94,
+    "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Designed the double-entry ledger and card processing services in Java; led PCI compliance work.\" (jobs[0].description).",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "4+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "7"
+       }
+      ],
+      "reason": "8.8 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Remote"
+       }
+      ],
+      "reason": "City remote",
+      "method": "rule"
+     },
+     {
+      "requirement": "payments",
+      "verdict": "met",
+      "confidence": 0.942,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed the double-entry ledger and card processing services in Java; led PCI compliance work."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     },
+     {
+      "requirement": "go or java or kotlin",
+      "verdict": "met",
+      "confidence": 0.938,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Designed the double-entry ledger and card processing services in Java; led PCI compliance work."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing summary"
+    ]
+   },
+   {
+    "id": "P203",
+    "name": "Zoya Ansari",
+    "title": "Senior Android Engineer",
+    "city": "bengaluru",
+    "years": 6.6,
+    "score": 0.86,
+    "rationale": "Meets 4/4 must-haves. Strongest evidence: \"Built the Android payments app in Kotlin; integrated UPI intent flows on the client.\" (jobs[0].description).",
+    "uncertainty": {
+     "level": "low",
+     "why": []
+    },
+    "must_haves": [
+     {
+      "requirement": "4+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "6"
+       }
+      ],
+      "reason": "6.6 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "payments",
+      "verdict": "met",
+      "confidence": 0.862,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built the Android payments app in Kotlin; integrated UPI intent flows on the client."
+       }
+      ],
+      "reason": "met: used in a recent job; client-side/mobile context",
+      "method": "model"
+     },
+     {
+      "requirement": "go or java or kotlin",
+      "verdict": "met",
+      "confidence": 0.858,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built the Android payments app in Kotlin; integrated UPI intent flows on the client."
+       }
+      ],
+      "reason": "met: used in a recent job; client-side/mobile context",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [],
+    "flags": [
+     "missing summary"
+    ]
+   }
+  ],
+  "provisional": [
+   {
+    "id": "P208",
+    "name": "Rhea Kapoor",
+    "title": "Backend Engineer",
+    "city": "bengaluru",
+    "years": 6.8,
+    "score": 1.105,
+    "rationale": "Meets 3/4 must-haves. Strongest evidence: \"Built Go matchmaking services and leaderboards with Redis.\" (jobs[0].description). Needs checking: payments. Preferences met: skill:go, pref:go.",
+    "uncertainty": {
+     "level": "high",
+     "why": [
+      "unknown: payments"
+     ]
+    },
+    "must_haves": [
+     {
+      "requirement": "4+ years",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "years_experience",
+        "quote": "5"
+       }
+      ],
+      "reason": "6.8 yrs",
+      "method": "rule"
+     },
+     {
+      "requirement": "location: bengaluru or remote",
+      "verdict": "met",
+      "confidence": 0.95,
+      "evidence": [
+       {
+        "path": "city",
+        "quote": "Bengaluru"
+       }
+      ],
+      "reason": "City bengaluru",
+      "method": "rule"
+     },
+     {
+      "requirement": "payments",
+      "verdict": "unknown",
+      "confidence": 0.827,
+      "evidence": [
+       {
+        "path": "skills[1]",
+        "quote": "payments",
+        "kind": "claim_only"
+       }
+      ],
+      "reason": "unknown: only claimed in skills/summary, not shown in any job",
+      "method": "model"
+     },
+     {
+      "requirement": "go or java or kotlin",
+      "verdict": "met",
+      "confidence": 0.905,
+      "evidence": [
+       {
+        "path": "jobs[0].description",
+        "quote": "Built Go matchmaking services and leaderboards with Redis."
+       }
+      ],
+      "reason": "met: used in a recent job",
+      "method": "model"
+     }
+    ],
+    "preferences_met": [
+     "skill:go",
+     "pref:go"
+    ],
+    "flags": [
+     "missing summary"
+    ]
+   }
+  ],
+  "near_misses": [
+   {
+    "id": "P186",
+    "fails": [
+     "payments"
+    ],
+    "rationale": "Meets 3/4 must-haves. Strongest evidence: \"Designed fault-tolerant Kotlin services on Apache Pulsar for 20M daily users.\" (jobs[0].description). Fails: payments."
+   },
+   {
+    "id": "P031",
+    "fails": [
+     "payments"
+    ],
+    "rationale": "Meets 2/4 must-haves. Strongest evidence: \"Shipped features to 26 million users in iOS and Java.\" (jobs[0].description). Fails: payments. Needs checking: location: bengaluru or remote."
+   },
+   {
+    "id": "P223",
+    "fails": [
+     "payments"
+    ],
+    "rationale": "Meets 3/4 must-haves. Strongest evidence: \"Built the logistics Android app in Kotlin with iOS.\" (jobs[0].description). Fails: payments."
+   },
+   {
+    "id": "P162",
+    "fails": [
+     "payments"
+    ],
+    "rationale": "Meets 2/4 must-haves. Strongest evidence: \"Owned offline sync for the mobile app using Kotlin.\" (jobs[0].description). Fails: payments. Needs checking: location: bengaluru or remote."
+   },
+   {
+    "id": "P221",
+    "fails": [
+     "payments"
+    ],
+    "rationale": "Meets 3/4 must-haves. Strongest evidence: \"Shipped features to 47 million users in Kotlin and Java.\" (jobs[0].description). Fails: payments."
+   }
+  ],
+  "excluded_count": 8,
+  "searches": [
+   {
+    "epoch": 0,
+    "mode": "literal",
+    "order": "none",
+    "target": null,
+    "relax_filters": false,
+    "returned": 15,
+    "new": 15,
+    "new_qualified": 6,
+    "total_matches": 46,
+    "failed": false,
+    "ids": [
+     "P203",
+     "P147",
+     "P221",
+     "P215",
+     "P208",
+     "P031",
+     "P223",
+     "P244",
+     "P082",
+     "P027",
+     "P056",
+     "P187",
+     "P162",
+     "P186",
+     "P126"
+    ]
+   }
+  ],
+  "strategy_changes": [],
+  "stop_reason": "5 qualified people with confident evidence; more searching would only cost more",
+  "feedback": {
+   "rejected": {
+    "P244": "already interviewed last quarter"
+   },
+   "extra_prefs": [
+    {
+     "id": "pref:go",
+     "kind": "skill",
+     "label": "Go",
+     "must": false,
+     "groups": [
+      [
+       "go"
+      ]
+     ],
+     "min_years": null,
+     "max_years": null,
+     "cities": [],
+     "company_kind": null,
+     "hard_cap": false,
+     "context": null,
+     "inferred": false,
+     "source": ""
+    }
+   ],
+   "history": [
+    {
+     "type": "prefer",
+     "term": "Go"
+    },
+    {
+     "type": "reject_candidate",
+     "candidate_id": "P244",
+     "reason": "already interviewed last quarter"
+    }
+   ],
+   "last_diff": {
+    "before": [
+     "P244",
+     "P215",
+     "P082",
+     "P056",
+     "P187"
+    ],
+    "after": [
+     "P215",
+     "P082",
+     "P056",
+     "P187",
+     "P203"
+    ],
+    "removed": [
+     "P244"
+    ],
+    "added": [
+     "P203"
+    ]
+   }
+  },
+  "usage": {
+   "steps": 4,
+   "llm_parse": {
+    "calls": 1,
+    "tokens_in": 529,
+    "tokens_out": 795,
+    "cost_usd": 0.000556,
+    "llm_ms": 3825.6,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "parse_brief": {
+      "calls": 1,
+      "tokens": 1324
+     }
+    }
+   },
+   "wall_ms": 29695.5,
+   "llm": {
+    "calls": 4,
+    "tokens_in": 2057,
+    "tokens_out": 1150,
+    "cost_usd": 0.000999,
+    "llm_ms": 29610.4,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 1,
+      "tokens": 763
+     },
+     "adjudicate": {
+      "calls": 3,
+      "tokens": 2444
+     }
+    }
+   },
+   "llm_total": {
+    "calls": 4,
+    "tokens_in": 2057,
+    "tokens_out": 1150,
+    "cost_usd": 0.000999,
+    "llm_ms": 29610.4,
+    "repairs": 0,
+    "failures": 0,
+    "by_purpose": {
+     "next_action": {
+      "calls": 1,
+      "tokens": 763
+     },
+     "adjudicate": {
+      "calls": 3,
+      "tokens": 2444
+     }
+    }
+   }
+  }
+ },
+ "scenarios": null,
+ "feedback": {
+  "feedback": [
+   {
+    "type": "prefer",
+    "term": "Go"
+   },
+   {
+    "type": "reject_candidate",
+    "candidate_id": "P244",
+    "reason": "already interviewed last quarter"
+   }
+  ],
+  "diff": {
+   "before": [
+    "P244",
+    "P215",
+    "P082",
+    "P056",
+    "P187"
+   ],
+   "after": [
+    "P215",
+    "P082",
+    "P056",
+    "P187",
+    "P203"
+   ],
+   "removed": [
+    "P244"
+   ],
+   "added": [
+    "P203"
+   ]
+  }
+ },
+ "wall_s": 33.62
+}

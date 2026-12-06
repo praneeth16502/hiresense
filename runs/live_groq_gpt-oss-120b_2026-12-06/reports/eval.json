@@ -1,0 +1,304 @@
+{
+ "conditions": "3 runs per brief per system, 5 briefs, same labels and data; LLM = openai-compatible:openai/gpt-oss-120b; CPython 3.12.16 on x86_64 (12 CPU), in-process tools, no network.",
+ "results": {
+  "baseline": {
+   "by_purpose": {
+    "assess_full": {
+     "calls": 111.0,
+     "tokens": 65438.66666666666
+    },
+    "parse_brief": {
+     "calls": 4.999999999999999,
+     "tokens": 3071.6666666666674
+    }
+   },
+   "per_brief": {
+    "B1_clear": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 1.0,
+     "unjudged_in_shortlist": 0,
+     "ndcg5": 0.7227265726449518,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 0.7571428571428571,
+     "evidence_n": 70,
+     "evidence_acc_heldout": 0.8,
+     "quote_valid": 0.25892857142857145,
+     "assessed": 30,
+     "steps": 6,
+     "strategy_changes": 0,
+     "shortlist": [
+      "P197"
+     ],
+     "calls": 31,
+     "tokens": 36698,
+     "cost": 0.015183,
+     "wall_ms_median": 251853.38130799937
+    },
+    "B2_vague": {
+     "recall_qualified": 0.8666666666666667,
+     "precision_at_5_judged": 1.0,
+     "unjudged_in_shortlist": 1,
+     "ndcg5": 0.8687949224876583,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 0.9642857142857143,
+     "evidence_n": 28,
+     "evidence_acc_heldout": 0.875,
+     "quote_valid": 1.0,
+     "assessed": 30,
+     "steps": 6,
+     "strategy_changes": 0,
+     "shortlist": [
+      "P012",
+      "P052",
+      "P088",
+      "P111",
+      "P116"
+     ],
+     "calls": 31,
+     "tokens": 11527,
+     "cost": 0.002153,
+     "wall_ms_median": 663511.6029829951
+    },
+    "B3_complex": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 0.75,
+     "unjudged_in_shortlist": 0,
+     "ndcg5": 0.9807710461847231,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 0.9074074074074074,
+     "evidence_n": 54,
+     "evidence_acc_heldout": 0.9166666666666666,
+     "quote_valid": 1.0,
+     "assessed": 16,
+     "steps": 5,
+     "strategy_changes": 0,
+     "shortlist": [
+      "P075",
+      "P030",
+      "P183",
+      "P200"
+     ],
+     "calls": 17,
+     "tokens": 7596,
+     "cost": 0.001493,
+     "wall_ms_median": 375078.4935610136
+    },
+    "B4_hard": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 0.6666666666666666,
+     "unjudged_in_shortlist": 0,
+     "ndcg5": 1.0,
+     "violations": 1,
+     "violation_ids": [
+      "P242"
+     ],
+     "evidence_acc": 0.85,
+     "evidence_n": 20,
+     "evidence_acc_heldout": 1.0,
+     "quote_valid": 0.0,
+     "assessed": 5,
+     "steps": 3,
+     "strategy_changes": 0,
+     "shortlist": [
+      "P113",
+      "P226",
+      "P242"
+     ],
+     "calls": 6,
+     "tokens": 2263,
+     "cost": 0.000488,
+     "wall_ms_median": 138581.99508598773
+    },
+    "B5_transferable": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 0.6,
+     "unjudged_in_shortlist": 0,
+     "ndcg5": 0.6002941536044283,
+     "violations": 1,
+     "violation_ids": [
+      "P056"
+     ],
+     "evidence_acc": 0.875,
+     "evidence_n": 48,
+     "evidence_acc_heldout": 0.875,
+     "quote_valid": 1.0,
+     "assessed": 30,
+     "steps": 6,
+     "strategy_changes": 0,
+     "shortlist": [
+      "P056",
+      "P082",
+      "P208",
+      "P215",
+      "P244"
+     ],
+     "calls": 31,
+     "tokens": 10425,
+     "cost": 0.0018189999999999999,
+     "wall_ms_median": 684846.3528089924
+    }
+   },
+   "wall_ms_p50": 373972.6941169938,
+   "wall_ms_p95": 697383.0609227909,
+   "llm_ms_p50": 373897.0,
+   "llm_ms_p95": 697296.6799999999,
+   "calls": 116.0,
+   "tokens": 68510.33333333334,
+   "cost": 0.020817000000000002
+  },
+  "improved": {
+   "by_purpose": {
+    "next_action": {
+     "calls": 20.999999999999996,
+     "tokens": 14413.999999999998
+    },
+    "parse_brief": {
+     "calls": 4.999999999999999,
+     "tokens": 3470.0
+    },
+    "adjudicate": {
+     "calls": 5.666666666666667,
+     "tokens": 1933.3333333333333
+    }
+   },
+   "per_brief": {
+    "B1_clear": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 1.0,
+     "unjudged_in_shortlist": 0,
+     "ndcg5": 1.0,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 1.0,
+     "evidence_n": 65,
+     "evidence_acc_heldout": 1.0,
+     "quote_valid": 1.0,
+     "assessed": 15,
+     "steps": 4,
+     "strategy_changes": 0,
+     "shortlist": [
+      "P216",
+      "P185",
+      "P174",
+      "P001",
+      "P164"
+     ],
+     "calls": 2,
+     "tokens": 1007,
+     "cost": 0.00015099999999999998,
+     "wall_ms_median": 46534.80344999116
+    },
+    "B2_vague": {
+     "recall_qualified": 0.5333333333333333,
+     "precision_at_5_judged": 1.0,
+     "unjudged_in_shortlist": 1,
+     "ndcg5": 0.8687949224876583,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 1.0,
+     "evidence_n": 16,
+     "evidence_acc_heldout": 1.0,
+     "quote_valid": 1.0,
+     "assessed": 15,
+     "steps": 4,
+     "strategy_changes": 0,
+     "shortlist": [
+      "P052",
+      "P088",
+      "P111",
+      "P163",
+      "P096"
+     ],
+     "calls": 2,
+     "tokens": 980,
+     "cost": 0.000147,
+     "wall_ms_median": 46371.836297999835
+    },
+    "B3_complex": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 0.75,
+     "unjudged_in_shortlist": 0,
+     "ndcg5": 0.9444537180991301,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 0.9629629629629629,
+     "evidence_n": 54,
+     "evidence_acc_heldout": 0.9583333333333334,
+     "quote_valid": 1.0,
+     "assessed": 16,
+     "steps": 11,
+     "strategy_changes": 5,
+     "shortlist": [
+      "P075",
+      "P183",
+      "P030",
+      "P200"
+     ],
+     "calls": 10,
+     "tokens": 6766,
+     "cost": 0.001015,
+     "wall_ms_median": 232553.64574299892
+    },
+    "B4_hard": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 1.0,
+     "unjudged_in_shortlist": 0,
+     "ndcg5": 1.0,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 1.0,
+     "evidence_n": 20,
+     "evidence_acc_heldout": 1.0,
+     "quote_valid": 1.0,
+     "assessed": 11,
+     "steps": 9,
+     "strategy_changes": 5,
+     "shortlist": [
+      "P226",
+      "P113"
+     ],
+     "calls": 11,
+     "tokens": 6953,
+     "cost": 0.001479,
+     "wall_ms_median": 236969.20936799143
+    },
+    "B5_transferable": {
+     "recall_qualified": 1.0,
+     "precision_at_5_judged": 1.0,
+     "unjudged_in_shortlist": 1,
+     "ndcg5": 1.0,
+     "violations": 0,
+     "violation_ids": [],
+     "evidence_acc": 1.0,
+     "evidence_n": 52,
+     "evidence_acc_heldout": 1.0,
+     "quote_valid": 1.0,
+     "assessed": 34,
+     "steps": 10,
+     "strategy_changes": 1,
+     "shortlist": [
+      "P244",
+      "P215",
+      "P082",
+      "P187",
+      "P216"
+     ],
+     "calls": 7,
+     "tokens": 4070,
+     "cost": 0.000772,
+     "wall_ms_median": 147487.1048439818
+    }
+   },
+   "wall_ms_p50": 147487.1048439818,
+   "wall_ms_p95": 243735.47614589913,
+   "llm_ms_p50": 147365.0,
+   "llm_ms_p95": 243611.37,
+   "calls": 31.666666666666664,
+   "tokens": 19817.333333333332,
+   "cost": 0.003641
+  }
+ }
+}

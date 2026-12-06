@@ -4,6 +4,29 @@ This service works like a technical recruiter. It reads a hiring brief, asks cla
 
 Start with **`docs/ENGINEERING_NOTE.md`**. Decision log: `NOTES.md`. Plain-language brief and checklist: `ASSIGNMENT.md`.
 
+## Demo video
+
+<video src="docs/demo.mp4" controls width="720"></video>
+
+**[Watch the demo (`docs/demo.mp4`)](docs/demo.mp4)**: a 76-second captioned walkthrough of the console (recorded runs, shortlist evidence, trace, evaluation, and a new run with clarifying questions). It was recorded from the offline MockLLM build; the live-model results are below.
+
+## Live-model results
+
+One full `make live` run against **Groq `openai/gpt-oss-120b`** (temperature 0, 2026-12-06) is kept as a frozen copy in **[`runs/live_groq_gpt-oss-120b_2026-12-06/`](runs/live_groq_gpt-oss-120b_2026-12-06/README.md)**: per-brief outputs, traces, the baseline-vs-improved evaluation (3 runs per brief per system) and the console built from them. The top-level `outputs/`, `traces/`, `reports/` and `ui/` are overwritten by every rerun; that folder is not.
+
+| 5 briefs × 3 runs, live model | Baseline | Improved |
+|---|---|---|
+| Shortlist precision (judged) | 0.80 | **0.95** |
+| Recall of labelled-qualified people | **0.97** | 0.91 |
+| nDCG@5 | 0.83 | **0.96** |
+| Evidence accuracy, held-out labels | 0.893 | **0.992** |
+| Quoted evidence found verbatim | 0.65 | **1.00** |
+| Constraint violations in shortlists | 2 | **0** |
+| LLM calls / tokens (all 5 briefs) | 116 / 68,510 | **32 / 19,817** |
+| Est. cost USD (all 5 briefs) | 0.02082 | **0.00364** |
+
+The improved system trades about 6 points of recall for much higher precision and evidence accuracy at roughly a quarter of the calls. Wall-clock times in that run are dominated by free-tier rate-limit back-off, so they compare the two systems with each other, not with a paid tier.
+
 ## Setup (about 5 minutes, no credentials)
 
 ```bash
@@ -54,6 +77,8 @@ The client handles provider quirks itself. For Claude it leaves out `temperature
 | `make test` | 50 functional and quality tests (one command) |
 | `make demo` | Runs all 5 briefs through the **HTTP API with tools over MCP stdio**: clarification, an approved must-have change, scenario comparison, feedback, approval, failure recovery. Writes `outputs/*.json`, `outputs/SUMMARY.md` and `traces/*.jsonl` |
 | `make eval` | Baseline vs improved on the same tests → `reports/eval.md` |
+| `make check-llm` | One tiny call to verify the live model and key (never prints the key) |
+| `make live` | `check-llm`, then briefs + evaluation (3 runs) + console with the live model |
 | `make train` | Refits the evidence scorer on the **tune** split → `models/evidence_lr.json`, `reports/scorer_eval.md` |
 | `make ui` | Bundle recorded runs + evaluation into `ui/index.html` |
 | `make mcp-demo` | Independent MCP client (official SDK only) |
@@ -85,7 +110,8 @@ scripts/     generate_data · make_label_sheet · build_labels · train_scorer �
 models/      evidence_lr.json
 reports/     scorer_eval.md · eval.md/json · failure_before.txt · failure_after.txt
 outputs/     per-brief results + SUMMARY.md     traces/  per-brief JSONL traces + failure_recovery.jsonl
-docs/        ENGINEERING_NOTE.md
+docs/        ENGINEERING_NOTE.md · demo.mp4
+runs/        frozen live-model runs (outputs, traces, eval, console), one folder per run
 ui/          template.html → index.html (demo UI, served at / by the API)
 ```
 

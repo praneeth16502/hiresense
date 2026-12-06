@@ -94,8 +94,8 @@ Every assumption here also appears in `docs/ENGINEERING_NOTE.md` §13.
 
 ### D20 · Recommended model: Groq `openai/gpt-oss-120b`; local fallback Ollama `qwen3:8b`
 - *Why:* The job is short JSON decisions: next action, ambiguous verdicts, parse corrections. Groq's free tier is OpenAI-compatible and gives about 1,000 requests and 200k tokens a day on gpt-oss-120b. The improved run needs about 22k tokens for all 5 briefs. Rate-limit (429) backoff is built in. Qwen3 is the strongest open tool-calling family at 8B (fits in ~8 GB).
-- *Caveat:* committed outputs were produced with MockLLM (no network in the build environment). **Rerun `make demo eval` with a key before submitting, if time allows.**
-- *Status:* PROPOSED (Praneeth to pick the provider)
+- *Caveat (resolved):* the first committed outputs were produced with MockLLM (no network in the build environment). On 2026-12-06 a full `make live` ran on Groq `openai/gpt-oss-120b`; see D30.
+- *Status:* CONFIRMED (Groq `openai/gpt-oss-120b`, run on 2026-12-06)
 
 ### D21 · Failure story = multi-part requirement wrongly marked "claimed"
 - **Decision:** Fix `claim_only` to need every part to be covered; add trading-domain terms to the ontology.
@@ -148,10 +148,20 @@ Every assumption here also appears in `docs/ENGINEERING_NOTE.md` §13.
 - **Decision:** On approval, keep judged candidates, recompute structured verdicts, judge only new skill must-haves, re-rank and continue in a new search epoch. Previously everything was thrown away.
 - *Status:* CONFIRMED (test: earlier work kept, only the new must-have re-judged)
 
+### D30 · Live run on Groq `openai/gpt-oss-120b`; results frozen in `runs/`
+- **What ran:** `make live` (temperature 0, Groq free tier, Python 3.12.16 on x86_64 macOS): all 5 briefs, then baseline vs improved with 3 runs per brief per system, then the console.
+- **Bug found first:** every call failed with HTTP 403 "error code: 1010". Groq sits behind Cloudflare, which blocks urllib's default `Python-urllib/3.x` User-Agent. The fallback did its job (`llm_fallback` logged, `check-llm` reported FAILED instead of passing), but the run would have been offline. **Fix:** `hiresense/llm.py` now sends `User-Agent: hiresense/1.0`. Tests unchanged, 50 passed.
+- **Results (live, 5 briefs × 3 runs):** shortlist precision 0.80 → 0.95; recall 0.97 → 0.91; nDCG@5 0.83 → 0.96; held-out evidence accuracy 0.893 → 0.992; verbatim quotes 0.65 → 1.00; shortlist violations 2 → 0; LLM calls 116 → 32; tokens 68,510 → 19,817; est. cost $0.02082 → $0.00364. The improved system gives up about 6 points of recall for precision and evidence accuracy.
+- **Model behaviour seen in traces:** gpt-oss-120b sometimes proposed an invalid `next_action`: `verify` on a candidate not yet assessed, a proposal the brief did not allow, or a target that is not a must-have skill. The validator rejected each one. In B1, B2, B3 and B5 the repair retry always produced a valid action. **B4 (hard) is the weak spot:** 5 of its 17 `next_action` decisions failed both attempts and fell back to the deterministic policy for that step (24 LLM calls in the brief). The run still finished, every fallback is logged, and the shortlist passed the audit. B4 is where the model struggles with the action rules; tightening the prompt's list of allowed actions would be the next fix. (`traces/failure_recovery.jsonl` also shows fallbacks, but those are deliberate fault injection on MockLLM, not the live model.)
+- **Timing:** the whole run took about 2 h 27 min, not the ~10 min estimated. Free-tier rate limits (429 → back-off retries) dominate: many calls took about 11 s instead of 1–3 s. Baseline runs took 2–11 min per brief and improved runs 45 s–4 min, so wall time compares the two systems, not model speed.
+- **Frozen copy:** `runs/live_groq_gpt-oss-120b_2026-12-06/` holds the outputs, traces, `eval.md/json` and console from this run, with its own README. The top-level `outputs/`, `traces/`, `reports/` and `ui/` are overwritten by any rerun, and silently become MockLLM output if no key is set.
+- **Setup found on a clean Mac:** system `python3` 3.9 cannot install `mcp` (needs 3.10+); used `uv venv --python 3.12`. The newest `cryptography` (pulled in by `mcp`) has no x86_64 macOS wheel and failed to build from source; installing with `--only-binary cryptography` picked 48.0.1.
+- *Status:* CONFIRMED
+
 ---
 
 ## Open items before submission (only Praneeth can do these)
 1. ~~Label review~~: done, 30/30 confirmed.
-2. **Live run (~10 min):** export a free Groq key in your shell (never in a file you commit), then `make check-llm && make live`. Commit the regenerated `outputs/`, `traces/`, `reports/` and `ui/index.html`.
+2. ~~Live run~~: done on 2026-12-06 (D30); results in `runs/live_groq_gpt-oss-120b_2026-12-06/`. Still to do: commit them with the `llm.py` fix, and revoke the Groq key used for the run.
 3. **Push:** create an empty GitHub repo, then `git remote add origin <url> && git push -u origin main`. If the author email isn't yours: `git commit --amend --reset-author --no-edit` after setting `git config user.email`.
 4. Optional: re-record the demo locally (fonts load there): `python scripts/record_demo.py`.

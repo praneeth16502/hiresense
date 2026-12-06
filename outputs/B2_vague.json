@@ -3,10 +3,10 @@
   "id": "B2_vague",
   "text": "We need a strong data person who can help us scale our pipelines. Startup experience is a plus."
  },
- "session_id": "s_b8d30d5a2665",
+ "session_id": "s_1cb9a15f87e5",
  "parsed": {
   "text": "We need a strong data person who can help us scale our pipelines. Startup experience is a plus.",
-  "parser": "rules",
+  "parser": "llm+ontology",
   "must_haves": [
    {
     "id": "skill:data_pipelines",
@@ -25,22 +25,7 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "We need a strong data person who can help us scale our pipelines."
-   },
-   {
-    "id": "years",
-    "kind": "years",
-    "label": "4+ years",
-    "must": true,
-    "groups": [],
-    "min_years": 4.0,
-    "max_years": null,
-    "cities": [],
-    "company_kind": null,
-    "hard_cap": false,
-    "context": null,
-    "inferred": false,
-    "source": "strong"
+    "source": "scale_data_pipelines"
    }
   ],
   "preferences": [
@@ -57,34 +42,34 @@
     "hard_cap": false,
     "context": null,
     "inferred": false,
-    "source": "startup"
+    "source": ""
    }
   ],
   "inferred": [
-   "'Strong' with no number -> assumed at least 3 years of relevant experience."
+   "'Strong' suggests more than entry\u2011level experience, likely 2\u20114 years, but not a strict requirement"
   ],
   "unknowns": [
-   "Tech stack is not specified; any tool counts as evidence for the capability.",
-   "Location not given; location is not used to filter."
+   "Specific tools/tech stack for pipelines",
+   "Location or remote work policy"
   ],
   "questions": [
    {
     "id": "q_seniority",
-    "question": "What does 'strong' mean here: minimum years of experience, or specific tools (e.g. Spark, Airflow, Kafka)?",
+    "question": "What level of seniority does 'strong' imply (e.g., years of experience, proven impact)?",
     "affects": "years",
-    "why": "The brief gives no experience level."
+    "why": "Clarifies experience expectations"
    },
    {
     "id": "q_stack",
-    "question": "Which tools or stack should count (e.g. Spark, Airflow, Kafka, dbt), and is cloud experience needed?",
+    "question": "Which pipeline technologies are preferred (e.g., Airflow, dbt, Spark, Kafka)?",
     "affects": "skills",
-    "why": "Only one concrete capability was named."
+    "why": "Defines concrete skill requirements"
    },
    {
     "id": "q_location",
-    "question": "Is there a location or remote constraint?",
+    "question": "Is there a location requirement or is remote work acceptable?",
     "affects": "location",
-    "why": "No location in brief."
+    "why": "Location impacts candidate pool"
    }
   ]
  },
@@ -113,21 +98,21 @@
    "questions": [
     {
      "id": "q_seniority",
-     "question": "What does 'strong' mean here: minimum years of experience, or specific tools (e.g. Spark, Airflow, Kafka)?",
+     "question": "What level of seniority does 'strong' imply (e.g., years of experience, proven impact)?",
      "affects": "years",
-     "why": "The brief gives no experience level."
+     "why": "Clarifies experience expectations"
     },
     {
      "id": "q_stack",
-     "question": "Which tools or stack should count (e.g. Spark, Airflow, Kafka, dbt), and is cloud experience needed?",
+     "question": "Which pipeline technologies are preferred (e.g., Airflow, dbt, Spark, Kafka)?",
      "affects": "skills",
-     "why": "Only one concrete capability was named."
+     "why": "Defines concrete skill requirements"
     },
     {
      "id": "q_location",
-     "question": "Is there a location or remote constraint?",
+     "question": "Is there a location requirement or is remote work acceptable?",
      "affects": "location",
-     "why": "No location in brief."
+     "why": "Location impacts candidate pool"
     }
    ]
   },
@@ -216,7 +201,7 @@
   "provisional": []
  },
  "results": {
-  "session_id": "s_b8d30d5a2665",
+  "session_id": "s_1cb9a15f87e5",
   "status": "SAVED",
   "shortlist": [
    {
@@ -226,7 +211,7 @@
     "city": "pune",
     "years": 7.1,
     "score": 1.097,
-    "rationale": "Meets 2/2 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 56%.\" (jobs[0].description). Preferences met: pref:spark, pref:airflow, pref:kafka.",
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 56%.\" (jobs[0].description). Preferences met: pref:spark, pref:airflow, pref:kafka.",
     "uncertainty": {
      "level": "low",
      "why": []
@@ -248,19 +233,6 @@
       ],
       "reason": "met: used in a recent job",
       "method": "model"
-     },
-     {
-      "requirement": "4+ years",
-      "verdict": "met",
-      "confidence": 0.95,
-      "evidence": [
-       {
-        "path": "years_experience",
-        "quote": "7"
-       }
-      ],
-      "reason": "7.1 yrs",
-      "method": "rule"
      }
     ],
     "preferences_met": [
@@ -277,7 +249,7 @@
     "city": "chennai",
     "years": 6.3,
     "score": 1.031,
-    "rationale": "Meets 2/2 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Python and SQL processing 22 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:spark.",
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Python and SQL processing 22 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:spark.",
     "uncertainty": {
      "level": "low",
      "why": []
@@ -299,19 +271,6 @@
       ],
       "reason": "met: used in a recent job",
       "method": "model"
-     },
-     {
-      "requirement": "4+ years",
-      "verdict": "met",
-      "confidence": 0.95,
-      "evidence": [
-       {
-        "path": "years_experience",
-        "quote": "6"
-       }
-      ],
-      "reason": "6.3 yrs",
-      "method": "rule"
      }
     ],
     "preferences_met": [
@@ -327,7 +286,7 @@
     "city": "delhi ncr",
     "years": 9.2,
     "score": 1.012,
-    "rationale": "Meets 2/2 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Kafka and SQL processing 29 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:kafka.",
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Built batch and streaming data pipelines with Kafka and SQL processing 29 TB per day.\" (jobs[0].description). Preferences met: company:startup, pref:kafka.",
     "uncertainty": {
      "level": "low",
      "why": []
@@ -349,19 +308,6 @@
       ],
       "reason": "met: used in a recent job",
       "method": "model"
-     },
-     {
-      "requirement": "4+ years",
-      "verdict": "met",
-      "confidence": 0.95,
-      "evidence": [
-       {
-        "path": "years_experience",
-        "quote": "9"
-       }
-      ],
-      "reason": "9.2 yrs",
-      "method": "rule"
      }
     ],
     "preferences_met": [
@@ -377,7 +323,7 @@
     "city": "pune",
     "years": 7.6,
     "score": 0.983,
-    "rationale": "Meets 2/2 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Spark; reduced pipeline failures by 36%.\" (jobs[0].description). Preferences met: pref:spark.",
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Spark; reduced pipeline failures by 36%.\" (jobs[0].description). Preferences met: pref:spark.",
     "uncertainty": {
      "level": "low",
      "why": []
@@ -399,19 +345,6 @@
       ],
       "reason": "met: used in a recent job",
       "method": "model"
-     },
-     {
-      "requirement": "4+ years",
-      "verdict": "met",
-      "confidence": 0.95,
-      "evidence": [
-       {
-        "path": "years_experience",
-        "quote": "8"
-       }
-      ],
-      "reason": "7.6 yrs",
-      "method": "rule"
      }
     ],
     "preferences_met": [
@@ -426,7 +359,7 @@
     "city": "delhi ncr",
     "years": 4.9,
     "score": 0.982,
-    "rationale": "Meets 2/2 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 22%.\" (jobs[0].description). Preferences met: pref:airflow.",
+    "rationale": "Meets 1/1 must-haves. Strongest evidence: \"Scaled ingestion pipelines on Python; reduced pipeline failures by 22%.\" (jobs[0].description). Preferences met: pref:airflow.",
     "uncertainty": {
      "level": "low",
      "why": []
@@ -448,19 +381,6 @@
       ],
       "reason": "met: used in a recent job",
       "method": "model"
-     },
-     {
-      "requirement": "4+ years",
-      "verdict": "met",
-      "confidence": 0.95,
-      "evidence": [
-       {
-        "path": "years_experience",
-        "quote": "5"
-       }
-      ],
-      "reason": "4.9 yrs",
-      "method": "rule"
      }
     ],
     "preferences_met": [
@@ -476,18 +396,19 @@
    {
     "epoch": 1,
     "mode": "literal",
-    "order": "none",
-    "target": null,
+    "order": "target",
+    "target": "data_pipelines",
     "relax_filters": false,
     "returned": 15,
     "new": 15,
     "new_qualified": 15,
-    "total_matches": 62,
+    "total_matches": 48,
     "failed": false,
     "ids": [
      "P137",
      "P128",
      "P096",
+     "P058",
      "P061",
      "P111",
      "P107",
@@ -498,8 +419,7 @@
      "P088",
      "P007",
      "P068",
-     "P163",
-     "P034"
+     "P163"
     ]
    }
   ],
@@ -595,47 +515,47 @@
    "steps": 4,
    "llm_parse": {
     "calls": 1,
-    "tokens_in": 479,
-    "tokens_out": 275,
-    "cost_usd": 0.000237,
-    "llm_ms": 0.0,
+    "tokens_in": 560,
+    "tokens_out": 451,
+    "cost_usd": 0.000355,
+    "llm_ms": 1640.0,
     "repairs": 0,
     "failures": 0,
     "by_purpose": {
      "parse_brief": {
       "calls": 1,
-      "tokens": 754
+      "tokens": 1011
      }
     }
    },
-   "wall_ms": 59.0,
+   "wall_ms": 631.0,
    "llm": {
     "calls": 1,
-    "tokens_in": 599,
-    "tokens_out": 37,
-    "cost_usd": 0.000112,
-    "llm_ms": 0.0,
+    "tokens_in": 623,
+    "tokens_out": 136,
+    "cost_usd": 0.000175,
+    "llm_ms": 548.2,
     "repairs": 0,
     "failures": 0,
     "by_purpose": {
      "next_action": {
       "calls": 1,
-      "tokens": 636
+      "tokens": 759
      }
     }
    },
    "llm_total": {
     "calls": 1,
-    "tokens_in": 599,
-    "tokens_out": 37,
-    "cost_usd": 0.000112,
-    "llm_ms": 0.0,
+    "tokens_in": 623,
+    "tokens_out": 136,
+    "cost_usd": 0.000175,
+    "llm_ms": 548.2,
     "repairs": 0,
     "failures": 0,
     "by_purpose": {
      "next_action": {
       "calls": 1,
-      "tokens": 636
+      "tokens": 759
      }
     }
    }
@@ -668,5 +588,5 @@
    "added": []
   }
  },
- "wall_s": 0.13
+ "wall_s": 2.33
 }
