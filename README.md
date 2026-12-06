@@ -4,6 +4,17 @@ This service works like a technical recruiter. It reads a hiring brief, asks cla
 
 Start with **`docs/ENGINEERING_NOTE.md`**. Decision log: `NOTES.md`. Plain-language brief and checklist: `ASSIGNMENT.md`.
 
+## Quick look
+
+| How | What you get | Setup |
+|---|---|---|
+| **[Watch the demo](docs/demo.mp4)** | 76-second captioned walkthrough of the console | none |
+| **[Open the hosted console](https://praneeth16502.github.io/hiresense/ui/)** | All five live-model runs and the evaluation, in replay mode | none |
+| Open `ui/index.html` in a browser | The same console from your clone, offline | none |
+| `make api`, then open http://127.0.0.1:8000/ | Live mode: type any brief, answer the agent's questions, approve and save | [Setup](#setup-about-5-minutes-no-credentials) |
+
+The hosted and local copies are built from the live Groq `openai/gpt-oss-120b` run described [below](#live-model-results).
+
 ## Demo video
 
 <video src="docs/demo.mp4" controls width="720"></video>
